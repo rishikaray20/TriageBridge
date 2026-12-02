@@ -35,6 +35,12 @@ class TestAlert:
     def test_equality_ignores_raw(self) -> None:
         assert alert() == dataclasses.replace(alert(), raw={"other": 1})
 
+    def test_without_raw_keeps_normalised_fields(self) -> None:
+        light = alert().without_raw()
+        assert light == alert()
+        assert light.raw == {}
+        assert light.host == alert().host
+
     @pytest.mark.parametrize(
         ("change", "message"),
         [

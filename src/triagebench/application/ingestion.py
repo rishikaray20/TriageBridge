@@ -7,6 +7,7 @@ from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 
 from triagebench.application.parsing import ParserRegistry
+from triagebench.domain.alert import Alert
 from triagebench.domain.ids import telemetry_event_id
 from triagebench.domain.provenance import Provenance
 from triagebench.domain.scenario import Scenario
@@ -190,8 +191,15 @@ class AlertLoadingService:
         written = 0
         by_system: Counter[str] = Counter()
         for source in self._sources:
-            alerts = list(source.iter_alerts(scenario))
-            by_system.update(alert.source_system.value for alert in alerts)
-            written += self._writer.write_alerts(scenario, alerts)
+            written += self._writer.write_alerts(
+                scenario, _counted(source.iter_alerts(scenario), by_system)
+            )
             self._progress.update("alerts", written)
         return AlertLoadReport(scenario.name, written, dict(by_system))
+
+
+def _counted(alerts: Iterator[Alert], counter: Counter[str]) -> Iterator[Alert]:
+    """Stream alerts to the writer while counting them by source system."""
+    for alert in alerts:
+        counter[alert.source_system.value] += 1
+        yield alert

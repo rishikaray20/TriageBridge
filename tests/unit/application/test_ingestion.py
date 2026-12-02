@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from datetime import datetime, timedelta
 
 import pytest
@@ -19,8 +20,9 @@ from triagebench.application.ingestion import (
     host_log_path,
 )
 from triagebench.application.parsing import ParserRegistry
-from triagebench.domain.alert import SourceSystem
+from triagebench.domain.alert import Alert, SourceSystem
 from triagebench.domain.errors import ConfigurationError
+from triagebench.domain.scenario import Scenario
 from triagebench.domain.telemetry import EventDataset
 from triagebench.ports.telemetry import LogFile, ParseContext, ParsedLine, SkippedLine
 
@@ -141,3 +143,21 @@ def test_alert_loading_counts_by_source_system() -> None:
     assert report.written == 2
     assert report.by_source_system == {"wazuh": 1, "suricata": 1}
     assert set(writer.alerts) == {"a-1", "a-2"}
+
+
+def test_alert_loading_streams_to_the_writer() -> None:
+    received: list[str] = []
+
+    class StreamCheckingWriter:
+        def write_alerts(self, scenario: Scenario, alerts: Iterable[Alert]) -> int:  # noqa: ARG002
+            assert not isinstance(alerts, list | tuple)
+            received.extend(a.id for a in alerts)
+            return len(received)
+
+    service = AlertLoadingService(
+        [InMemoryAlertSource([alert("a-1"), alert("a-2")])],
+        StreamCheckingWriter(),
+        RecordingProgress(),
+    )
+    assert service.load(scenario()).written == 2
+    assert received == ["a-1", "a-2"]

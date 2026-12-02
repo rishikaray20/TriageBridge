@@ -7,7 +7,7 @@ An alert never carries ground truth. Labels live only in the ground-truth reposi
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from enum import StrEnum
 
@@ -62,3 +62,10 @@ class Alert:
             raise InvariantViolationError(msg)
         object.__setattr__(self, "rule_groups", tuple(self.rule_groups))
         object.__setattr__(self, "raw", freeze_mapping(self.raw))
+
+    def without_raw(self) -> Alert:
+        """Return an equal alert without the raw payload (several kB less per alert).
+
+        Use it when many alerts must be held in memory and only normalised fields are needed.
+        """
+        return replace(self, raw={})

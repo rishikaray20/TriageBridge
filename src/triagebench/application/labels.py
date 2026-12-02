@@ -44,7 +44,11 @@ class GroundTruthBuildService:
         Raises:
             IntegrityError: If a provider does not return exactly one label per alert.
         """
-        alerts = [alert for source in self._alert_sources for alert in source.iter_alerts(scenario)]
+        alerts = [
+            alert.without_raw()
+            for source in self._alert_sources
+            for alert in source.iter_alerts(scenario)
+        ]
         return [self._build_one(scenario, provider, alerts) for provider in self._providers]
 
     def _build_one(

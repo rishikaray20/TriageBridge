@@ -41,7 +41,7 @@ class DataReportService:
         primary: list[ScenarioReport] = []
         secondary: list[ScenarioReport] = []
         for name in scenario_names:
-            alerts = list(self._alerts.iter_alerts(self._catalog.get(name)))
+            alerts = [a.without_raw() for a in self._alerts.iter_alerts(self._catalog.get(name))]
             for index, method in enumerate(self._methods):
                 labels = {label.alert_id: label for label in self._labels.iter_labels(method, name)}
                 report = summarise_scenario(name, method, alerts, labels)

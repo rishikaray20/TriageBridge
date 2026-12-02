@@ -92,7 +92,7 @@ class SplitFreezeService:
         """Sample the dev set, write the manifest and its lock, and return both."""
         config = self._store.load_config()
         scenario = self._catalog.get(config.dev_sample_scenario)
-        alerts = list(self._alerts.iter_alerts(scenario))
+        alerts = [alert.without_raw() for alert in self._alerts.iter_alerts(scenario)]
         labels = {
             label.alert_id: label
             for label in self._labels.iter_labels(config.label_method, scenario.name)
