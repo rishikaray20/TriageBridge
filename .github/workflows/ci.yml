@@ -1,0 +1,69 @@
+# Quality gates. Versions verified 2026-12-02 against the GitHub releases API and the action
+# manifests (docs/notes/dependencies.md). No secrets, no external services beyond the
+# OpenSearch service container; nothing here downloads the datasets.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.13.8"
+  PYTHON_VERSION: "3.12"
+  UV_FROZEN: "1"
+
+jobs:
+  static:
+    name: lint, types, import contracts, unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: scripts/gates.sh static
+
+  integration:
+    name: integration tests (OpenSearch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      opensearch:
+        image: opensearchproject/opensearch:3.10.0
+        env:
+          discovery.type: single-node
+          OPENSEARCH_JAVA_OPTS: "-Xms1g -Xmx1g"
+          DISABLE_SECURITY_PLUGIN: "true"     # dev/CI only, see docs/adr/0004
+          DISABLE_INSTALL_DEMO_CONFIG: "true"
+          action.auto_create_index: "false"
+        ports:
+          - 9200:9200
+        options: >-
+          --health-cmd "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s'"
+          --health-interval 10s
+          --health-timeout 10s
+          --health-retries 30
+          --health-start-period 30s
+    env:
+      TB_OPENSEARCH__URL: http://localhost:9200
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: scripts/gates.sh integration
