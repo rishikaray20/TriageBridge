@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it as below, and cite the AIT-LDSv2 and AIT-ADS
+  datasets as described in docs/datasets.md.
+title: "TriageBench-Local: evidence-gated SOC alert triage with small local LLM agents"
+type: software
+version: 0.1.0
+date-released: "2026-12-02"
+license: Apache-2.0
+authors:
+  - name: "TriageBench-Local contributors"
+keywords:
+  - security operations
+  - alert triage
+  - large language models
+  - benchmark
+  - intrusion detection
+references:
+  - type: dataset
+    title: "AIT Log Data Set V2.1"
+    doi: 10.5281/zenodo.19483937
+    authors:
+      - family-names: Landauer
+        given-names: Max
+      - family-names: Skopik
+        given-names: Florian
+      - family-names: Frank
+        given-names: Maximilian
+      - family-names: Hotwagner
+        given-names: Wolfgang
+      - family-names: Wurzenberger
+        given-names: Markus
+      - family-names: Rauber
+        given-names: Andreas
+  - type: dataset
+    title: "AIT Alert Data Set"
+    doi: 10.5281/zenodo.8263181
+    authors:
+      - family-names: Landauer
+        given-names: Max
+      - family-names: Skopik
+        given-names: Florian
+      - family-names: Wurzenberger
+        given-names: Markus
