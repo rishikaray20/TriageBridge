@@ -31,8 +31,11 @@ web exploitation, password cracking, privilege escalation, DNS exfiltration). Wi
 | wheeler | 2022-01-26 to 2022-01-31 | 768 MB | 603,939 | 12,222 | test |
 | wilson | 2022-02-03 to 2022-02-09 | 1,084 MB | 625,303 | 8,943 | test |
 
-Phase 1 downloaded, ingested and labelled russellmitchell only. The others are configured
-and verified (sizes, checksums, alert counts) but not downloaded.
+All eight archives are downloaded and MD5-verified (about 6.5 GB in total), and all
+2,600,263 Wazuh alerts are loaded into `alerts-<scenario>` and labelled. Telemetry is
+ingested for russellmitchell only (1,429,798 events); the other scenarios need
+`tb data ingest -s <scenario> --no-alerts` (about two hours each on the Phase 1 laptop)
+before agents can run on them (ADR 0011).
 
 ## Commands
 

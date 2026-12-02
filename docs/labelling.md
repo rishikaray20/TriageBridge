@@ -51,6 +51,12 @@ For the 41,488 Wazuh alerts loaded into the SIEM (AMiner excluded, ADR 0005):
 32,951 (20.6 %). Of the event-labelled attacks, 7,639 are Wazuh rule alerts and 44 are
 Suricata alerts. See [data_report.md](data_report.md).
 
+Across scenarios the attack share under `ait-event-v1` varies widely: fox 88.8 %,
+harrison 79.2 %, wheeler 69.4 %, wilson 68.3 %, santos 26.5 %, russellmitchell 18.5 %,
+shaw 7.6 %, wardbeck 5.9 %. The high shares come from one step: the `dirb` web-directory
+scan, which raises 405,855 (fox) to 423,708 (wilson) near-identical alerts. Evaluation should therefore report
+per-scenario and macro-averaged metrics and not only pooled counts (Phase 3).
+
 ## Which alerts are labelled
 
 `tb data labels build -s <scenario>` labels the alerts of the configured `alert_sources`
