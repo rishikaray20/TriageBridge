@@ -1,0 +1,83 @@
+# TriageBench-Local lab stack. See docs/adr/0004-opensearch-as-siem-store.md.
+#
+# DEV-ONLY SECURITY: the OpenSearch security plugin is disabled and the API is plain HTTP on
+# 127.0.0.1. Never expose these ports beyond localhost or reuse this file for a shared host.
+#
+#   docker compose up -d                      OpenSearch only
+#   docker compose --profile dashboards up -d OpenSearch + Dashboards (needs ~1 GB more RAM)
+#   docker compose --profile dev run --rm dev scripts/gates.sh   quality gates in Linux
+
+name: triagebench
+
+services:
+  opensearch:
+    image: opensearchproject/opensearch:${OPENSEARCH_VERSION:-3.10.0}
+    container_name: triagebench-opensearch
+    environment:
+      discovery.type: single-node
+      cluster.name: triagebench
+      node.name: triagebench-node
+      bootstrap.memory_lock: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms${OPENSEARCH_HEAP:-1g} -Xmx${OPENSEARCH_HEAP:-1g}"
+      DISABLE_SECURITY_PLUGIN: "true"     # dev-only
+      DISABLE_INSTALL_DEMO_CONFIG: "true" # dev-only
+      action.auto_create_index: "false"   # indices come from our templates only
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 65536, hard: 65536 }
+    ports:
+      - "127.0.0.1:${OPENSEARCH_PORT:-9200}:9200"
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  dashboards:
+    image: opensearchproject/opensearch-dashboards:${OPENSEARCH_DASHBOARDS_VERSION:-3.10.0}
+    container_name: triagebench-dashboards
+    profiles: ["dashboards"]
+    environment:
+      OPENSEARCH_HOSTS: '["http://opensearch:9200"]'
+      DISABLE_SECURITY_DASHBOARDS_PLUGIN: "true" # dev-only
+    ports:
+      - "127.0.0.1:${DASHBOARDS_PORT:-5601}:5601"
+    depends_on:
+      opensearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:5601/api/status >/dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 60s
+    restart: unless-stopped
+
+  # Quality gates in Linux, identical to CI. Needed on hosts where native tools are blocked
+  # (see docs/ENVIRONMENT.md). The project venv lives in a volume, not in the bind mount.
+  dev:
+    image: astral/uv:${UV_IMAGE_TAG:-0.13.8-python3.12-trixie-slim}
+    profiles: ["dev"]
+    working_dir: /work
+    environment:
+      UV_PROJECT_ENVIRONMENT: /opt/venv
+      UV_LINK_MODE: copy
+      UV_FROZEN: "1"
+      TB_OPENSEARCH__URL: http://opensearch:9200
+    volumes:
+      - .:/work
+      - uv-cache:/root/.cache/uv
+      - dev-venv:/opt/venv
+    entrypoint: ["bash"]
+
+  # Placeholder for a future Wazuh adapter (ADR 0004). Intentionally has no services yet:
+  # add wazuh.manager / wazuh.indexer here under `profiles: ["wazuh"]`.
+
+volumes:
+  opensearch-data:
+  uv-cache:
+  dev-venv:

@@ -1,0 +1,17 @@
+# Evaluation splits, by scenario only (ADR 0007). Edit, then run `tb splits freeze`.
+# Later phases refuse to run if this file or the frozen manifest changes without
+# `--allow-split-change`.
+
+dev:
+  scenarios: [russellmitchell, fox, harrison, santos]
+test:
+  # Held out. shaw (exfiltration not visible in DNS) and wheeler (no password cracking)
+  # carry documented attack variations.
+  scenarios: [shaw, wardbeck, wheeler, wilson]
+
+dev_sample:
+  scenario: russellmitchell
+  size: 100
+  attack_fraction: 0.5
+  label_method: ait-event-v1
+  seed: 20261202

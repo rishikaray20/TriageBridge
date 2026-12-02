@@ -1,0 +1,86 @@
+# AIT-LDSv2 and AIT-ADS. Every URL, size and MD5 below was verified on 2026-12-02 against the
+# Zenodo REST API and GitHub; see docs/datasets.md and docs/notes/dataset_sources.md.
+# Simulation windows are from the AIT-LDS V2.1 Zenodo description (UTC).
+
+log_dataset:
+  name: AIT-LDSv2
+  version: "2.1"
+  record_doi: 10.5281/zenodo.19483937
+  concept_doi: 10.5281/zenodo.5789063
+
+alert_dataset:
+  name: AIT-ADS
+  version: "1"
+  record_doi: 10.5281/zenodo.8263181
+
+# Alert files to load into the SIEM (ADR 0005). Add "aminer" to include AMiner alerts.
+alert_sources: [wazuh]
+
+# Shared artifacts, downloaded once.
+shared_artifacts:
+  ait_ads:
+    name: ait_ads.zip
+    url: https://zenodo.org/api/records/8263181/files/ait_ads.zip/content
+    size_bytes: 96202946
+    md5: 43db6b1f0996e0024befd617706c50e9
+  ait_ads_phase_labels:
+    name: labels.csv
+    url: https://zenodo.org/api/records/8263181/files/labels.csv/content
+    size_bytes: 3703
+    md5: 60ff33796c77fd2136c4d1a4bc841bd9
+  # The dataset authors' per-alert labels (GPL-3.0 repository, pinned commit; ADR 0006).
+  ait_ads_alert_labels:
+    name: alerts_csv.zip
+    url: https://raw.githubusercontent.com/ait-aecid/alert-data-set/5459b57d1cc3ad359172c851104f4e6ed5d595d0/alerts_csv/alerts_csv.zip
+    size_bytes: 3429496
+    md5: 288b6650d569c290fb6609a68d866a4d
+
+scenarios:
+  russellmitchell:
+    start: "2022-01-21T00:00:00+00:00"
+    end: "2022-01-25T00:00:00+00:00"
+    archive: { name: russellmitchell_no-pcaps.zip, size_bytes: 522084364, md5: abb43a46c70939ad9f98669e3510d2b7 }
+  fox:
+    start: "2022-01-15T00:00:00+00:00"
+    end: "2022-01-20T00:00:00+00:00"
+    archive: { name: fox_no-pcaps.zip, size_bytes: 688586900, md5: 27b09dd2876ec08ee99a9b53e8718c92 }
+  harrison:
+    start: "2022-02-04T00:00:00+00:00"
+    end: "2022-02-09T00:00:00+00:00"
+    archive: { name: harrison_no-pcaps.zip, size_bytes: 667985140, md5: 4e837053ce4c5496227e0a3b65048c1c }
+  santos:
+    start: "2022-01-14T00:00:00+00:00"
+    end: "2022-01-18T00:00:00+00:00"
+    archive: { name: santos_no-pcaps.zip, size_bytes: 576734274, md5: cb484a2c55ea03c63c556f0531fe8367 }
+  shaw:
+    start: "2022-01-25T00:00:00+00:00"
+    end: "2022-01-31T00:00:00+00:00"
+    archive: { name: shaw_no-pcaps.zip, size_bytes: 1319137852, md5: f890a1f52bc9f893b44254ad86118e39 }
+  wardbeck:
+    start: "2022-01-19T00:00:00+00:00"
+    end: "2022-01-24T00:00:00+00:00"
+    archive: { name: wardbeck_no-pcaps.zip, size_bytes: 818462147, md5: 14eeacd83571a83615c2cce1f6a6eacf }
+  wheeler:
+    start: "2022-01-26T00:00:00+00:00"
+    end: "2022-01-31T00:00:00+00:00"
+    archive: { name: wheeler_no-pcaps.zip, size_bytes: 767673839, md5: 774a146275a22707ee78bcb4574aca23 }
+  wilson:
+    start: "2022-02-03T00:00:00+00:00"
+    end: "2022-02-09T00:00:00+00:00"
+    archive: { name: wilson_no-pcaps.zip, size_bytes: 1083526183, md5: 98285593473dc05d0a6899f7cdefcd2d }
+
+# URL template for scenario archives (AIT-LDS V2.1 record).
+archive_url_template: https://zenodo.org/api/records/19483937/files/{name}/content
+
+# Ingestion scope (ADR 0009). Paths are relative to gather/<host>/logs/.
+excluded_hosts: [attacker_0]
+excluded_log_globs:
+  - "sm.log*"            # user-simulation driver logs (simulation artefact)
+  - "suricata/stats.log*" # engine performance counters
+  - "suricata/suricata*.log*"
+  - "suricata/fast.log*" # duplicates eve.json alerts
+  - "logstash/*"          # system metrics
+  - "journal/*"           # binary systemd journals
+  - "downloads/*"         # user documents
+  - "redis/*"
+  - "shorewall-init.log*"
