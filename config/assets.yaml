@@ -1,0 +1,55 @@
+# Offline asset roles for the `enrich_entity` tool (no network calls).
+#
+# Derived from the AIT-LDSv2 host inventories (`processing/config/servers.yaml`: inventory
+# key, `groups` and `fqdns`), checked on 2026-12-03 for russellmitchell, fox, harrison and
+# santos (see docs/notes/field_mapping.md, "Asset roles"). The inventory key is the
+# `host.name` in the SIEM; addresses come from the scenario catalogue at run time.
+#
+# Leakage rule (ADR 0009): roles describe the business function of documented hosts only.
+# Hosts in no rule below (including any host the catalogue drops) are reported as
+# "undocumented"; a role never says anything about the attack. A unit test rejects
+# attack-related words here.
+#
+# Rules are matched in order against the inventory key (shell-style patterns); the first
+# match wins.
+version: 1
+rules:
+  - match: "internal_employee_*"
+    role: employee workstation on the internal network
+    zone: intranet
+  - match: "remote_employee_*"
+    role: remote employee workstation (connects through the company VPN)
+    zone: internet
+  - match: "ext_user_*"
+    role: external user machine (customer or partner on the internet)
+    zone: internet
+  - match: "mail"
+    role: company mail server (SMTP/IMAP, webmail)
+    zone: dmz
+  - match: "*_mail"
+    role: mail server of an external organisation
+    zone: internet
+  - match: "webserver"
+    role: company web server and reverse proxy
+    zone: dmz
+  - match: "cloud_share"
+    role: company cloud file share (web)
+    zone: dmz
+  - match: "vpn"
+    role: company VPN gateway (OpenVPN)
+    zone: dmz
+  - match: "intranet_server"
+    role: intranet web server
+    zone: intranet
+  - match: "internal_share"
+    role: internal file share
+    zone: intranet
+  - match: "monitoring"
+    role: monitoring server
+    zone: intranet
+  - match: "inet-firewall"
+    role: perimeter firewall, gateway and DNS forwarder
+    zone: perimeter
+  - match: "inet-dns"
+    role: public DNS server on the internet
+    zone: internet

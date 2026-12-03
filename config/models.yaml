@@ -1,0 +1,121 @@
+# Candidate chat models (ADR 0011 point 5, ADR 0013). Loaded by
+# triagebench.adapters.llm.models_config.load_model_registry.
+#
+# Facts verified 2026-12-03 (see docs/notes/ollama_api.md, "Model registry"):
+# - approx_size_gb: sum of layer sizes in https://registry.ollama.ai/v2/library/<name>/manifests/<tag>
+#   (llama3.2:3b and qwen3:4b re-checked against the local /api/tags `size`).
+# - capabilities: the tools/thinking badges on https://ollama.com/library/<name> (pulled
+#   models re-checked against the local /api/tags `capabilities`, which also lists the
+#   implicit `completion`). gemma3 has no tool support and is excluded.
+# - fits_this_machine: 7.7 GB RAM, CPU only, OpenSearch alongside -> only the 3-4b band.
+#
+# bands: 3-4b, 7-9b, 12-14b. provider: ollama | openai_compatible (off by default).
+# Per-model `params` override `defaults` (keys: temperature, seed, num_ctx, max_tokens,
+# top_p, think).
+
+version: 1
+default_small: llama3.2:3b
+
+defaults:
+  temperature: 0.0
+  seed: 0
+  num_ctx: 8192
+  max_tokens: 1024
+  think: false
+
+models:
+  # ---------------------------------------------------------------- 3-4b
+  - name: llama3.2:3b
+    family: llama
+    band: 3-4b
+    provider: ollama
+    approx_size_gb: 2.02
+    capabilities: [tools]
+    pulled: true
+    fits_this_machine: true
+    source: https://ollama.com/library/llama3.2
+  - name: qwen3:4b
+    family: qwen
+    band: 3-4b
+    provider: ollama
+    approx_size_gb: 2.50
+    capabilities: [tools, thinking]
+    pulled: true
+    fits_this_machine: true
+    source: https://ollama.com/library/qwen3
+  - name: ministral-3:3b
+    family: mistral
+    band: 3-4b
+    provider: ollama
+    approx_size_gb: 2.95
+    capabilities: [tools]
+    pulled: false
+    fits_this_machine: true
+    source: https://ollama.com/library/ministral-3
+  - name: granite4:3b
+    family: granite
+    band: 3-4b
+    provider: ollama
+    approx_size_gb: 2.10
+    capabilities: [tools]
+    pulled: false
+    fits_this_machine: true
+    source: https://ollama.com/library/granite4
+
+  # ---------------------------------------------------------------- 7-9b
+  - name: qwen3:8b
+    family: qwen
+    band: 7-9b
+    provider: ollama
+    approx_size_gb: 5.23
+    capabilities: [tools, thinking]
+    pulled: false
+    fits_this_machine: false
+    source: https://ollama.com/library/qwen3
+  - name: llama3.1:8b
+    family: llama
+    band: 7-9b
+    provider: ollama
+    approx_size_gb: 4.92
+    capabilities: [tools]
+    pulled: false
+    fits_this_machine: false
+    source: https://ollama.com/library/llama3.1
+  - name: ministral-3:8b
+    family: mistral
+    band: 7-9b
+    provider: ollama
+    approx_size_gb: 6.02
+    capabilities: [tools]
+    pulled: false
+    fits_this_machine: false
+    source: https://ollama.com/library/ministral-3
+
+  # ---------------------------------------------------------------- 12-14b
+  - name: qwen3:14b
+    family: qwen
+    band: 12-14b
+    provider: ollama
+    approx_size_gb: 9.28
+    capabilities: [tools, thinking]
+    pulled: false
+    fits_this_machine: false
+    source: https://ollama.com/library/qwen3
+  - name: ministral-3:14b
+    family: mistral
+    band: 12-14b
+    provider: ollama
+    approx_size_gb: 9.08
+    capabilities: [tools]
+    pulled: false
+    fits_this_machine: false
+    source: https://ollama.com/library/ministral-3
+  - name: gemma4:12b
+    family: gemma
+    band: 12-14b
+    provider: ollama
+    approx_size_gb: 8.02
+    capabilities: [tools, thinking]
+    pulled: false
+    fits_this_machine: false
+    source: https://ollama.com/library/gemma4

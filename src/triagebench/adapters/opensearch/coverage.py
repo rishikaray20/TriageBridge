@@ -1,8 +1,11 @@
 """OpenSearch implementation of `CoverageInspector`.
 
-For each source, counts events in the window and finds empty fixed-size buckets with a
-`date_histogram` (`min_doc_count: 0`, bounded to the window). Consecutive empty buckets are
-merged into one gap. Bucket size is configurable (`coverage.bucket_minutes`).
+For each source, counts events in the window (a `filter` aggregation) and finds empty
+fixed-size buckets with a `date_histogram` (`min_doc_count: 0`). Buckets are aligned to the
+epoch; a bucket that the window cuts is judged over its whole period, so a few empty minutes
+at a window edge are not reported as a gap when the source logged earlier in that bucket.
+Empty buckets are clipped to the window and consecutive ones merged into one gap. Bucket
+size is configurable (`coverage.bucket_minutes`).
 """
 
 from __future__ import annotations
@@ -48,7 +51,7 @@ class OpenSearchCoverageInspector:
         self, index: str, window: TimeWindow, source: EventDataset, host: str | None
     ) -> SourceCoverage:
         response = self._gateway.search(index, self._body(window, source, host))
-        count = int(response["hits"]["total"]["value"])
+        count = int(response["aggregations"]["in_window"]["doc_count"])
         buckets = response["aggregations"]["per_bucket"]["buckets"]
         empty = [
             datetime.fromtimestamp(int(bucket["key"]) / 1000, tz=UTC)
@@ -59,13 +62,18 @@ class OpenSearchCoverageInspector:
         return SourceCoverage(source=source, window=window, event_count=count, gaps=gaps, host=host)
 
     def _body(self, window: TimeWindow, source: EventDataset, host: str | None) -> Body:
-        start, end = window.start.isoformat(), window.end.isoformat()
-        last = window.end - timedelta(milliseconds=1)
+        outer = aligned(window, self._bucket)
+        start, end = outer.start.isoformat(), outer.end.isoformat()
+        last = outer.end - timedelta(milliseconds=1)
+        in_window = {
+            "range": {"@timestamp": {"gte": window.start.isoformat(), "lt": window.end.isoformat()}}
+        }
         return {
             "size": 0,
-            "track_total_hits": True,
+            "track_total_hits": False,
             "query": {"bool": {"filter": scope_filters(start, end, [source.value], host)}},
             "aggs": {
+                "in_window": {"filter": in_window},
                 "per_bucket": {
                     "date_histogram": {
                         "field": "@timestamp",
@@ -73,9 +81,17 @@ class OpenSearchCoverageInspector:
                         "min_doc_count": 0,
                         "extended_bounds": {"min": start, "max": last.isoformat()},
                     }
-                }
+                },
             },
         }
+
+
+def aligned(window: TimeWindow, bucket: timedelta) -> TimeWindow:
+    """`window` widened to whole epoch-aligned buckets."""
+    step = bucket.total_seconds()
+    start = window.start.timestamp() // step * step
+    end = -(-window.end.timestamp() // step) * step
+    return TimeWindow(datetime.fromtimestamp(start, tz=UTC), datetime.fromtimestamp(end, tz=UTC))
 
 
 def _merge_gaps(

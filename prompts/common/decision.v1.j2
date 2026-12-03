@@ -1,0 +1,6 @@
+{% if stop_reason == "step_budget" %}
+The tool budget is used up. No more tool calls.
+{% elif stop_reason == "loop_detected" %}
+You repeated the same tool call. No more tool calls.
+{% endif %}
+{% include "common/decision_format.v1.j2" %}

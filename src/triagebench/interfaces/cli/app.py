@@ -8,10 +8,12 @@ from typing import Annotated
 
 import typer
 
+from triagebench.application.runs import RunReport
 from triagebench.bootstrap.container import Container
 from triagebench.bootstrap.logging import configure_logging, new_run_id
 from triagebench.bootstrap.settings import Settings
 from triagebench.domain.errors import TriageBenchError
+from triagebench.domain.splits import SplitName
 from triagebench.interfaces.cli.progress import ConsoleProgress
 from triagebench.ports.system import ServiceHealth
 
@@ -23,12 +25,26 @@ labels_app = typer.Typer(
     help="Ground-truth labels (stored outside the SIEM).", no_args_is_help=True
 )
 splits_app = typer.Typer(help="Frozen evaluation splits.", no_args_is_help=True)
+triage_app = typer.Typer(
+    help="Triage dev alerts with a strategy (decision support only).", no_args_is_help=True
+)
+ledger_app = typer.Typer(help="Investigation ledgers.", no_args_is_help=True)
+baselines_app = typer.Typer(
+    help="Classical baselines (train on dev scenarios).", no_args_is_help=True
+)
 app.add_typer(env_app, name="env")
 app.add_typer(lab_app, name="lab")
 app.add_typer(data_app, name="data")
 data_app.add_typer(labels_app, name="labels")
 app.add_typer(splits_app, name="splits")
+app.add_typer(baselines_app, name="baselines")
+app.add_typer(triage_app, name="triage")
+app.add_typer(ledger_app, name="ledger")
 
+StrategyOption = Annotated[str, typer.Option("--strategy", help="Name in config/strategies.yaml.")]
+ModelOption = Annotated[
+    str, typer.Option("--model", help="Name in config/models.yaml (ignored by baselines).")
+]
 ScenarioOption = Annotated[str, typer.Option("--scenario", "-s", help="Scenario name.")]
 
 
@@ -205,6 +221,86 @@ def splits_verify(
     with _container() as container:
         manifest = container.split_guard().verify(allow_change=allow_split_change)
     _ok(f"splits verified, sha256 {manifest.content_hash()}")
+
+
+@triage_app.command("one")
+def triage_one(
+    alert_id: Annotated[str, typer.Option("--alert-id", help="A dev-split alert id.")],
+    strategy: StrategyOption,
+    model: ModelOption = "llama3.2:3b",
+) -> None:
+    """Triage one dev alert; print decision, rationale, gate result and ledger path."""
+    with _container() as container:
+        report = container.triage_run_service().one(alert_id, strategy, model)
+    outcome = report.outcomes[0]
+    typer.echo(f"decision:  {outcome.decision.upper()}" + (" (forced)" if outcome.forced else ""))
+    if outcome.forced:
+        typer.echo(f"forced by: {outcome.forced_reason}")
+    typer.echo(f"rationale: {outcome.rationale}")
+    if outcome.gate is not None:
+        gate = "passed" if outcome.gate.passed else "failed: " + ", ".join(outcome.gate.unmet)
+        typer.echo(f"gate:      {gate}")
+    typer.echo(
+        f"steps {outcome.steps}  tokens {outcome.prompt_tokens}+{outcome.completion_tokens}  "
+        f"{outcome.seconds:.1f} s  parse failures {outcome.parse_failures}"
+    )
+    _ok(f"ledger: {report.ledger_location}")
+
+
+@triage_app.command("sample")
+def triage_sample(
+    strategy: StrategyOption,
+    model: ModelOption = "llama3.2:3b",
+    split: Annotated[
+        SplitName, typer.Option("--split", help="Only dev in Phase 2.")
+    ] = SplitName.DEV,
+    n: Annotated[int, typer.Option("--n", help="Alerts from the frozen dev sample.")] = 20,
+) -> None:
+    """Triage the first n alerts of the frozen dev sample (same alerts for every strategy)."""
+    with _container() as container:
+        report = container.triage_run_service().sample(
+            split, n, strategy, model, progress=ConsoleProgress()
+        )
+    _print_run(report)
+
+
+def _print_run(report: RunReport) -> None:
+    for outcome in report.outcomes:
+        forced = f" forced: {outcome.forced_reason}" if outcome.forced else ""
+        typer.echo(
+            f"{outcome.alert_id:22} {outcome.decision:8} steps {outcome.steps:2}  "
+            f"{outcome.seconds:7.1f} s{forced}"
+        )
+    for key, value in report.summary().items():
+        typer.echo(f"{key:24} {value}")
+    _ok(f"ledger: {report.ledger_location}")
+
+
+@ledger_app.command("verify")
+def ledger_verify(
+    location: Annotated[str, typer.Argument(help="Path of a run ledger (.jsonl).")],
+) -> None:
+    """Recompute a ledger's hash chain; exit 1 if any entry was changed."""
+    with _container() as container:
+        result = container.ledger_reader().verify(location)
+    if not result.valid:
+        typer.secho(
+            f"BROKEN at line {result.first_bad_line}: {result.reason}",
+            fg=typer.colors.RED,
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    _ok(f"ledger valid: {result.entries} entries")
+
+
+@baselines_app.command("train")
+def baselines_train() -> None:
+    """Train the GBDT baseline and tune the severity threshold on dev scenarios (ADR 0016)."""
+    with _container() as container:
+        report = container.baseline_training_service().train()
+    for line in report.lines():
+        typer.echo(line)
+    _ok(f"baseline model {report.model_hash}")
 
 
 def main() -> None:

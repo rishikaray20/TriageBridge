@@ -1,7 +1,7 @@
 # CLAUDE.md: working on TriageBench-Local
 
 Research software for an arXiv paper: can small local LLM agents triage SOC alerts without
-silently dismissing attacks? Read `README.md`, `docs/architecture.md` and `docs/adr/` first.
+silently dismissing attacks? Read `README.md`, `docs/architecture.md`, `docs/agent_design.md` and `docs/adr/` first.
 
 ## Non-negotiables
 
@@ -22,17 +22,38 @@ silently dismissing attacks? Read `README.md`, `docs/architecture.md` and `docs/
 ## Architecture rules (ADR 0001)
 
 - Layers: `domain` < `ports` < `application` < `adapters` / `evaluation` < `bootstrap` <
-  `interfaces/cli`. Dependencies point inwards; import-linter enforces 7 contracts.
+  `interfaces/cli`. Dependencies point inwards; import-linter enforces 8 contracts. The
+  eighth proves that no tool, strategy, run service, model, prompt or ledger code can
+  import ground truth (labels reach only `evaluation` and the data-building services).
 - `domain`: standard library only. Frozen dataclasses with `slots=True`; invariants in
   `__post_init__`, raising `InvariantViolationError`. Datetimes are timezone-aware UTC.
 - `ports`: `typing.Protocol`s, no I/O imports.
 - `application`: use cases that depend on ports only; no I/O libraries.
 - `adapters`: implement ports; translate library exceptions to domain errors
   (`ExternalServiceError`, `IntegrityError`, `NotFoundError`, `ConfigurationError`).
-- pydantic only at the edges (config files, settings). Never in the domain.
+- pydantic only at the edges (config files, settings, and the LLM edge: tool argument
+  schemas and model output schemas, ADR 0013). Never in the domain.
 - `bootstrap/container.py` is the only place that creates concrete adapters.
 - Open for extension: new log formats are new `LogParser`s in the parser table; new label
   methods are new `LabelProvider`s with a new method version.
+
+## Agents and prompts (Phase 2, ADR 0012-0016)
+
+- Every prompt is a versioned Jinja2 template under `prompts/`; never prompt text in Python.
+  The `name@version` goes into every ledger entry. Changing a template's text means a new
+  version file, and the golden files must be regenerated on purpose.
+- Prompts never contain dataset names, scenario names, attack-step names or anything
+  derived from labels; a denylist test scans every rendered prompt.
+- Failures are data: model errors, invalid JSON (one repair retry), unknown tools and
+  invalid arguments are recorded in the ledger and end in a forced ESCALATE, never a crash.
+- Tools see only the time horizon around the alert (default 24 h back, 1 h ahead) and
+  depend only on `TelemetryQuery`, `CoverageInspector`, `AlertSearch`, `AssetDirectory`.
+- The evidence-sufficiency gate is plain code. `config/checklists.yaml` is versioned and
+  owner-reviewed; change it only with a new `version`.
+- New strategies, tools and model backends are new classes registered in their registry
+  (`StrategyRegistry`, `ToolRegistry`, `config/models.yaml`); existing classes stay closed.
+- Phase 2 runs touch the dev split only (`tb triage` refuses test alerts); baselines train
+  and tune on dev scenarios only (ADR 0016).
 
 ## Code standards
 
@@ -51,9 +72,11 @@ silently dismissing attacks? Read `README.md`, `docs/architecture.md` and `docs/
 - Markers: `unit` (fast, no I/O beyond `tmp_path`), `integration` (live OpenSearch),
   `slow` (real downloaded data). Every test module sets `pytestmark`.
 - Coverage >= 85 % on `domain` and `application` (unit run).
-- Unit tests use synthetic data only (ADR 0008): `tests/builders.py`, `tests/fakes.py`,
-  `tests/unit/adapters/ait_fixture.py`. Fakes must pass the contract suites in
-  `tests/contracts`.
+- Unit tests use synthetic data only (ADR 0008): `tests/builders.py`, `tests/fakes*.py`
+  (`fakes_llm.py` has the scripted `FakeChatModel`, `fakes_tools.py` the telemetry and alert
+  fakes, `fakes_ledger.py` the in-memory ledger), `tests/unit/adapters/ait_fixture.py`.
+  Fakes must pass the contract suites in `tests/contracts`.
+- Marker `llm`: needs a running Ollama with the smallest configured model (slow).
 - Integration tests use a random index prefix and clean up; they never touch the lab's real
   indices except the read-only leakage scan.
 
@@ -68,6 +91,12 @@ docker compose --profile dev run --rm dev scripts/gates.sh        # static gates
 docker compose --profile dev run --rm dev scripts/gates.sh integration
 uv run python -m pytest -m unit                                   # native unit tests
 uv run python -m triagebench --help                               # CLI (not tb.exe)
+uv run python -m triagebench triage one --alert-id X --strategy react --model llama3.2:3b
+uv run python -m triagebench ledger verify data/runs/<run_id>.jsonl
 ```
+
+Ollama runs natively (`http://localhost:11434`). LightGBM works natively; scikit-learn does
+not (Smart App Control blocks scipy DLLs). Memory is tight (7.7 GB): run one model at a time
+and keep the OpenSearch heap small while models run.
 
 From Git Bash prefix docker commands with `MSYS_NO_PATHCONV=1`.

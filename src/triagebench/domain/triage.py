@@ -1,6 +1,5 @@
-"""Triage decision types, defined now so Phase 2 agents can be added without edits.
+"""Triage decisions, evidence-sufficiency gate results and outcomes.
 
-Phase 1 defines types only; decision logic arrives with the agents in Phase 2.
 TriageBench is decision support: a DISMISS is a recommendation to an analyst, never an
 automatic closure.
 """
@@ -10,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import StrEnum
 
+from triagebench.domain.errors import InvariantViolationError
 from triagebench.domain.query import QueryResult
 
 
@@ -18,6 +18,33 @@ class TriageDecision(StrEnum):
 
     DISMISS = "dismiss"
     ESCALATE = "escalate"
+
+
+class GateRequirement(StrEnum):
+    """The conditions the evidence-sufficiency gate checks before allowing a DISMISS."""
+
+    COVERAGE_VERIFIED = "coverage_verified"
+    POSITIVE_BENIGN_EVIDENCE = "positive_benign_evidence"
+    EMPTY_RESULTS_COVERED = "empty_results_covered"
+    CHECKLIST_SATISFIED = "checklist_satisfied"
+
+
+@dataclass(frozen=True, slots=True)
+class GateResult:
+    """One evaluation of the evidence-sufficiency gate.
+
+    `unmet` lists the failed requirements; `messages` explains each in words an agent can act
+    on (they are shown to the model in the extra investigation round).
+    """
+
+    unmet: tuple[GateRequirement, ...]
+    messages: tuple[str, ...] = ()
+    round_index: int = 0
+
+    @property
+    def passed(self) -> bool:
+        """True if every requirement is met."""
+        return not self.unmet
 
 
 @dataclass(frozen=True, slots=True)
@@ -30,7 +57,7 @@ class EvidenceItem:
 
 @dataclass(frozen=True, slots=True)
 class TriageOutcome:
-    """An agent's decision for one alert, with its evidence and rationale."""
+    """A strategy's decision for one alert, with rationale and run accounting."""
 
     alert_id: str
     decision: TriageDecision
@@ -38,3 +65,27 @@ class TriageOutcome:
     rationale: str
     strategy: str
     model: str
+    run_id: str = ""
+    steps: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    seconds: float = 0.0
+    parse_failures: int = 0
+    gate: GateResult | None = None
+    # True when the decision is ESCALATE because a rule forced it (gate, budget, tie,
+    # parse failure, challenger), not because the model chose it.
+    forced: bool = False
+    forced_reason: str = ""
+    # Strategy-specific score in [0, 1] (classifier probability, vote share), if any.
+    score: float | None = None
+
+    def __post_init__(self) -> None:
+        """Counts are non-negative; a forced outcome escalates and says why."""
+        if min(self.steps, self.prompt_tokens, self.completion_tokens, self.parse_failures) < 0:
+            raise InvariantViolationError("TriageOutcome counts must be >= 0")
+        if self.forced and (
+            self.decision is not TriageDecision.ESCALATE or not self.forced_reason.strip()
+        ):
+            raise InvariantViolationError("a forced outcome must ESCALATE and give a reason")
+        if self.score is not None and not 0.0 <= self.score <= 1.0:
+            raise InvariantViolationError("score must be in [0, 1]")

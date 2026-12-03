@@ -7,6 +7,8 @@ adapters. Ground-truth adapters are wired only by the data-building factories be
 
 from __future__ import annotations
 
+import time
+import uuid
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime, timedelta
 from functools import cached_property
@@ -15,6 +17,10 @@ from typing import Self
 
 import httpx
 
+from triagebench.adapters.assets.directory import YamlAssetDirectory
+from triagebench.adapters.classifier.lightgbm_store import LightGbmModelStore, LightGbmTrainer
+from triagebench.adapters.config.checklists import load_checklist
+from triagebench.adapters.config.strategies import load_strategy_specs
 from triagebench.adapters.datasets.ait.alerts import AitAminerAlertSource, AitWazuhAlertSource
 from triagebench.adapters.datasets.ait.catalog import AitScenarioCatalog
 from triagebench.adapters.datasets.ait.config import AitConfig, load_ait_config
@@ -29,6 +35,13 @@ from triagebench.adapters.ground_truth.ait_labels import (
     AitTimeLabelProvider,
 )
 from triagebench.adapters.ground_truth.sqlite_repository import SqliteGroundTruthRepository
+from triagebench.adapters.ledger.jsonl import JsonlLedgerFactory, JsonlLedgerReader
+from triagebench.adapters.llm.cache import CachedChatModel
+from triagebench.adapters.llm.models_config import (
+    ModelRegistry,
+    build_chat_model,
+    load_model_registry,
+)
 from triagebench.adapters.opensearch.alerts import OpenSearchAlertStore
 from triagebench.adapters.opensearch.coverage import OpenSearchCoverageInspector
 from triagebench.adapters.opensearch.gateway import OpenSearchGateway, build_client
@@ -37,6 +50,7 @@ from triagebench.adapters.opensearch.telemetry import (
     OpenSearchTelemetryQuery,
     OpenSearchTelemetryWriter,
 )
+from triagebench.adapters.prompts.jinja import JinjaPromptRenderer
 from triagebench.adapters.storage.checkpoints import JsonCheckpointStore
 from triagebench.adapters.storage.markdown_report import MarkdownDataReportWriter
 from triagebench.adapters.storage.splits import FileSplitStore
@@ -49,12 +63,26 @@ from triagebench.application.lab import LabService
 from triagebench.application.labels import GroundTruthBuildService
 from triagebench.application.parsing import ParserRegistry
 from triagebench.application.reporting import DataReportService
+from triagebench.application.runs import RunEnvironment, TriageRunService
 from triagebench.application.splits import SplitFreezeService, SplitGuard
+from triagebench.application.strategies.classical.factories import (
+    ClassicalDeps,
+    register_classical_strategies,
+    severity_k_from,
+)
+from triagebench.application.strategies.llm_factory import LlmStrategyDeps, register_llm_strategies
+from triagebench.application.strategies.registry import StrategyRegistry
+from triagebench.application.tools.defaults import default_tools
+from triagebench.application.tools.registry import ToolRegistry
 from triagebench.bootstrap.settings import Settings
 from triagebench.domain.errors import ConfigurationError
+from triagebench.domain.investigation import TimeHorizon
+from triagebench.evaluation.baselines import BaselineTrainingService
 from triagebench.ports.alerts import AlertSource
 from triagebench.ports.datasets import ScenarioCatalog
 from triagebench.ports.ground_truth import LabelProvider
+from triagebench.ports.ledger import LedgerReader
+from triagebench.ports.llm import ChatModel
 from triagebench.ports.system import ProgressSink
 from triagebench.ports.telemetry import CoverageInspector, TelemetryQuery
 
@@ -69,6 +97,7 @@ class Container:
         """Keep the settings; everything else is built lazily."""
         self._settings = settings
         self._http_clients: list[httpx.Client] = []
+        self._chat_models: dict[str, CachedChatModel] = {}
 
     def __enter__(self) -> Self:
         """Use the container as a context manager so clients are closed."""
@@ -84,6 +113,9 @@ class Container:
         for client in self._http_clients:
             client.close()
         self._http_clients.clear()
+        for model in self._chat_models.values():
+            model.close()
+        self._chat_models.clear()
 
     @property
     def settings(self) -> Settings:
@@ -243,3 +275,108 @@ class Container:
     def split_guard(self) -> SplitGuard:
         """Checks frozen splits (used by Phase 2 and 3 entry points)."""
         return SplitGuard(self._split_store())
+
+    # ---------------------------------------------------------------- classical baselines
+    @cached_property
+    def classifier_store(self) -> LightGbmModelStore:
+        """Persisted LightGBM baselines, addressed by content hash (ADR 0016)."""
+        return LightGbmModelStore(self._settings.paths.baselines_dir, lambda: datetime.now(UTC))
+
+    def baseline_training_service(self) -> BaselineTrainingService:
+        """Trains the GBDT and tunes severity k on dev scenarios (reads labels)."""
+        return BaselineTrainingService(
+            catalog=self.catalog,
+            alerts=self.alert_store,
+            labels=self._label_repository(),
+            guard=self.split_guard(),
+            trainer=LightGbmTrainer(),
+            store=self.classifier_store,
+        )
+
+    # ---------------------------------------------------------------- agents (Phase 2)
+    @cached_property
+    def model_registry(self) -> ModelRegistry:
+        """Candidate models from `config/models.yaml`."""
+        return load_model_registry(self._settings.paths.models_config)
+
+    def chat_model(self, name: str) -> ChatModel:
+        """The configured model behind the response cache (one instance per name)."""
+        if name not in self._chat_models:
+            inner = build_chat_model(self.model_registry.get(name), self._settings.llm)
+            self._chat_models[name] = CachedChatModel(
+                inner, self._settings.paths.llm_cache, enabled=self._settings.llm.cache_enabled
+            )
+        return self._chat_models[name]
+
+    @cached_property
+    def horizon(self) -> TimeHorizon:
+        """Tool time horizon (ADR 0012)."""
+        config = self._settings.investigation
+        return TimeHorizon(
+            timedelta(hours=config.look_back_hours), timedelta(hours=config.look_ahead_hours)
+        )
+
+    @cached_property
+    def tool_registry(self) -> ToolRegistry:
+        """The investigation tools over the SIEM and the asset directory."""
+        catalog = self.catalog
+        assets = YamlAssetDirectory.from_file(
+            self._settings.paths.assets_config, hosts_of=lambda name: catalog.get(name).hosts
+        )
+        config = self._settings.investigation
+        tools = default_tools(
+            self.telemetry_query,
+            self.coverage_inspector,
+            self.alert_store,
+            assets,
+            config.max_rows,
+            config.max_result_chars,
+        )
+        return ToolRegistry(tools)
+
+    @cached_property
+    def strategy_registry(self) -> StrategyRegistry:
+        """Configured strategies with LLM and classical factories registered."""
+        paths = self._settings.paths
+        registry = StrategyRegistry(load_strategy_specs(paths.strategies_config))
+        tools = self.tool_registry
+        llm_deps = LlmStrategyDeps(
+            chat_model=self.chat_model,
+            tools=tools,
+            renderer=JinjaPromptRenderer(paths.prompts_dir),
+            checklist=load_checklist(paths.checklists_config, known_tools=tools.names),
+            params=self.model_registry.default().params,
+            clock=time.monotonic,
+            wall_clock=lambda: datetime.now(UTC),
+        )
+        register_llm_strategies(registry, llm_deps)
+        store = self.classifier_store
+        register_classical_strategies(
+            registry,
+            ClassicalDeps(
+                alert_search=self.alert_store,
+                load_classifier=store.load,
+                severity_k=lambda: severity_k_from(store.load("latest")),
+                now=lambda: datetime.now(UTC),
+            ),
+        )
+        return registry
+
+    def triage_run_service(self) -> TriageRunService:
+        """Runs strategies on dev alerts and writes one ledger per run."""
+        return TriageRunService(
+            self.strategy_registry.build,
+            self.alert_store,
+            self.split_guard(),
+            JsonlLedgerFactory(self._settings.paths.runs_dir),
+            RunEnvironment(self.horizon, lambda: datetime.now(UTC), _triage_run_id),
+        )
+
+    def ledger_reader(self) -> LedgerReader:
+        """Reads and verifies run ledgers."""
+        return JsonlLedgerReader()
+
+
+def _triage_run_id() -> str:
+    """A sortable, file-name-safe run id: UTC time plus a random suffix."""
+    return f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"

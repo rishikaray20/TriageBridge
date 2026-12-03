@@ -1,0 +1,93 @@
+# Triage strategies (docs/agent_design.md). Each entry: name (used on the CLI and in the
+# ledger), kind (factory key in the StrategyRegistry), description and kind-specific params.
+#
+# LLM params (all optional): tools (subset of registered tool names; default all),
+# max_steps (tool calls per investigation loop), max_identical_calls (loop detection),
+# max_tokens (prompt + completion over the whole alert), max_seconds (wall time per alert),
+# temperature and seed (override the llm defaults).
+# Kind-specific: self_consistency: samples, seeds (one per sample); self_refine:
+# refine_rounds; cove: verification_questions; evidence_sufficient: extra_round_steps,
+# challenger, challenger_temperature, summary_chars.
+version: 1
+
+strategies:
+  - name: direct_prompt
+    kind: direct_prompt
+    description: Alert only, no tools, one structured decision.
+    params:
+      max_tokens: 8000
+      max_seconds: 600
+
+  - name: react
+    kind: react
+    description: ReAct tool loop under a step budget (Yao et al. 2022).
+    params:
+      max_steps: 8
+      max_tokens: 60000
+      max_seconds: 1800
+
+  - name: self_consistency
+    kind: self_consistency
+    description: Three independent ReAct samples, majority vote, tie escalates (Wang et al. 2022).
+    params:
+      max_steps: 8
+      temperature: 0.7
+      samples: 3
+      seeds: [101, 202, 303]
+      max_tokens: 180000
+      max_seconds: 5400
+
+  - name: self_refine
+    kind: self_refine
+    description: ReAct, then feedback and refinement in the same context (Madaan et al. 2023).
+    params:
+      max_steps: 8
+      refine_rounds: 1
+      max_tokens: 80000
+      max_seconds: 2400
+
+  - name: cove
+    kind: cove
+    description: ReAct draft, verification questions answered in the same context, final decision (Dhuliawala et al. 2023).
+    params:
+      max_steps: 8
+      verification_questions: 3
+      max_tokens: 80000
+      max_seconds: 2400
+
+  - name: evidence_sufficient
+    kind: evidence_sufficient
+    description: ReAct plus the deterministic evidence-sufficiency gate; one extra round, then escalate (ADR 0014).
+    params:
+      max_steps: 8
+      extra_round_steps: 4
+      max_tokens: 90000
+      max_seconds: 2700
+
+  - name: evidence_sufficient_challenger
+    kind: evidence_sufficient
+    description: evidence_sufficient plus a fresh-context challenger of every gated dismissal (ADR 0015).
+    params:
+      max_steps: 8
+      extra_round_steps: 4
+      challenger: true
+      summary_chars: 300
+      max_tokens: 100000
+      max_seconds: 3000
+
+  # ---------------------------------------------------------------------------------
+  # Classical baselines (ADR 0016). They ignore --model; their model id is the trained
+  # classifier's hash. Train first: `tb baselines train`.
+  - name: escalate_all
+    kind: escalate_all
+    description: Escalate every alert (recall 1, no workload reduction).
+
+  - name: severity_threshold
+    kind: severity_threshold
+    description: Escalate if the Wazuh rule level >= k (k tuned on fox/harrison/santos); no level -> escalate.
+    params: {k: tuned}
+
+  - name: gbdt_classifier
+    kind: gbdt_classifier
+    description: LightGBM over alert metadata, trained on fox/harrison/santos (ADR 0016).
+    params: {model: latest, related_window_minutes: 60}

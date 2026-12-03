@@ -1,0 +1,14 @@
+{% include "common/alert.v1.j2" %}
+
+PROPOSED DECISION: {{ proposed_decision }}
+
+INVESTIGATION RESULTS
+{% for step in steps %}
+[step {{ step.step }}] {{ step.tool }} {{ step.arguments }} -> {{ step.status }} rows={{ step.row_count }}
+{{ step.text }}
+{% else %}
+(no tool results)
+{% endfor %}
+
+Reply with JSON only:
+{"verdict": "dismiss" if you agree the activity is benign, otherwise "escalate", "argument": "<the strongest attack explanation and why the evidence does or does not rule it out>"}

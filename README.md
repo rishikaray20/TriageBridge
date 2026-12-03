@@ -17,7 +17,15 @@ report ([architecture](docs/architecture.md#the-negative-evidence-rule-in-the-do
 
 **Phase 1 (data and lab foundation): done.** The lab stack, dataset download and
 verification, log parsing and ingestion into OpenSearch, alert loading, isolated ground truth,
-the data report and frozen splits. Phase 2 (agents) and Phase 3 (evaluation) are not started.
+the data report and frozen splits.
+
+**Phase 2 (agents): code complete, dev-sample runs in progress.** LLM layer (Ollama,
+OpenAI-compatible, response cache), eight coverage-aware investigation tools, a hash-chained
+investigation ledger, seven LLM strategies (direct prompt, ReAct, self-consistency,
+self-refine, CoVe, evidence-sufficient with a deterministic gate, and its challenger
+ablation) and three classical baselines (escalate-all, severity threshold, LightGBM), all
+behind one `TriageStrategy` interface. See [docs/PLAN_PHASE2.md](docs/PLAN_PHASE2.md) and
+[docs/agent_design.md](docs/agent_design.md). Phase 3 (evaluation) is not started.
 
 Headline numbers are in [docs/data_report.md](docs/data_report.md).
 
@@ -65,6 +73,8 @@ for the integration job.
 | [docs/data_report.md](docs/data_report.md) | generated alert and label statistics |
 | [docs/notes/](docs/notes/) | verified facts: sources, formats, field mapping, OpenSearch, dependencies |
 | [docs/PLAN_PHASE1.md](docs/PLAN_PHASE1.md) | Phase 1 plan and milestones |
+| [docs/PLAN_PHASE2.md](docs/PLAN_PHASE2.md) | Phase 2 plan, work packages, definition of done |
+| [docs/agent_design.md](docs/agent_design.md) | Strategies, tool loop, evidence-sufficiency gate |
 | [CLAUDE.md](CLAUDE.md) | engineering standards for contributors and coding agents |
 
 ## Data and licences

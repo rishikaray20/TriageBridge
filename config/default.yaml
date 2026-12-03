@@ -12,6 +12,14 @@ paths:
   splits_lock: config/splits.lock
   datasets_config: config/datasets/ait.yaml
   compose_file: docker-compose.yml
+  models_config: config/models.yaml
+  strategies_config: config/strategies.yaml
+  checklists_config: config/checklists.yaml
+  assets_config: config/assets.yaml
+  prompts_dir: prompts
+  runs_dir: data/runs
+  llm_cache: data/cache/llm.sqlite
+  baselines_dir: data/models
 
 opensearch:
   url: http://localhost:9200
@@ -28,6 +36,25 @@ labels:
 
 downloads:
   budget_gb: 10
+
+llm:
+  ollama_url: http://localhost:11434
+  request_timeout_seconds: 600
+  max_retries: 3
+  backoff_seconds: 2
+  # OpenAI-compatible servers (llama.cpp, vLLM, free tiers) are off by default. The key is
+  # read from the environment variable named here and never logged or stored.
+  openai_compatible_enabled: false
+  openai_compatible_url: http://localhost:8080/v1
+  openai_compatible_api_key_env: TB_OPENAI_API_KEY
+  cache_enabled: true
+
+investigation:
+  # Tools may look this far around the alert time (ADR 0012).
+  look_back_hours: 24
+  look_ahead_hours: 1
+  max_rows: 20
+  max_result_chars: 2400
 
 logging:
   level: INFO

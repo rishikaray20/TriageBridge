@@ -38,6 +38,14 @@ class PathSettings(_Section):
     splits_lock: Path = Path("config/splits.lock")
     datasets_config: Path = Path("config/datasets/ait.yaml")
     compose_file: Path = Path("docker-compose.yml")
+    models_config: Path = Path("config/models.yaml")
+    strategies_config: Path = Path("config/strategies.yaml")
+    checklists_config: Path = Path("config/checklists.yaml")
+    assets_config: Path = Path("config/assets.yaml")
+    prompts_dir: Path = Path("prompts")
+    runs_dir: Path = Path("data/runs")
+    llm_cache: Path = Path("data/cache/llm.sqlite")
+    baselines_dir: Path = Path("data/models")
 
 
 class OpenSearchSettings(_Section):
@@ -68,6 +76,28 @@ class DownloadSettings(_Section):
     budget_gb: float = Field(default=10.0, gt=0)
 
 
+class LlmSettings(_Section):
+    """Chat-model backends. Keys for OpenAI-compatible servers come from the environment only."""
+
+    ollama_url: str = "http://localhost:11434"
+    request_timeout_seconds: float = Field(default=600.0, gt=0)
+    max_retries: int = Field(default=3, ge=0)
+    backoff_seconds: float = Field(default=2.0, gt=0)
+    openai_compatible_enabled: bool = False
+    openai_compatible_url: str = "http://localhost:8080/v1"
+    openai_compatible_api_key_env: str = "TB_OPENAI_API_KEY"
+    cache_enabled: bool = True
+
+
+class InvestigationSettings(_Section):
+    """Tool time horizon (ADR 0012) and output budgets."""
+
+    look_back_hours: float = Field(default=24.0, gt=0)
+    look_ahead_hours: float = Field(default=1.0, ge=0)
+    max_rows: int = Field(default=20, gt=0, le=1000)
+    max_result_chars: int = Field(default=2400, gt=200)
+
+
 class LoggingSettings(_Section):
     """structlog output."""
 
@@ -87,6 +117,8 @@ class Settings(BaseSettings):
     coverage: CoverageSettings = CoverageSettings()
     labels: LabelSettings = LabelSettings()
     downloads: DownloadSettings = DownloadSettings()
+    llm: LlmSettings = LlmSettings()
+    investigation: InvestigationSettings = InvestigationSettings()
     logging: LoggingSettings = LoggingSettings()
 
     @classmethod

@@ -9,7 +9,7 @@ from typing import Protocol
 
 from triagebench.domain.coverage import CoverageReport
 from triagebench.domain.entities import Host
-from triagebench.domain.query import QueryResult, TelemetryQuerySpec
+from triagebench.domain.query import CountResult, QueryResult, TelemetryQuerySpec
 from triagebench.domain.scenario import Scenario
 from triagebench.domain.telemetry import EventDataset, FieldValue, TelemetryEvent
 from triagebench.domain.time import TimeWindow
@@ -112,6 +112,10 @@ class TelemetryQuery(Protocol):
 
     def search(self, spec: TelemetryQuerySpec) -> QueryResult:
         """Run `spec`; an empty result always states its coverage."""
+        ...
+
+    def count_by(self, spec: TelemetryQuerySpec, field: str, top: int = 10) -> CountResult:
+        """Count events matching `spec` by the values of `field` (the `top` most frequent)."""
         ...
 
 

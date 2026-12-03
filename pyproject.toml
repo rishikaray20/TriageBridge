@@ -14,6 +14,8 @@ classifiers = [
 ]
 dependencies = [
     "httpx>=0.29.0",
+    "jinja2>=3.1",
+    "lightgbm>=4.7",
     "opensearch-py>=3.2.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.3",
@@ -103,7 +105,7 @@ explicit_package_bases = true
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["opensearchpy", "opensearchpy.*"]
+module = ["opensearchpy", "opensearchpy.*", "lightgbm", "lightgbm.*"]
 ignore_missing_imports = true
 
 [tool.pydantic-mypy]
@@ -120,6 +122,7 @@ markers = [
     "unit: fast, isolated tests with no I/O beyond tmp_path",
     "integration: needs a running OpenSearch (see tests/integration/conftest.py)",
     "slow: needs downloaded datasets under data/raw",
+    "llm: needs a running Ollama with the smallest configured model (slow)",
 ]
 filterwarnings = ["error"]
 
@@ -201,3 +204,28 @@ type = "forbidden"
 source_modules = ["triagebench.interfaces"]
 forbidden_modules = ["triagebench.adapters.ground_truth"]
 allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "No tool, strategy, run service, model or prompt code can reach ground truth (Phase 2)"
+type = "forbidden"
+source_modules = [
+    "triagebench.application.tools",
+    "triagebench.application.strategies",
+    "triagebench.application.baselines",
+    "triagebench.application.runs",
+    "triagebench.adapters.llm",
+    "triagebench.adapters.prompts",
+    "triagebench.adapters.ledger",
+    "triagebench.adapters.classifier",
+    "triagebench.adapters.assets",
+    "triagebench.adapters.config",
+]
+forbidden_modules = [
+    "triagebench.ports.ground_truth",
+    "triagebench.domain.ground_truth",
+    "triagebench.adapters.ground_truth",
+    "triagebench.application.labels",
+    "triagebench.application.reporting",
+    "triagebench.application.splits",
+    "triagebench.evaluation",
+]

@@ -49,7 +49,13 @@ class FieldFilter:
 
 @dataclass(frozen=True, slots=True)
 class TelemetryQuerySpec:
-    """What to search for: scenario, window, sources, host and field filters."""
+    """What to search for: scenario, window, sources, host, field filters and message text.
+
+    `text` is a full-text match on the event message (all terms must match). `filters` must
+    all match; `any_of`, if given, adds one group of which at least one filter must match
+    (e.g. `source.ip` OR `destination.ip`). Rows are returned in time order, oldest first
+    unless `newest_first`.
+    """
 
     scenario_id: str
     window: TimeWindow
@@ -57,15 +63,23 @@ class TelemetryQuerySpec:
     filters: tuple[FieldFilter, ...] = ()
     host: str | None = None
     limit: int = 100
+    text: str | None = None
+    newest_first: bool = False
+    any_of: tuple[FieldFilter, ...] = ()
 
     def __post_init__(self) -> None:
-        """Validate scenario, sources and limit."""
+        """Validate scenario, sources, limit, text and the `any_of` group."""
         validate_scenario_name(self.scenario_id)
         if not self.sources:
             raise InvariantViolationError("a telemetry query must name at least one source")
         if not 1 <= self.limit <= MAX_QUERY_LIMIT:
             msg = f"limit must be in 1..{MAX_QUERY_LIMIT}, got {self.limit}"
             raise InvariantViolationError(msg)
+        if self.text is not None and not self.text.strip():
+            raise InvariantViolationError("text must be None or non-empty")
+        object.__setattr__(self, "any_of", tuple(self.any_of))
+        if len(set(self.any_of)) != len(self.any_of):
+            raise InvariantViolationError("any_of must not repeat a filter")
 
 
 @dataclass(frozen=True, slots=True)
@@ -151,3 +165,44 @@ class QueryResult:
     def error(cls, query: TelemetryQuerySpec, message: str) -> QueryResult:
         """Build a result for a query that failed."""
         return cls(status=QueryStatus.ERROR, query=query, detail=message)
+
+
+@dataclass(frozen=True, slots=True)
+class FieldCount:
+    """Number of matching events with one value of the counted field."""
+
+    value: str
+    count: int
+
+
+@dataclass(frozen=True, slots=True)
+class CountResult:
+    """Events matching a query, counted by the values of one field (top values only).
+
+    Follows the same status rules as `QueryResult`: a HIT has buckets, an EMPTY result states
+    its coverage, UNSUPPORTED and ERROR explain themselves in `detail`.
+    """
+
+    status: QueryStatus
+    query: TelemetryQuerySpec
+    field: str
+    buckets: tuple[FieldCount, ...] = ()
+    total: int = 0
+    coverage: CoverageReport | None = None
+    detail: str = ""
+
+    def __post_init__(self) -> None:
+        """Enforce the status-specific invariants."""
+        if self.status is QueryStatus.HIT:
+            if self.total <= 0:
+                raise InvariantViolationError("a HIT count result must count events")
+        elif self.status.is_empty:
+            if self.total or self.buckets:
+                raise InvariantViolationError("an EMPTY count result cannot count events")
+            if self.coverage is None or self.coverage.is_complete != (
+                self.status is QueryStatus.EMPTY_WITH_COVERAGE
+            ):
+                raise InvariantViolationError("an EMPTY count result needs matching coverage")
+        elif self.total or self.buckets or not self.detail.strip():
+            msg = f"a {self.status} count result has no counts and must explain why"
+            raise InvariantViolationError(msg)

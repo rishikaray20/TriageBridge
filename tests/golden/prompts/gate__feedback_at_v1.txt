@@ -1,0 +1,3 @@
+A dismissal needs stronger evidence. Missing:
+- Coverage is not verified. Call check_coverage for host 'web-1'.
+You may make at most 8 more tool calls to address this, then decide again. If you cannot, escalate.

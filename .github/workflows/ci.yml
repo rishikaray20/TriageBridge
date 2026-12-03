@@ -33,6 +33,8 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
           enable-cache: true
           cache-dependency-glob: uv.lock
+      # LightGBM's shared library links against the OpenMP runtime (docs/notes/lightgbm.md).
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgomp1
       - run: scripts/gates.sh static
 
   integration:
@@ -66,4 +68,5 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
           enable-cache: true
           cache-dependency-glob: uv.lock
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgomp1
       - run: scripts/gates.sh integration

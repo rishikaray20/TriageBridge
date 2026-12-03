@@ -49,3 +49,44 @@ Alert documents use `alert.id`, `@timestamp`, `rule.id`, `rule.description`, `ru
 `rule.level`, `event.module` (`wazuh`, `suricata` or `aminer`), `host.name`, `host.ip`,
 `log.file.path` and `event.sequence` (provenance), the `tb.*` fields, and `raw` (the original
 record, stored but not indexed).
+
+## Authentication-bearing sources (Phase 2, `logon_timeline`)
+
+Verified on `telemetry-russellmitchell` on 2026-12-03 (terms aggregation of `event.action`
+per `event.dataset`, and a `value_count` of `user.name`):
+
+| Source | Authentication events | `user.name` set |
+|---|---|---|
+| `system.auth` | `session-opened` 2,623, `session-closed` 2,619, `ssh-no-identification` 10, `ssh-login-publickey` 6, `su` 1 | 5,249 of 5,319 |
+| `openvpn.log` | no `event.action`; every line is a VPN peer `user/ip:port` | 4,283 of 5,537 |
+| `mail.syslog` | `imap-login` 9,728 (dovecot) | 9,688 of 19,352 |
+| `auditd.log` | `user_auth` 2,566, `user_login` 6 (also `login`, `user_acct`, `cred_*`, `user_start/end`) | 0 (the parser does not set `user.name` for auditd here) |
+
+`logon_timeline` therefore searches `system.auth`, `openvpn.log`, `mail.syslog` and
+`auditd.log`, keeping events that match any of: `event.dataset` = `system.auth` or
+`openvpn.log`, or `event.action` = `imap-login`, `user_auth` or `user_login`. A user filter
+uses `user.name`, so auditd records only appear in host timelines. Most `system.auth`
+events are cron PAM sessions of `root`.
+
+## Process lineage (Phase 2, `process_tree`)
+
+The allowlist has `process.name`, `process.pid` and `process.executable` but no parent
+process field (`process.parent.*`, `ppid`), and no parser extracts one (auditd `SYSCALL`
+records carry `ppid` in the raw text, but only 24 such records exist in russellmitchell and
+the field is not extracted). `process_tree` therefore returns UNSUPPORTED with that reason.
+
+## Asset roles (Phase 2, `enrich_entity`)
+
+`config/assets.yaml` maps inventory keys (the SIEM's `host.name`) to a role and a zone. It
+was derived on 2026-12-03 from `processing/config/servers.yaml` (key, `groups`, `fqdns`) of
+the four dev scenarios (russellmitchell, fox, harrison, santos), which share one key scheme:
+`internal_employee_N` (groups employee, intranet), `remote_employee_N` (employee, internet,
+remote_employee), `ext_user_N` (ext_user, internet), `mail` (dmz, mailserver),
+`<org>_mail` (ext_mail, internet), `webserver` (dmz; fqdn `proxy.*`), `cloud_share` (dmz),
+`vpn` (dmz), `intranet_server`, `internal_share`, `monitoring` (intranet), `inet-firewall`
+(firewall, dnsservers), `inet-dns` (dnsservers, internet). The attacker host (`attacker_0`,
+group `attacker`) is not in any rule and is already dropped by the scenario catalogue, so
+it, and every other undocumented host or address, is reported as "undocumented". The
+simulated internet uses private address ranges (e.g. 192.168.230.0/24 in russellmitchell),
+so "private" vs "public" carries little information in this dataset; the tool reports it
+truthfully anyway.

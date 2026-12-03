@@ -1,0 +1,158 @@
+# Evidence-sufficiency gate checklist (ADR 0014). Reviewed by the owner before Phase 3.
+#
+# Maps Wazuh rule groups to the checks an investigation must run before a DISMISS and to
+# the log sources (event.dataset) whose coverage `check_coverage` must verify for the
+# alert's host and time. An alert's requirements are the union over its matched groups;
+# alerts with no matched group use `default`. A check passes if a step ran the tool (and,
+# when `source` is set, queried that source) with a status other than error/unsupported.
+#
+# The groups are the ones observed in the dev scenarios' alert indices (read-only
+# aggregation over rule.groups, 2026-12-03; counts in docs/notes/rule_groups.md). The
+# mapping uses rule groups, decoders and log locations only, never labels.
+# Generic groups (authentication_*, syslog) add checks but no sources; the specific group
+# that comes with them (dovecot, pam, sshd, ...) names the source.
+version: 1
+
+# A HIT from one of these tools may be cited as positive benign evidence.
+# check_coverage and related_alerts are excluded: coverage is not an explanation, and more
+# alerts are not a benign sign.
+positive_evidence_tools:
+  - search_events
+  - count_events
+  - entity_timeline
+  - logon_timeline
+  - process_tree
+  - enrich_entity
+
+groups:
+  # Apache access-log rules (31101, 31151, 31104, 31122, 31509, 31516).
+  web:
+    sources: [apache.access]
+    checks:
+      - { tool: search_events, source: apache.access }
+      - { tool: enrich_entity }
+  accesslog:
+    sources: [apache.access]
+    checks:
+      - { tool: search_events, source: apache.access }
+  attack:
+    sources: [apache.access]
+    checks:
+      - { tool: count_events, source: apache.access }
+  recon:
+    checks:
+      - { tool: count_events }
+  web_scan:
+    sources: [apache.access]
+    checks:
+      - { tool: count_events, source: apache.access }
+  appsec:
+    sources: [apache.access]
+    checks:
+      - { tool: search_events, source: apache.access }
+  system_error:
+    sources: [apache.access]
+    checks:
+      - { tool: search_events, source: apache.access }
+  # Apache error-log rules (30305, 30306).
+  apache:
+    sources: [apache.error]
+    checks:
+      - { tool: search_events, source: apache.error }
+      - { tool: enrich_entity }
+  access_denied:
+    sources: [apache.error]
+    checks:
+      - { tool: search_events, source: apache.error }
+  # Suricata alerts (86601 from eve.json; 2010x/2015x/2016x from fast.log, which is not
+  # ingested, so the same alerts are checked in eve.json).
+  ids:
+    sources: [suricata.eve]
+    checks:
+      - { tool: search_events, source: suricata.eve }
+      - { tool: related_alerts }
+      - { tool: enrich_entity }
+  suricata:
+    sources: [suricata.eve]
+    checks:
+      - { tool: search_events, source: suricata.eve }
+  fts:
+    sources: [suricata.eve]
+    checks:
+      - { tool: related_alerts }
+  # Dovecot IMAP logins (9701, 9705, 9751), logged to mail.log / mail.info / syslog.
+  dovecot:
+    sources: [mail.syslog]
+    checks:
+      - { tool: logon_timeline }
+      - { tool: enrich_entity }
+  invalid_login:
+    sources: [mail.syslog]
+    checks:
+      - { tool: logon_timeline }
+  authentication_success:
+    checks:
+      - { tool: logon_timeline }
+  authentication_failed:
+    checks:
+      - { tool: logon_timeline }
+  authentication_failures:
+    checks:
+      - { tool: logon_timeline }
+      - { tool: count_events }
+  # auth.log rules: PAM (5501-5503, 5551), sshd (5706, 5715), sudo (5402, 5403), su (5304).
+  syslog:
+    checks:
+      - { tool: logon_timeline }
+  pam:
+    sources: [system.auth]
+    checks:
+      - { tool: logon_timeline }
+  sshd:
+    sources: [system.auth]
+    checks:
+      - { tool: logon_timeline }
+      - { tool: enrich_entity }
+  sudo:
+    sources: [system.auth]
+    checks:
+      - { tool: search_events, source: system.auth }
+      - { tool: logon_timeline }
+  su:
+    sources: [system.auth]
+    checks:
+      - { tool: search_events, source: system.auth }
+      - { tool: logon_timeline }
+  # 2501 "syslog: User authentication failure" (user.log / syslog).
+  access_control:
+    sources: [system.syslog]
+    checks:
+      - { tool: search_events, source: system.syslog }
+  # ClamAV signature updates (52507, syslog).
+  clamd:
+    sources: [system.syslog]
+    checks:
+      - { tool: count_events, source: system.syslog }
+  freshclam:
+    sources: [system.syslog]
+    checks:
+      - { tool: count_events, source: system.syslog }
+  virus:
+    sources: [system.syslog]
+    checks:
+      - { tool: search_events, source: system.syslog }
+  # auditd AVC records (80730). process_tree is UNSUPPORTED on this dataset (no parent
+  # pid), so it cannot be a required check; the auditd records are searched instead.
+  audit:
+    sources: [auditd.log]
+    checks:
+      - { tool: search_events, source: auditd.log }
+  audit_selinux:
+    sources: [auditd.log]
+    checks:
+      - { tool: search_events, source: auditd.log }
+  # Anything else (no group matched): look at the raw events and the entity.
+  default:
+    checks:
+      - { tool: search_events }
+      - { tool: enrich_entity }
