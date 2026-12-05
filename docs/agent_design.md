@@ -86,6 +86,20 @@ stateDiagram-v2
 | `evidence_sufficient` | Ours: ReAct plus the deterministic evidence-sufficiency gate (ADR 0014), one extra round, then forced ESCALATE. Same system prompt as `react`. |
 | `evidence_sufficient_challenger` | Ours: `evidence_sufficient` plus a fresh-context challenger of every gated DISMISS (ADR 0015). The separate-context counterpart of the same-context reviews in `self_refine` and `cove`. |
 
+### Phase 3 ablation variants (E3, `docs/notes/ablations.md`)
+
+| Strategy | Change against its base |
+|---|---|
+| `react_coverage_blind` | `react` with `status_view: coverage_blind`: both empty statuses are shown as `empty`, and the system prompt (`react/system_coverage_blind`) omits the coverage rule. |
+| `evidence_sufficient_gate_no_negative_rule` | Gate without `coverage_verified` and `empty_results_covered`; the model still sees real statuses. |
+| `evidence_sufficient_no_negative_rule` | The gate change above plus the coverage-blind view: the negative-evidence rule fully off. |
+| `react_no_coverage_tool`, `evidence_sufficient_no_coverage_tool` | Without `check_coverage`; the gate does not demand `coverage_verified`. |
+| `evidence_sufficient_same_context` | The gated DISMISS is reviewed in the same conversation (`review/same_context`) instead of by the fresh-context challenger. |
+
+Step budgets (4/8/12) and strict tool arguments are experiment-level overrides and flags
+(`experiments/e3_ablations*.yaml`). The DECISION entry's `data.ablation` records the active
+settings; GATE entries record the `enforced` requirements.
+
 ## Budgets and failure handling
 
 | Situation | Handling |
@@ -94,7 +108,7 @@ stateDiagram-v2
 | Identical consecutive tool call (`max_identical_calls`, default 2) | Not run (TOOL_CALL `skipped`, summary `loop_detected`); the decision is requested. |
 | Unknown tool, invalid arguments | `ToolRegistry.execute` returns an ERROR result; it is shown to the model, counted as a step and recorded. |
 | Token budget (`max_tokens`, prompt + completion over the alert) or wall time (`max_seconds`) | Checked before every model call; exhausted -> forced ESCALATE. Cached responses count their original tokens, so reruns reproduce the same decision. |
-| `ExternalServiceError` from the model | MODEL_TURN with status `error`; forced ESCALATE with the reason. |
+| `ExternalServiceError` from the model | MODEL_TURN with status `error`; forced ESCALATE with cause `infrastructure` (re-run by the experiment runner, ADR 0017). Read timeouts are not retried. |
 | Invalid decision twice | PARSE_FAILURE entries (`repairable`, `final`); forced ESCALATE (a self-consistency sample abstains instead). |
 | Other `TriageBenchError` | Forced ESCALATE "internal error: ..." (strategies never raise for model/tool failures). |
 
@@ -109,11 +123,11 @@ UTF-8 before writing (`sanitize_entry`).
 | Kind | Written | Content |
 |---|---|---|
 | MODEL_TURN | every model call | tokens, latency; `data`: cached, seed, model digest, tool-call names, content preview (<= 300 chars); status `ok` or `error` |
-| TOOL_CALL | every tool call (also skipped ones) | tool, arguments, status, summary; `data`: coverage_verified, host, window, sources, row_count, truncated, detail, query_echo |
+| TOOL_CALL | every tool call (also skipped ones) | tool, arguments, status, summary; `data`: coverage_verified, host, window, sources, row_count, truncated, detail, query_echo, coercions (argument repairs, ADR 0017) |
 | PARSE_FAILURE | each invalid decision/challenge reply | error, content preview, `repairable` or `final` |
 | GATE | each gate evaluation (`evidence_sufficient*`, DISMISS only) | round, passed, unmet, messages, checklist_version, matched groups, required sources and checks, cited steps |
 | CHALLENGE | each challenger review | verdict, argument, overrode, valid, steps shown, template |
-| DECISION | once per alert | decision, rationale, total tokens and seconds; `data`: cited steps, forced, forced_reason, score, steps, parse_failures, gate_unmet, templates used, votes (self-consistency), challenger_verdict |
+| DECISION | once per alert | decision, rationale, total tokens and seconds; `data`: cited steps, forced, forced_reason, forced_cause, score, steps, parse_failures, gate_unmet, templates used, votes (self-consistency), challenger_verdict |
 
 Per strategy: `direct_prompt` MODEL_TURN (+ repair) and DECISION; `react` adds TOOL_CALLs;
 `self_consistency` repeats the investigation per sample; `self_refine`/`cove` add review

@@ -19,13 +19,21 @@ report ([architecture](docs/architecture.md#the-negative-evidence-rule-in-the-do
 verification, log parsing and ingestion into OpenSearch, alert loading, isolated ground truth,
 the data report and frozen splits.
 
-**Phase 2 (agents): code complete, dev-sample runs in progress.** LLM layer (Ollama,
+**Phase 2 (agents): done.** LLM layer (Ollama,
 OpenAI-compatible, response cache), eight coverage-aware investigation tools, a hash-chained
 investigation ledger, seven LLM strategies (direct prompt, ReAct, self-consistency,
 self-refine, CoVe, evidence-sufficient with a deterministic gate, and its challenger
 ablation) and three classical baselines (escalate-all, severity threshold, LightGBM), all
 behind one `TriageStrategy` interface. See [docs/PLAN_PHASE2.md](docs/PLAN_PHASE2.md) and
-[docs/agent_design.md](docs/agent_design.md). Phase 3 (evaluation) is not started.
+[docs/agent_design.md](docs/agent_design.md) and the dev-run report
+[docs/notes/phase2_dev_runs.md](docs/notes/phase2_dev_runs.md).
+
+**Phase 3 (evaluation): in progress.** Resumable experiment runner over YAML specs
+(`experiments/`), DuckDB results store with environment capture, evaluation with bootstrap
+confidence intervals and exact McNemar tests (Holm-corrected), E3 ablations, and a draft
+pre-registration ([docs/preregistration.md](docs/preregistration.md)) awaiting approval
+before any test-split run. See [docs/PLAN_PHASE3.md](docs/PLAN_PHASE3.md) and
+[docs/metrics.md](docs/metrics.md).
 
 Headline numbers are in [docs/data_report.md](docs/data_report.md).
 
@@ -67,7 +75,7 @@ for the integration job.
 | Document | Contents |
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | layers, data flow, query outcomes, extension points |
-| [docs/adr/](docs/adr/) | architecture decision records 0001-0010 |
+| [docs/adr/](docs/adr/) | architecture decision records 0001-0020 |
 | [docs/datasets.md](docs/datasets.md) | datasets, licences, scenarios, citations |
 | [docs/labelling.md](docs/labelling.md) | ground-truth methods and their differences |
 | [docs/data_report.md](docs/data_report.md) | generated alert and label statistics |
@@ -75,6 +83,9 @@ for the integration job.
 | [docs/PLAN_PHASE1.md](docs/PLAN_PHASE1.md) | Phase 1 plan and milestones |
 | [docs/PLAN_PHASE2.md](docs/PLAN_PHASE2.md) | Phase 2 plan, work packages, definition of done |
 | [docs/agent_design.md](docs/agent_design.md) | Strategies, tool loop, evidence-sufficiency gate |
+| [docs/PLAN_PHASE3.md](docs/PLAN_PHASE3.md) | Phase 3 plan, shared contracts, experiment spec format |
+| [docs/metrics.md](docs/metrics.md) | every metric and test with its formula and a worked example |
+| [docs/preregistration.md](docs/preregistration.md) | hypotheses, metrics and tests fixed before the test split |
 | [CLAUDE.md](CLAUDE.md) | engineering standards for contributors and coding agents |
 
 ## Data and licences

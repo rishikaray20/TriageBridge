@@ -130,6 +130,7 @@ def _models(spec: _Json, config: _Json) -> Sequence[str]:
 
 def test_all_experiments_are_present() -> None:
     assert [p.stem for p in SPEC_FILES] == [
+        "e0_dev_timing",
         "e1_published_baselines",
         "e2_evidence_sufficient",
         "e3_ablations",

@@ -1,0 +1,21 @@
+# E0: timing pass on the dev sample. Measures seconds per alert of every LLM strategy in E1
+# and E2 on both size bands, so the planned test matrix can be estimated from measurements
+# (ADR 0018). Responses are cached, so later experiments replay these alerts cheaply.
+name: e0_dev_timing
+description: Seconds per alert of the E1 and E2 LLM strategies on two models (2 dev alerts)
+alert_set: dev_sample
+limit: 2
+models: [llama3.2:3b, qwen3:1.7b]
+seeds: [0]
+temperatures: [null]
+flags: {lenient_arguments: true}
+max_attempts: 2
+default_seconds_per_alert: 900
+configs:
+  - strategy: direct_prompt
+  - strategy: react
+  - strategy: self_refine
+  - strategy: cove
+  - strategy: evidence_sufficient
+  - strategy: evidence_sufficient_challenger
+  - strategy: self_consistency

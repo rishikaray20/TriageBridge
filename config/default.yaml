@@ -43,7 +43,9 @@ downloads:
 
 llm:
   ollama_url: http://localhost:11434
-  request_timeout_seconds: 600
+  # A full prompt re-evaluation (about 5,500 tokens) can exceed 10 minutes on the CPU-only
+  # reference machine; read timeouts are not retried (the server is still busy).
+  request_timeout_seconds: 1800
   max_retries: 3
   backoff_seconds: 2
   # OpenAI-compatible servers (llama.cpp, vLLM, free tiers) are off by default. The key is

@@ -37,7 +37,7 @@ silently dismissing attacks? Read `README.md`, `docs/architecture.md`, `docs/age
 - Open for extension: new log formats are new `LogParser`s in the parser table; new label
   methods are new `LabelProvider`s with a new method version.
 
-## Agents and prompts (Phase 2, ADR 0012-0016)
+## Agents and prompts (Phase 2, ADR 0012-0017)
 
 - Every prompt is a versioned Jinja2 template under `prompts/`; never prompt text in Python.
   The `name@version` goes into every ledger entry. Changing a template's text means a new
@@ -54,6 +54,20 @@ silently dismissing attacks? Read `README.md`, `docs/architecture.md`, `docs/age
   (`StrategyRegistry`, `ToolRegistry`, `config/models.yaml`); existing classes stay closed.
 - Phase 2 runs touch the dev split only (`tb triage` refuses test alerts); baselines train
   and tune on dev scenarios only (ADR 0016).
+
+## Experiments and evaluation (Phase 3, ADR 0017-0020)
+
+- Experiments are YAML specs in `experiments/`; the experiment id is the spec's content
+  hash, so editing a spec starts a new experiment. Results go to the DuckDB store
+  (`data/results/results.duckdb`), one `DecisionRecord` per attempt, never with labels.
+- `tb experiment estimate` first; over 8 hours, ask the owner and propose a reduced matrix.
+  The runner resumes, retries infrastructure failures (`ForcedCause.INFRASTRUCTURE`) and
+  captures the environment (git, uv.lock, model digests, prompt and config hashes).
+- `evaluation/` is the only runtime package that reads labels. Every metric has a
+  hand-computed fixture and property tests; `docs/metrics.md` shows the arithmetic.
+- Test split: only after the owner approves `docs/preregistration.md`; runs need
+  `--confirm-test` and are checked against `results/<exp>/test.lock` (post-hoc otherwise).
+- Every number in `results/` and the paper is regenerated from the stores; none by hand.
 
 ## Code standards
 
@@ -93,6 +107,9 @@ uv run python -m pytest -m unit                                   # native unit 
 uv run python -m triagebench --help                               # CLI (not tb.exe)
 uv run python -m triagebench triage one --alert-id X --strategy react --model llama3.2:3b
 uv run python -m triagebench ledger verify data/runs/<run_id>.jsonl
+uv run python -m triagebench experiment estimate --spec experiments/e4_classical.yaml
+uv run python -m triagebench experiment run --spec experiments/e4_classical.yaml
+uv run python -m triagebench report metrics --spec experiments/e4_classical.yaml
 ```
 
 Ollama runs natively (`http://localhost:11434`). LightGBM works natively; scikit-learn does

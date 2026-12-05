@@ -42,3 +42,13 @@ that most tool calls failed for reasons unrelated to triage reasoning:
 - Lenient repair helps small models and measures slightly less raw tool-use ability. The
   share of repaired calls is reported per model, and strict mode is available as an ablation.
 - The checklist (`config/checklists.yaml` v1) and the gate are unchanged.
+
+## Addendum (2026-12-05): read timeouts
+
+The v2 re-check showed the real cause of the Phase 2 timeouts: the decision call re-evaluates
+the whole prompt (about 5,500 tokens), which can take longer than 600 s on the reference CPU
+under memory pressure. The HTTP layer retried read timeouts, so each retry queued a duplicate
+request behind the abandoned one on Ollama's single request slot, and the failures cascaded.
+Now read timeouts are **not retried** (connection errors and HTTP 5xx still are), the
+default request timeout is 1,800 s (`llm.request_timeout_seconds`), and the experiment runner
+re-runs the pair as an infrastructure failure (ADR 0018).

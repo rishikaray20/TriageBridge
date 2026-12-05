@@ -163,7 +163,7 @@ def test_retries_503_and_connect_error_with_backoff_then_succeeds() -> None:
         [
             httpx.Response(503, text="busy"),
             httpx.ConnectError("refused"),
-            httpx.ReadTimeout("slow"),
+            httpx.ConnectTimeout("no route"),
             ollama_reply("ok"),
         ]
     )
@@ -171,6 +171,16 @@ def test_retries_503_and_connect_error_with_backoff_then_succeeds() -> None:
     assert model.complete(USER).content == "ok"
     assert sleeps.delays == [2.0, 4.0, 8.0]
     assert len(server.requests) == 4
+
+
+def test_read_timeouts_are_not_retried() -> None:
+    sleeps = SleepRecorder()
+    server = ScriptedServer([httpx.ReadTimeout("slow"), ollama_reply("late")])
+    model = ollama_model(server, RetryPolicy(30.0, 3, 2.0), Timing(sleeps, FakeClock()))
+    with pytest.raises(ExternalServiceError, match="not retried"):
+        model.complete(USER)
+    assert len(server.requests) == 1
+    assert sleeps.delays == []
 
 
 def test_exhausted_retries_raise_external_service_error() -> None:

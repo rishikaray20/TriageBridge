@@ -85,7 +85,7 @@ class LlmSettings(_Section):
     """Chat-model backends. Keys for OpenAI-compatible servers come from the environment only."""
 
     ollama_url: str = "http://localhost:11434"
-    request_timeout_seconds: float = Field(default=600.0, gt=0)
+    request_timeout_seconds: float = Field(default=1800.0, gt=0)
     max_retries: int = Field(default=3, ge=0)
     backoff_seconds: float = Field(default=2.0, gt=0)
     openai_compatible_enabled: bool = False

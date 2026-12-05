@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict
 from datetime import UTC, datetime
@@ -125,14 +126,19 @@ def response_from_json(text: str, *, cached: bool) -> ModelResponse:
 
 
 class SqliteResponseStore:
-    """Key-value store of serialised responses in one SQLite file (WAL mode)."""
+    """Key-value store of serialised responses in one SQLite file (WAL mode).
+
+    Thread-safe: the experiment runner triages on worker threads, so the connection may be
+    used from any thread and every access is serialised by a lock.
+    """
 
     def __init__(self, path: Path) -> None:
         """Open (and create if needed) the cache database at `path`."""
         self._path = path
+        self._lock = threading.Lock()
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
-            self._conn = sqlite3.connect(path)
+            self._conn = sqlite3.connect(path, check_same_thread=False)
             self._conn.execute("PRAGMA journal_mode=WAL")
             for statement in _DDL:
                 self._conn.execute(statement)
@@ -153,9 +159,10 @@ class SqliteResponseStore:
     def get(self, key: str) -> str | None:
         """The stored record for `key`, if any."""
         try:
-            row = self._conn.execute(
-                "SELECT response FROM responses WHERE key = ?", (key,)
-            ).fetchone()
+            with self._lock:
+                row = self._conn.execute(
+                    "SELECT response FROM responses WHERE key = ?", (key,)
+                ).fetchone()
         except sqlite3.Error as error:
             raise ExternalServiceError(f"LLM cache read failed: {error}") from None
         return None if row is None else str(row[0])
@@ -165,7 +172,7 @@ class SqliteResponseStore:
         created = datetime.now(UTC).isoformat()
         values = (key, response.model_id, response.model_digest, response_to_json(response))
         try:
-            with self._conn:
+            with self._lock, self._conn:
                 self._conn.execute(
                     "INSERT OR REPLACE INTO responses VALUES (?, ?, ?, ?, ?)", (*values, created)
                 )
@@ -174,7 +181,8 @@ class SqliteResponseStore:
 
     def close(self) -> None:
         """Close the connection."""
-        self._conn.close()
+        with self._lock:
+            self._conn.close()
 
 
 class CachedChatModel:

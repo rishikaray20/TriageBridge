@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 
@@ -209,3 +210,13 @@ def test_store_errors_are_translated(tmp_path: Path) -> None:
     response = CountingModel().complete(USER)
     with pytest.raises(ExternalServiceError, match="write failed"):
         store.put("k", response)
+
+
+def test_cache_works_from_worker_threads(tmp_path: Path) -> None:
+    model = CachedChatModel(CountingModel(), tmp_path / "cache.sqlite")
+    with ThreadPoolExecutor(2) as pool:
+        first = pool.submit(model.complete, USER).result()
+        second = pool.submit(model.complete, USER).result()
+    assert not first.cached
+    assert second.cached
+    model.close()

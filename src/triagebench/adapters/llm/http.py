@@ -103,6 +103,12 @@ class JsonHttp:
             response = self._client.request(
                 method, path, json=body, headers=headers, timeout=self._policy.timeout_seconds
             )
+        except httpx.ReadTimeout as error:
+            # The server is still working on this request; a retry would queue a duplicate
+            # behind it on a single-request server such as Ollama, so give up at once.
+            reason = _redact(f"{type(error).__name__}: {error}", redact)
+            msg = f"{self._component}: {method} {path} timed out (not retried): {reason}"
+            raise ExternalServiceError(msg) from None
         except httpx.TransportError as error:
             reason = _redact(f"{type(error).__name__}: {error}", redact)
             raise _RetryableError(reason) from None
