@@ -279,6 +279,7 @@ def test_aggregates_and_logs() -> None:
     assert report.decision_counts == {"dismiss": dismiss, "escalate": 10 - dismiss}
     assert report.forced_count == 1
     assert report.forced_reasons == {STRATEGY_ERROR: 1}
+    assert report.forced_causes == {"internal": 1}
     assert report.parse_failures == sum(1 for a in order[1:] if a.endswith("1"))
     assert report.mean_steps == pytest.approx(9 * 2 / 10)
     assert report.mean_prompt_tokens == pytest.approx(90.0)

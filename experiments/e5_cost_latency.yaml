@@ -1,0 +1,17 @@
+# E5: cost and latency across every pulled small model that fits this machine
+# (config/models.yaml: bands 1-2b and 3-4b, fits_this_machine and pulled). ministral-3:3b
+# and granite4:3b also fit but are not pulled: together they would take model downloads
+# past the 10 GB ask-first limit (CLAUDE.md), so they wait for the owner's decision.
+name: e5_cost_latency
+description: Tokens and seconds per alert of react and evidence_sufficient across the small models
+alert_set: dev_sample
+limit: 10
+models: [llama3.2:1b, qwen3:1.7b, llama3.2:3b, qwen3:4b]
+seeds: [0]
+temperatures: [null]
+flags: {lenient_arguments: true}
+max_attempts: 2
+default_seconds_per_alert: 900
+configs:
+  - strategy: react
+  - strategy: evidence_sufficient

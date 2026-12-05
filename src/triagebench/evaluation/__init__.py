@@ -1,5 +1,7 @@
-"""Evaluation of triage outcomes against ground truth (Phase 3).
+"""Evaluation of triage outcomes against ground truth (the only runtime package with labels).
 
-This package and `bootstrap` are the only places allowed to import the ground-truth
-adapters (ADR 0006). It is an empty placeholder in Phase 1.
+Modules: `baselines` (label-aware training of the classical baselines, ADR 0016),
+`metrics`, `bootstrap`, `paired`, `reweighting`, `breakdowns` (ADR 0020), `error_analysis`
+(false dismissals), `test_sample` (ADR 0019), `service` (`EvaluationService`) and `files`
+(a small text/JSON writer). Formulas and worked examples: `docs/metrics.md`.
 """

@@ -55,8 +55,14 @@ def test_real_registry_has_three_bands_two_families_and_default() -> None:
     for band in SizeBand:
         families = {p.family for p in registry.profiles if p.band is band}
         assert len(families) >= 2
-    assert {p.name for p in registry.profiles if p.pulled} == {"llama3.2:3b", "qwen3:4b"}
-    assert all(p.fits_this_machine == (p.band is SizeBand.SMALL) for p in registry.profiles)
+    assert {p.name for p in registry.profiles if p.pulled} == {
+        "llama3.2:1b",
+        "qwen3:1.7b",
+        "llama3.2:3b",
+        "qwen3:4b",
+    }
+    fits = {SizeBand.TINY, SizeBand.SMALL}
+    assert all(p.fits_this_machine == (p.band in fits) for p in registry.profiles)
     assert all(p.supports_tools for p in registry.profiles)
     assert not any(name.startswith("gemma3") for name in registry.names())
 

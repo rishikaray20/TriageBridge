@@ -2,18 +2,14 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
-from contextlib import contextmanager
 from typing import Annotated
 
 import typer
 
 from triagebench.application.runs import RunReport
-from triagebench.bootstrap.container import Container
-from triagebench.bootstrap.logging import configure_logging, new_run_id
-from triagebench.bootstrap.settings import Settings
-from triagebench.domain.errors import TriageBenchError
 from triagebench.domain.splits import SplitName
+from triagebench.interfaces.cli.common import ok, open_container
+from triagebench.interfaces.cli.experiments import experiment_app, report_app
 from triagebench.interfaces.cli.progress import ConsoleProgress
 from triagebench.ports.system import ServiceHealth
 
@@ -40,6 +36,8 @@ app.add_typer(splits_app, name="splits")
 app.add_typer(baselines_app, name="baselines")
 app.add_typer(triage_app, name="triage")
 app.add_typer(ledger_app, name="ledger")
+app.add_typer(experiment_app, name="experiment")
+app.add_typer(report_app, name="report")
 
 StrategyOption = Annotated[str, typer.Option("--strategy", help="Name in config/strategies.yaml.")]
 ModelOption = Annotated[
@@ -48,21 +46,8 @@ ModelOption = Annotated[
 ScenarioOption = Annotated[str, typer.Option("--scenario", "-s", help="Scenario name.")]
 
 
-@contextmanager
-def _container() -> Iterator[Container]:
-    """Load settings, configure logging and yield a container; map project errors to exit 1."""
-    settings = Settings()
-    configure_logging(settings.logging, new_run_id())
-    try:
-        with Container(settings) as container:
-            yield container
-    except TriageBenchError as exc:
-        typer.secho(f"error: {exc}", fg=typer.colors.RED, err=True)
-        raise typer.Exit(code=1) from exc
-
-
-def _ok(message: str) -> None:
-    typer.secho(message, fg=typer.colors.GREEN)
+_container = open_container
+_ok = ok
 
 
 @env_app.command("check")

@@ -10,7 +10,7 @@ from tests.fakes_llm import Step, call, decision
 from tests.unit.application.strategies.support import build
 from triagebench.domain.ledger import EntryKind
 from triagebench.domain.llm import Role
-from triagebench.domain.triage import GateRequirement, TriageDecision
+from triagebench.domain.triage import ForcedCause, GateRequirement, TriageDecision
 
 pytestmark = pytest.mark.unit
 
@@ -38,7 +38,7 @@ class TestGateFlow:
         assert gate.data["checklist_version"] == 1
         assert gate.data["matched_groups"] == ("sshd",)
         assert gate.data["required_sources"] == ("system.auth",)
-        assert gate.prompt_template_version == "react/system@v1"
+        assert gate.prompt_template_version == "react/system@v2"
 
     def test_failed_gate_gets_one_extra_round_then_passes(self) -> None:
         script: list[Step] = ["looks fine", WEAK_DISMISS, *GOOD, GOOD_DISMISS]
@@ -77,6 +77,7 @@ class TestGateFlow:
         assert outcome.forced
         assert outcome.decision is TriageDecision.ESCALATE
         assert "evidence gate failed" in outcome.forced_reason
+        assert outcome.forced_cause is ForcedCause.GATE
         assert outcome.gate is not None
         assert outcome.gate.round_index == 1
         assert len(h.entries(EntryKind.GATE)) == 2
@@ -132,6 +133,7 @@ class TestChallenger:
         assert outcome.forced
         assert outcome.decision is TriageDecision.ESCALATE
         assert "key may be stolen" in outcome.forced_reason
+        assert outcome.forced_cause is ForcedCause.CHALLENGER
         assert h.entries(EntryKind.CHALLENGE)[0].data["overrode"] is True
         assert outcome.gate is not None
         assert outcome.gate.passed
@@ -143,6 +145,7 @@ class TestChallenger:
         outcome = h.run()
         assert outcome.forced
         assert "challenger reply invalid" in outcome.forced_reason
+        assert outcome.forced_cause is ForcedCause.PARSE
         assert h.entries(EntryKind.CHALLENGE)[0].data["valid"] is False
 
     def test_challenger_temperature_is_its_own(self) -> None:

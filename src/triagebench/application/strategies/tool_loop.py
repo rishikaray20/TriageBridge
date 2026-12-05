@@ -16,6 +16,7 @@ from enum import StrEnum
 
 from triagebench.application.strategies.prompting import render
 from triagebench.application.strategies.session import TriageSession
+from triagebench.application.strategies.views import FULL_VIEW, ResultView
 from triagebench.application.tools.registry import ToolRegistry
 from triagebench.domain.frozen import thaw
 from triagebench.domain.llm import ChatMessage, GenerationParams, ToolCall
@@ -56,10 +57,20 @@ def _call_key(call: ToolCall) -> str:
 class ToolLoopRunner:
     """Runs model turns and tool calls until the model answers or a limit is hit."""
 
-    def __init__(self, renderer: PromptRenderer, max_identical_calls: int = 2) -> None:
-        """`max_identical_calls` consecutive identical calls stop the loop (minimum 2)."""
+    def __init__(
+        self,
+        renderer: PromptRenderer,
+        max_identical_calls: int = 2,
+        view: ResultView = FULL_VIEW,
+    ) -> None:
+        """`max_identical_calls` consecutive identical calls stop the loop (minimum 2).
+
+        `view` decides how statuses and texts are shown to the model (default: unchanged;
+        the coverage-blind ablation hides the negative-evidence distinction).
+        """
         self._renderer = renderer
         self._max_identical = max(2, max_identical_calls)
+        self._view = view
 
     def run(
         self,
@@ -108,6 +119,7 @@ class ToolLoopRunner:
         step = session.execute(registry, call)
         state.executed += 1
         result = step.result
+        shown = self._view.show(result)
         text = render(
             session,
             self._renderer,
@@ -115,10 +127,11 @@ class ToolLoopRunner:
             {
                 "step": step.number,
                 "tool": result.tool,
-                "status": str(result.status),
+                "status": shown.status,
                 "row_count": result.row_count,
                 "truncated": result.truncated,
-                "text": result.text,
+                "text": shown.text,
+                "notes": list(result.coercions),
             },
         )
         state.history.append(ChatMessage.tool(call.name, text, call.call_id))

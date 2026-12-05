@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import time
 import uuid
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from datetime import UTC, datetime, timedelta
 from functools import cached_property
+from pathlib import Path
 from types import TracebackType
 from typing import Self
 
@@ -20,6 +21,7 @@ import httpx
 from triagebench.adapters.assets.directory import YamlAssetDirectory
 from triagebench.adapters.classifier.lightgbm_store import LightGbmModelStore, LightGbmTrainer
 from triagebench.adapters.config.checklists import load_checklist
+from triagebench.adapters.config.experiments import load_experiment
 from triagebench.adapters.config.strategies import load_strategy_specs
 from triagebench.adapters.datasets.ait.alerts import AitAminerAlertSource, AitWazuhAlertSource
 from triagebench.adapters.datasets.ait.catalog import AitScenarioCatalog
@@ -28,6 +30,7 @@ from triagebench.adapters.datasets.ait.layout import AitLayout
 from triagebench.adapters.datasets.ait.log_files import AitLogFileSource
 from triagebench.adapters.datasets.ait.parsers import ait_parser_table
 from triagebench.adapters.datasets.ait.provider import AitDatasetProvider
+from triagebench.adapters.environment.probe import ProbeSources, ProcessEnvironmentProbe
 from triagebench.adapters.ground_truth.ait_labels import (
     EVENT_METHOD,
     TIME_METHOD,
@@ -51,6 +54,9 @@ from triagebench.adapters.opensearch.telemetry import (
     OpenSearchTelemetryWriter,
 )
 from triagebench.adapters.prompts.jinja import JinjaPromptRenderer
+from triagebench.adapters.results.duckdb_store import DuckDbResultsStore
+from triagebench.adapters.results.lock_file import JsonLockStore
+from triagebench.adapters.samples.frozen import FrozenAlertSets
 from triagebench.adapters.storage.checkpoints import JsonCheckpointStore
 from triagebench.adapters.storage.markdown_report import MarkdownDataReportWriter
 from triagebench.adapters.storage.splits import FileSplitStore
@@ -58,6 +64,11 @@ from triagebench.adapters.system.compose_lab import ComposeLabController
 from triagebench.adapters.system.tools import default_probes
 from triagebench.application.datasets import GIGABYTE, DatasetDownloadService
 from triagebench.application.environment import EnvironmentCheckService
+from triagebench.application.experiments.builder import RegistryStrategyBuilder
+from triagebench.application.experiments.estimate import ExperimentPlanner
+from triagebench.application.experiments.lock import TestLockService
+from triagebench.application.experiments.runner import ExperimentPorts, ExperimentRunner
+from triagebench.application.experiments.spec import Experiment
 from triagebench.application.ingestion import AlertLoadingService, TelemetryIngestionService
 from triagebench.application.lab import LabService
 from triagebench.application.labels import GroundTruthBuildService
@@ -66,6 +77,7 @@ from triagebench.application.reporting import DataReportService
 from triagebench.application.runs import RunEnvironment, TriageRunService
 from triagebench.application.splits import SplitFreezeService, SplitGuard
 from triagebench.application.strategies.classical.factories import (
+    CLASSICAL_KINDS,
     ClassicalDeps,
     register_classical_strategies,
     severity_k_from,
@@ -73,13 +85,17 @@ from triagebench.application.strategies.classical.factories import (
 from triagebench.application.strategies.llm_factory import LlmStrategyDeps, register_llm_strategies
 from triagebench.application.strategies.registry import StrategyRegistry
 from triagebench.application.tools.defaults import default_tools
+from triagebench.application.tools.normalize import ArgumentNormalizer
 from triagebench.application.tools.registry import ToolRegistry
-from triagebench.bootstrap.settings import Settings
+from triagebench.bootstrap.settings import DEFAULT_CONFIG_FILE, Settings
 from triagebench.domain.errors import ConfigurationError
 from triagebench.domain.investigation import TimeHorizon
 from triagebench.evaluation.baselines import BaselineTrainingService
+from triagebench.evaluation.error_analysis import FalseDismissalAnalyzer
+from triagebench.evaluation.service import EvaluationService
 from triagebench.ports.alerts import AlertSource
 from triagebench.ports.datasets import ScenarioCatalog
+from triagebench.ports.experiments import ResultsStore
 from triagebench.ports.ground_truth import LabelProvider
 from triagebench.ports.ledger import LedgerReader
 from triagebench.ports.llm import ChatModel
@@ -98,6 +114,8 @@ class Container:
         self._settings = settings
         self._http_clients: list[httpx.Client] = []
         self._chat_models: dict[str, CachedChatModel] = {}
+        self._strategy_registries: dict[bool, StrategyRegistry] = {}
+        self._results_stores: list[DuckDbResultsStore] = []
 
     def __enter__(self) -> Self:
         """Use the container as a context manager so clients are closed."""
@@ -116,6 +134,9 @@ class Container:
         for model in self._chat_models.values():
             model.close()
         self._chat_models.clear()
+        for store in self._results_stores:
+            store.close()
+        self._results_stores.clear()
 
     @property
     def settings(self) -> Settings:
@@ -301,6 +322,9 @@ class Container:
 
     def chat_model(self, name: str) -> ChatModel:
         """The configured model behind the response cache (one instance per name)."""
+        return self._cached_model(name)
+
+    def _cached_model(self, name: str) -> CachedChatModel:
         if name not in self._chat_models:
             inner = build_chat_model(self.model_registry.get(name), self._settings.llm)
             self._chat_models[name] = CachedChatModel(
@@ -316,8 +340,12 @@ class Container:
             timedelta(hours=config.look_back_hours), timedelta(hours=config.look_ahead_hours)
         )
 
-    @cached_property
+    @property
     def tool_registry(self) -> ToolRegistry:
+        """The investigation tools, argument repair as configured (ADR 0017)."""
+        return self.tools(lenient=self._settings.investigation.lenient_arguments)
+
+    def tools(self, *, lenient: bool) -> ToolRegistry:
         """The investigation tools over the SIEM and the asset directory."""
         catalog = self.catalog
         assets = YamlAssetDirectory.from_file(
@@ -332,14 +360,22 @@ class Container:
             config.max_rows,
             config.max_result_chars,
         )
-        return ToolRegistry(tools)
+        return ToolRegistry(tools, ArgumentNormalizer() if lenient else None)
 
-    @cached_property
+    @property
     def strategy_registry(self) -> StrategyRegistry:
-        """Configured strategies with LLM and classical factories registered."""
+        """Configured strategies, tool arguments repaired as configured (ADR 0017)."""
+        return self.strategies(lenient=self._settings.investigation.lenient_arguments)
+
+    def strategies(self, *, lenient: bool) -> StrategyRegistry:
+        """Configured strategies with LLM and classical factories (one registry per mode)."""
+        if lenient not in self._strategy_registries:
+            self._strategy_registries[lenient] = self._build_strategies(self.tools(lenient=lenient))
+        return self._strategy_registries[lenient]
+
+    def _build_strategies(self, tools: ToolRegistry) -> StrategyRegistry:
         paths = self._settings.paths
         registry = StrategyRegistry(load_strategy_specs(paths.strategies_config))
-        tools = self.tool_registry
         llm_deps = LlmStrategyDeps(
             chat_model=self.chat_model,
             tools=tools,
@@ -375,6 +411,87 @@ class Container:
     def ledger_reader(self) -> LedgerReader:
         """Reads and verifies run ledgers."""
         return JsonlLedgerReader()
+
+    # ------------------------------------------------------------ Phase 3 experiments
+
+    def experiment(self, spec: Path) -> Experiment:
+        """Load and validate an experiment spec (`experiments/*.yaml`)."""
+        return load_experiment(spec)
+
+    def results_store(self) -> DuckDbResultsStore:
+        """The DuckDB results store (closed with the container; one writer process)."""
+        store = DuckDbResultsStore(self._settings.paths.results_db)
+        self._results_stores.append(store)
+        return store
+
+    def alert_sets(self) -> FrozenAlertSets:
+        """Frozen dev sample and pre-registered test sample (ids only)."""
+        return FrozenAlertSets(self.split_guard(), self._settings.paths.test_sample)
+
+    def environment_probe(self) -> ProcessEnvironmentProbe:
+        """Git, lock file, model digests, prompt, config and split hashes (ADR 0018)."""
+        paths = self._settings.paths
+        sources = ProbeSources(
+            repo_root=Path.cwd(),
+            prompts_dir=paths.prompts_dir,
+            config_paths=(
+                paths.strategies_config,
+                paths.checklists_config,
+                paths.models_config,
+                paths.assets_config,
+                DEFAULT_CONFIG_FILE,
+            ),
+            environment_doc=paths.environment_doc,
+        )
+        guard = self.split_guard()
+        return ProcessEnvironmentProbe(
+            sources, self._model_digests, lambda: guard.verify().content_hash()
+        )
+
+    def _model_digests(self, models: Sequence[str]) -> Mapping[str, str]:
+        known = set(self.model_registry.names())
+        return {name: self._cached_model(name).model_digest() for name in models if name in known}
+
+    def strategy_builder(self) -> RegistryStrategyBuilder:
+        """Strategy variants; the `lenient_arguments` flag picks the tool wiring."""
+        return RegistryStrategyBuilder(
+            lambda lenient: self.strategies(lenient=lenient), CLASSICAL_KINDS
+        )
+
+    def experiment_runner(self, results: ResultsStore) -> ExperimentRunner:
+        """The resumable experiment runner writing to `results`."""
+        ports = ExperimentPorts(
+            strategies=self.strategy_builder(),
+            alerts=self.alert_store,
+            alert_sets=self.alert_sets(),
+            results=results,
+            ledgers=JsonlLedgerFactory(self._settings.paths.runs_dir),
+            probe=self.environment_probe(),
+        )
+        return ExperimentRunner(
+            ports, RunEnvironment(self.horizon, lambda: datetime.now(UTC), _triage_run_id)
+        )
+
+    def experiment_planner(self, results: ResultsStore) -> ExperimentPlanner:
+        """Work plans and time estimates from stored results."""
+        return ExperimentPlanner(self.alert_sets(), results)
+
+    def test_lock_service(self) -> TestLockService:
+        """Grants test-split run permissions against `results/<exp>/test.lock`."""
+        return TestLockService(
+            JsonLockStore(self._settings.paths.results_dir),
+            self.environment_probe(),
+            self.alert_sets(),
+            lambda: datetime.now(UTC),
+        )
+
+    def evaluation_service(self) -> EvaluationService:
+        """Joins decisions with ground truth (the only label-reading path, ADR 0020)."""
+        return EvaluationService(self._label_repository())
+
+    def false_dismissal_analyzer(self) -> FalseDismissalAnalyzer:
+        """Builds the false-dismissal error analysis from ledgers."""
+        return FalseDismissalAnalyzer(self.ledger_reader())
 
 
 def _triage_run_id() -> str:

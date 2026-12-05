@@ -1,0 +1,4 @@
+[step 1] search_events -> empty_with_coverage rows=0
+(arguments repaired: host: dropped the IP suffix from 'web-1 (10.0.0.1)')
+
+no events

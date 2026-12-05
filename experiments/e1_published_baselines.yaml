@@ -1,0 +1,18 @@
+# E1: published LLM strategies x two model-size bands (dev sample; docs/PLAN_PHASE3.md).
+# Sizes (limit) are provisional; the lead sets the final ones.
+name: e1_published_baselines
+description: Published LLM triage strategies (direct, ReAct, self-consistency, self-refine, CoVe) on a 1-2b and a 3-4b model
+alert_set: dev_sample
+limit: 20
+models: [llama3.2:3b, qwen3:1.7b]
+seeds: [0]
+temperatures: [null]
+flags: {lenient_arguments: true}
+max_attempts: 2
+default_seconds_per_alert: 600
+configs:
+  - strategy: direct_prompt
+  - strategy: react
+  - strategy: self_consistency
+  - strategy: self_refine
+  - strategy: cove

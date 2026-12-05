@@ -10,7 +10,8 @@ strategy subclasses this base once.
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field, replace
 
 import structlog
 
@@ -30,8 +31,9 @@ from triagebench.application.strategies.tool_loop import LoopResult, StopReason,
 from triagebench.application.tools.registry import ToolRegistry
 from triagebench.domain.alert import Alert
 from triagebench.domain.errors import TriageBenchError
+from triagebench.domain.frozen import freeze_mapping, thaw
 from triagebench.domain.llm import ChatMessage, GenerationParams
-from triagebench.domain.triage import GateResult, TriageOutcome
+from triagebench.domain.triage import ForcedCause, GateResult, TriageOutcome
 from triagebench.ports.llm import ChatModel
 from triagebench.ports.prompts import PromptRenderer, RenderedPrompt
 from triagebench.ports.strategy import RunContext
@@ -53,7 +55,12 @@ class Collaborators:
 
 @dataclass(frozen=True, slots=True)
 class StrategySettings:
-    """One configured strategy instance: name, model, tools, sampling and budget."""
+    """One configured strategy instance: name, model, tools, sampling and budget.
+
+    `ablation` (JSON, frozen on construction) names the ablation settings in effect; when
+    non-empty it is written to every DECISION entry under `ablation`, so results are
+    self-describing.
+    """
 
     name: str
     model: ChatModel
@@ -61,6 +68,11 @@ class StrategySettings:
     params: GenerationParams
     budget: Budget
     system_template: str = REACT_SYSTEM
+    ablation: Mapping[str, object] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        """Freeze the ablation settings."""
+        object.__setattr__(self, "ablation", freeze_mapping(self.ablation))
 
 
 class LlmTriageStrategy(ABC):
@@ -98,9 +110,12 @@ class LlmTriageStrategy(ABC):
         try:
             verdict = self._decide(session, system)
         except ForcedEscalation as exc:
-            verdict = Verdict.forced(exc.reason, session.last_gate)
+            verdict = Verdict.forced(exc.reason, exc.cause, session.last_gate)
         except TriageBenchError as exc:
-            verdict = Verdict.forced(f"internal error: {exc}", session.last_gate)
+            verdict = Verdict.forced(
+                f"internal error: {exc}", ForcedCause.INTERNAL, session.last_gate
+            )
+        verdict = self._with_ablation(verdict)
         if verdict.forced_reason:
             _log.info(
                 "forced_escalation",
@@ -109,6 +124,12 @@ class LlmTriageStrategy(ABC):
                 reason=verdict.forced_reason,
             )
         return session.finish(verdict)
+
+    def _with_ablation(self, verdict: Verdict) -> Verdict:
+        if not self._settings.ablation:
+            return verdict
+        details = {**verdict.details, "ablation": thaw(self._settings.ablation)}
+        return replace(verdict, details=details)
 
     @abstractmethod
     def _decide(self, session: TriageSession, system: RenderedPrompt) -> Verdict:

@@ -1,0 +1,4 @@
+Before your dismissal is accepted, review it as a skeptical security reviewer. Argue the attack hypothesis: could this be malicious activity that the tool results above do not rule out? Agree with the dismissal only if the results show a concrete benign explanation and leave no reasonable attack explanation open.
+
+Reply with JSON only:
+{"verdict": "dismiss" if you still agree the activity is benign, otherwise "escalate", "argument": "<the strongest attack explanation and why the evidence does or does not rule it out>"}

@@ -1,0 +1,19 @@
+# E4: classical baselines (ADR 0016). They ignore the model; RunConfig.model is "none"
+# (escalate_all reports model "none", severity_threshold "severity-k<k>", gbdt_classifier
+# the trained model's hash). No limit: they are cheap, so they run on the whole dev sample.
+name: e4_classical
+description: Classical baselines escalate_all, severity_threshold and gbdt_classifier
+alert_set: dev_sample
+models: [none]
+seeds: [0]
+temperatures: [null]
+flags: {lenient_arguments: true}
+max_attempts: 2
+default_seconds_per_alert: 1
+configs:
+  - strategy: escalate_all
+    models: [none]
+  - strategy: severity_threshold
+    models: [none]
+  - strategy: gbdt_classifier
+    models: [none]

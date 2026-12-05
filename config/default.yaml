@@ -20,6 +20,10 @@ paths:
   runs_dir: data/runs
   llm_cache: data/cache/llm.sqlite
   baselines_dir: data/models
+  results_db: data/results/results.duckdb
+  results_dir: results
+  test_sample: config/test_sample.json
+  environment_doc: docs/ENVIRONMENT.md
 
 opensearch:
   url: http://localhost:9200
@@ -55,6 +59,8 @@ investigation:
   look_ahead_hours: 1
   max_rows: 20
   max_result_chars: 2400
+  # Repair list-as-string and host-with-IP tool arguments and log each repair (ADR 0017).
+  lenient_arguments: true
 
 logging:
   level: INFO

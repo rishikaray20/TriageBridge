@@ -1,0 +1,41 @@
+# E3: exploratory ablations on llama3.2:3b (docs/notes/ablations.md has the question each
+# config answers). The baselines react and evidence_sufficient are repeated here so the
+# experiment is self-contained. Step budgets: evidence_sufficient's extra gate round is
+# scaled with the main budget (half of max_steps, as in the default 8/4).
+name: e3_ablations
+description: Negative-evidence rule, check_coverage, review context and step-budget ablations of react and evidence_sufficient
+alert_set: dev_sample
+limit: 20
+models: [llama3.2:3b]
+seeds: [0]
+temperatures: [null]
+flags: {lenient_arguments: true}
+max_attempts: 2
+default_seconds_per_alert: 900
+configs:
+  # Baselines (max_steps 8; evidence_sufficient extra round 4).
+  - strategy: react
+  - strategy: evidence_sufficient
+  # Negative-evidence rule off.
+  - strategy: react_coverage_blind
+  - strategy: evidence_sufficient_gate_no_negative_rule
+  - strategy: evidence_sufficient_no_negative_rule
+  # check_coverage removed.
+  - strategy: react_no_coverage_tool
+  - strategy: evidence_sufficient_no_coverage_tool
+  # Separate-context challenger vs same-context review.
+  - strategy: evidence_sufficient_challenger
+  - strategy: evidence_sufficient_same_context
+  # Step budgets 4 / 12 (8 is the baseline above).
+  - strategy: react
+    label: react-steps4
+    overrides: {max_steps: 4}
+  - strategy: react
+    label: react-steps12
+    overrides: {max_steps: 12}
+  - strategy: evidence_sufficient
+    label: evidence_sufficient-steps4
+    overrides: {max_steps: 4, extra_round_steps: 2}
+  - strategy: evidence_sufficient
+    label: evidence_sufficient-steps12
+    overrides: {max_steps: 12, extra_round_steps: 6}

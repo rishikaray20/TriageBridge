@@ -9,9 +9,9 @@ from datetime import datetime
 
 from triagebench.application.baselines.features import FeatureSchema, count_related
 from triagebench.domain.alert import Alert
-from triagebench.domain.errors import ConfigurationError, TriageBenchError
+from triagebench.domain.errors import ConfigurationError, ExternalServiceError, TriageBenchError
 from triagebench.domain.ledger import EntryKind, LedgerEntry
-from triagebench.domain.triage import TriageDecision, TriageOutcome
+from triagebench.domain.triage import ForcedCause, TriageDecision, TriageOutcome
 from triagebench.ports.alerts import AlertSearch
 from triagebench.ports.classifier import AlertClassifier
 from triagebench.ports.strategy import RunContext
@@ -38,6 +38,7 @@ class _Verdict:
     data: Mapping[str, object] = field(default_factory=dict)
     score: float | None = None
     forced_reason: str = ""
+    forced_cause: ForcedCause = ForcedCause.INTERNAL
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,7 +67,11 @@ def _finish(
             latency_seconds=seconds,
             decision=str(verdict.decision),
             rationale=verdict.rationale,
-            data={**verdict.data, "forced_reason": verdict.forced_reason},
+            data={
+                **verdict.data,
+                "forced_reason": verdict.forced_reason,
+                "forced_cause": str(verdict.forced_cause) if verdict.forced_reason else None,
+            },
         )
     )
     return TriageOutcome(
@@ -81,6 +86,7 @@ def _finish(
         seconds=seconds,
         forced=bool(verdict.forced_reason),
         forced_reason=verdict.forced_reason,
+        forced_cause=verdict.forced_cause if verdict.forced_reason else None,
         score=verdict.score,
     )
 
@@ -214,7 +220,14 @@ class GbdtClassifierStrategy:
             verdict = self._score(alert, base)
         except TriageBenchError as exc:
             reason = f"gbdt scoring failed: {type(exc).__name__}: {exc}"
-            verdict = _Verdict(TriageDecision.ESCALATE, reason, base, forced_reason=reason)
+            cause = (
+                ForcedCause.INFRASTRUCTURE
+                if isinstance(exc, ExternalServiceError)
+                else ForcedCause.INTERNAL
+            )
+            verdict = _Verdict(
+                TriageDecision.ESCALATE, reason, base, forced_reason=reason, forced_cause=cause
+            )
         return _finish(self._identity, alert, context, verdict, started)
 
     def _score(self, alert: Alert, base: Mapping[str, object]) -> _Verdict:

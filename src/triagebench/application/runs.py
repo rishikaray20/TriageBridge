@@ -24,7 +24,7 @@ from triagebench.domain.errors import ConfigurationError, IntegrityError, NotFou
 from triagebench.domain.investigation import TimeHorizon
 from triagebench.domain.ledger import EntryKind, LedgerEntry
 from triagebench.domain.splits import SplitManifest, SplitName
-from triagebench.domain.triage import TriageDecision, TriageOutcome
+from triagebench.domain.triage import ForcedCause, TriageDecision, TriageOutcome
 from triagebench.ports.alerts import AlertSearch
 from triagebench.ports.ledger import LedgerFactory
 from triagebench.ports.strategy import RunContext, TriageStrategy
@@ -84,6 +84,11 @@ class RunReport:
         return dict(Counter(o.forced_reason for o in self.outcomes if o.forced))
 
     @property
+    def forced_causes(self) -> Mapping[str, int]:
+        """Forced outcomes by cause (`infrastructure` marks model-server failures)."""
+        return dict(Counter(str(o.forced_cause) for o in self.outcomes if o.forced_cause))
+
+    @property
     def parse_failures(self) -> int:
         """Total model outputs that failed to parse."""
         return sum(outcome.parse_failures for outcome in self.outcomes)
@@ -119,6 +124,7 @@ class RunReport:
             "decisions": dict(self.decision_counts),
             "forced": self.forced_count,
             "forced_reasons": dict(self.forced_reasons),
+            "forced_causes": dict(self.forced_causes),
             "parse_failures": self.parse_failures,
             "mean_steps": self.mean_steps,
             "mean_prompt_tokens": self.mean_prompt_tokens,
@@ -317,7 +323,12 @@ def _forced_escalate(
             latency_seconds=seconds,
             decision=str(TriageDecision.ESCALATE),
             rationale=rationale,
-            data={"error": detail, "forced": True, "forced_reason": STRATEGY_ERROR},
+            data={
+                "error": detail,
+                "forced": True,
+                "forced_reason": STRATEGY_ERROR,
+                "forced_cause": str(ForcedCause.INTERNAL),
+            },
         )
     )
     return TriageOutcome(
@@ -331,6 +342,7 @@ def _forced_escalate(
         seconds=seconds,
         forced=True,
         forced_reason=STRATEGY_ERROR,
+        forced_cause=ForcedCause.INTERNAL,
     )
 
 
@@ -340,6 +352,7 @@ def _outcome_fields(outcome: TriageOutcome) -> dict[str, object]:
         "decision": str(outcome.decision),
         "forced": outcome.forced,
         "forced_reason": outcome.forced_reason,
+        "forced_cause": str(outcome.forced_cause) if outcome.forced_cause else None,
         "steps": outcome.steps,
         "seconds": outcome.seconds,
     }

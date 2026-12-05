@@ -83,7 +83,29 @@ class StrategyRegistry:
         Raises:
             ConfigurationError: If the strategy or its kind is unknown.
         """
-        spec = self.spec(name)
+        return self._make(self.spec(name), name, model)
+
+    def variant(
+        self, name: str, model: str, overrides: Mapping[str, object], label: str = ""
+    ) -> TriageStrategy:
+        """Build the named strategy with some parameters overridden (ablations, budgets).
+
+        The variant is named `label` (default: the configured name), so ledgers and results
+        distinguish it; the kind's factory validates the merged parameters as usual.
+
+        Raises:
+            ConfigurationError: If the strategy, its kind or a merged parameter is invalid.
+        """
+        base = self.spec(name)
+        spec = StrategySpec(
+            name=label or base.name,
+            kind=base.kind,
+            params={**base.params, **overrides},
+            description=base.description,
+        )
+        return self._make(spec, name, model)
+
+    def _make(self, spec: StrategySpec, name: str, model: str) -> TriageStrategy:
         factory = self._factories.get(spec.kind)
         if factory is None:
             msg = f"no factory for kind {spec.kind!r} (strategy {name!r})"

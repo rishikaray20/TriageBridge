@@ -25,7 +25,7 @@ from triagebench.application.strategies.registry import StrategyRegistry, Strate
 from triagebench.domain.alert import Alert
 from triagebench.domain.errors import ConfigurationError, ExternalServiceError, IntegrityError
 from triagebench.domain.ledger import EntryKind
-from triagebench.domain.triage import TriageDecision
+from triagebench.domain.triage import ForcedCause, TriageDecision
 from triagebench.ports.classifier import AlertClassifier
 from triagebench.ports.strategy import RunContext
 
@@ -175,6 +175,7 @@ def test_gbdt_forces_escalate_when_the_siem_fails() -> None:
     assert outcome.decision is TriageDecision.ESCALATE
     assert outcome.forced
     assert "ExternalServiceError" in outcome.forced_reason
+    assert outcome.forced_cause is ForcedCause.INFRASTRUCTURE
     assert ledger.entries[0].status == "forced"
 
 

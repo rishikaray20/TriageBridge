@@ -89,6 +89,9 @@ class ToolResult:
     sources: tuple[EventDataset, ...] = ()
     coverage_verified: tuple[EventDataset, ...] = ()
     detail: str = ""
+    # Argument repairs applied before the tool ran (e.g. a JSON string parsed into a list),
+    # so lenient argument handling stays visible in the ledger.
+    coercions: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         """Keep status, counts and truncation consistent."""

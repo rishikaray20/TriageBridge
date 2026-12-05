@@ -46,6 +46,11 @@ class PathSettings(_Section):
     runs_dir: Path = Path("data/runs")
     llm_cache: Path = Path("data/cache/llm.sqlite")
     baselines_dir: Path = Path("data/models")
+    results_db: Path = Path("data/results/results.duckdb")
+    # Reports, false-dismissal files and test locks (committed; ADR 0018, 0019).
+    results_dir: Path = Path("results")
+    test_sample: Path = Path("config/test_sample.json")
+    environment_doc: Path = Path("docs/ENVIRONMENT.md")
 
 
 class OpenSearchSettings(_Section):
@@ -96,6 +101,8 @@ class InvestigationSettings(_Section):
     look_ahead_hours: float = Field(default=1.0, ge=0)
     max_rows: int = Field(default=20, gt=0, le=1000)
     max_result_chars: int = Field(default=2400, gt=200)
+    # Repair list-as-string and host-with-IP tool arguments (ADR 0017); false = strict.
+    lenient_arguments: bool = True
 
 
 class LoggingSettings(_Section):

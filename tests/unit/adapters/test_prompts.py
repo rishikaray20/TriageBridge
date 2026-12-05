@@ -100,6 +100,7 @@ def variables(target: Alert, **overrides: object) -> dict[str, object]:
         "row_count": 0,
         "truncated": False,
         "text": "no events",
+        "notes": [],
         "reason": "loop_detected",
         "last_step": 1,
         "round": 1,
@@ -121,6 +122,10 @@ VARIANTS: dict[str, dict[str, object]] = {
     "common/decision@v1#step_budget": {"stop_reason": "step_budget"},
     "common/decision@v1#loop": {"stop_reason": "loop_detected"},
     "common/tool_result@v1#truncated": {"status": "hit", "row_count": 20, "truncated": True},
+    "common/tool_result@v2#truncated": {"status": "hit", "row_count": 20, "truncated": True},
+    "common/tool_result@v2#notes": {
+        "notes": ["host: dropped the IP suffix from 'web-1 (10.0.0.1)'"]
+    },
     "common/tool_skipped@v1#budget": {"reason": "step_budget"},
     "challenger/evidence@v1#no_steps": {"steps": []},
 }
@@ -184,10 +189,10 @@ def test_alert_label_metadata_never_reaches_the_prompt(renderer: JinjaPromptRend
 
 def test_version_is_part_of_the_result(renderer: JinjaPromptRenderer) -> None:
     rendered = renderer.render("react/system", {"max_steps": 3})
-    assert rendered.template_version == "react/system@v1"
+    assert rendered.template_version == "react/system@v2"
     assert "at most 3 tool calls" in rendered.text
-    assert renderer.render("react/system@v1", {"max_steps": 3}) == rendered
-    assert renderer.path_of("react/system") == "react/system.v1.j2"
+    assert renderer.render("react/system@v2", {"max_steps": 3}) == rendered
+    assert renderer.path_of("react/system") == "react/system.v2.j2"
 
 
 def test_latest_version_wins_and_pins_resolve(tmp_path: Path) -> None:

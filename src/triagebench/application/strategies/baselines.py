@@ -22,7 +22,7 @@ from triagebench.application.strategies.session import (
 )
 from triagebench.domain.errors import InvariantViolationError
 from triagebench.domain.llm import ChatMessage
-from triagebench.domain.triage import TriageDecision
+from triagebench.domain.triage import ForcedCause, TriageDecision
 from triagebench.ports.prompts import RenderedPrompt
 
 
@@ -87,11 +87,12 @@ def _majority(votes: list[ParsedDecision], samples: int) -> Verdict:
     summary = f"{escalate} escalate / {dismiss} dismiss of {len(votes)} valid votes"
     if not votes:
         reason = f"self-consistency: no valid sample decision ({samples} samples)"
-        return replace(Verdict.forced(reason), details=details)
+        return replace(Verdict.forced(reason, ForcedCause.NO_VALID_VOTE), details=details)
     score = escalate / len(votes)
     if escalate == dismiss:
         reason = f"self-consistency tie: {summary}"
-        return replace(Verdict.forced(reason), score=score, details=details)
+        verdict = Verdict.forced(reason, ForcedCause.TIE)
+        return replace(verdict, score=score, details=details)
     winner = TriageDecision.ESCALATE if escalate > dismiss else TriageDecision.DISMISS
     chosen = next(vote for vote in votes if vote.decision is winner)
     rationale = f"Majority {summary}. {chosen.rationale}"

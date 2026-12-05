@@ -7,9 +7,11 @@ registry, the tool loop and the strategies stay unchanged.
 from __future__ import annotations
 
 from collections.abc import Iterable
+from dataclasses import replace
 
 from pydantic import ValidationError
 
+from triagebench.application.tools.normalize import ArgumentNormalizer
 from triagebench.domain.errors import ConfigurationError
 from triagebench.domain.investigation import InvestigationContext, ToolResult
 from triagebench.domain.llm import ToolCall, ToolSpec
@@ -18,10 +20,19 @@ from triagebench.ports.tools import InvestigationTool
 
 
 class ToolRegistry:
-    """Holds tools by name and turns `ToolCall`s into `ToolResult`s without raising."""
+    """Holds tools by name and turns `ToolCall`s into `ToolResult`s without raising.
 
-    def __init__(self, tools: Iterable[InvestigationTool] = ()) -> None:
-        """Register `tools` in order."""
+    With a `normalizer`, meaning-preserving argument mistakes are repaired before validation
+    and each repair is reported in `ToolResult.coercions`; without one, validation is strict.
+    """
+
+    def __init__(
+        self,
+        tools: Iterable[InvestigationTool] = (),
+        normalizer: ArgumentNormalizer | None = None,
+    ) -> None:
+        """Register `tools` in order; repair arguments with `normalizer` if given."""
+        self._normalizer = normalizer
         self._tools: dict[str, InvestigationTool] = {}
         for tool in tools:
             self.register(tool)
@@ -53,7 +64,7 @@ class ToolRegistry:
         if unknown:
             msg = f"unknown tools {unknown}; registered: {list(self._tools)}"
             raise ConfigurationError(msg)
-        return ToolRegistry(self._tools[name] for name in wanted)
+        return ToolRegistry((self._tools[name] for name in wanted), self._normalizer)
 
     def specs(self) -> tuple[ToolSpec, ...]:
         """Tool specs (name, description, JSON Schema) to offer to the model."""
@@ -71,15 +82,22 @@ class ToolRegistry:
         tool = self._tools.get(call.name)
         if tool is None:
             return _error(call.name, f"unknown tool {call.name!r}; available: {self.names}")
+        raw: dict[str, object] = dict(call.arguments)
+        coercions: tuple[str, ...] = ()
+        if self._normalizer is not None:
+            repaired = self._normalizer.normalize(raw, tool.input_model.model_json_schema())
+            raw, coercions = repaired.arguments, repaired.coercions
         try:
-            arguments = tool.input_model.model_validate(dict(call.arguments))
+            arguments = tool.input_model.model_validate(raw)
         except ValidationError as exc:
             problems = "; ".join(
                 f"{'.'.join(str(p) for p in err['loc']) or 'arguments'}: {err['msg']}"
                 for err in exc.errors()
             )
-            return _error(tool.name, f"invalid arguments: {problems}")
-        return tool.run(arguments, context)
+            result = _error(tool.name, f"invalid arguments: {problems}")
+        else:
+            result = tool.run(arguments, context)
+        return replace(result, coercions=coercions) if coercions else result
 
 
 def _error(tool: str, message: str) -> ToolResult:

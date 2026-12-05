@@ -17,7 +17,13 @@ from triagebench.domain.query import (
 )
 from triagebench.domain.telemetry import EventDataset
 from triagebench.domain.time import TimeWindow
-from triagebench.domain.triage import GateRequirement, GateResult, TriageDecision, TriageOutcome
+from triagebench.domain.triage import (
+    ForcedCause,
+    GateRequirement,
+    GateResult,
+    TriageDecision,
+    TriageOutcome,
+)
 
 pytestmark = pytest.mark.unit
 
@@ -139,6 +145,7 @@ class TestTriageTypes:
             "m",
             forced=True,
             forced_reason="gate",
+            forced_cause=ForcedCause.GATE,
             score=0.5,
         )
         assert ok.forced
@@ -148,6 +155,14 @@ class TestTriageTypes:
             )
         with pytest.raises(InvariantViolationError):
             TriageOutcome("a", TriageDecision.ESCALATE, (), "r", "s", "m", forced=True)
+        with pytest.raises(InvariantViolationError, match="forced_cause"):
+            TriageOutcome(
+                "a", TriageDecision.ESCALATE, (), "r", "s", "m", forced=True, forced_reason="x"
+            )
+        with pytest.raises(InvariantViolationError, match="forced_cause"):
+            TriageOutcome(
+                "a", TriageDecision.ESCALATE, (), "r", "s", "m", forced_cause=ForcedCause.TIE
+            )
         with pytest.raises(InvariantViolationError):
             TriageOutcome("a", TriageDecision.ESCALATE, (), "r", "s", "m", steps=-1)
         with pytest.raises(InvariantViolationError):

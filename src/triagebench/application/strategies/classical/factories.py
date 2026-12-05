@@ -34,6 +34,8 @@ from triagebench.ports.strategy import TriageStrategy
 ESCALATE_ALL = "escalate_all"
 SEVERITY_THRESHOLD = "severity_threshold"
 GBDT_CLASSIFIER = "gbdt_classifier"
+CLASSICAL_KINDS = frozenset({ESCALATE_ALL, SEVERITY_THRESHOLD, GBDT_CLASSIFIER})
+"""Strategy kinds without a language model (no seed or temperature)."""
 TUNED = "tuned"
 SCHEMA_KEY = "feature_schema"
 SEVERITY_KEY = "severity_tuning"

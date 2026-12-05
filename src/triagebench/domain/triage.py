@@ -29,6 +29,23 @@ class GateRequirement(StrEnum):
     CHECKLIST_SATISFIED = "checklist_satisfied"
 
 
+class ForcedCause(StrEnum):
+    """Why an ESCALATE was forced by a rule instead of chosen by the model.
+
+    `INFRASTRUCTURE` (model server errors and timeouts) is kept apart from the others so the
+    analysis can re-run or exclude those alerts instead of crediting a strategy for them.
+    """
+
+    GATE = "gate"
+    CHALLENGER = "challenger"
+    TIE = "tie"
+    NO_VALID_VOTE = "no_valid_vote"
+    PARSE = "parse"
+    BUDGET = "budget"
+    INFRASTRUCTURE = "infrastructure"
+    INTERNAL = "internal"
+
+
 @dataclass(frozen=True, slots=True)
 class GateResult:
     """One evaluation of the evidence-sufficiency gate.
@@ -76,6 +93,7 @@ class TriageOutcome:
     # parse failure, challenger), not because the model chose it.
     forced: bool = False
     forced_reason: str = ""
+    forced_cause: ForcedCause | None = None
     # Strategy-specific score in [0, 1] (classifier probability, vote share), if any.
     score: float | None = None
 
@@ -87,5 +105,7 @@ class TriageOutcome:
             self.decision is not TriageDecision.ESCALATE or not self.forced_reason.strip()
         ):
             raise InvariantViolationError("a forced outcome must ESCALATE and give a reason")
+        if self.forced != (self.forced_cause is not None):
+            raise InvariantViolationError("forced_cause is set exactly when forced is true")
         if self.score is not None and not 0.0 <= self.score <= 1.0:
             raise InvariantViolationError("score must be in [0, 1]")

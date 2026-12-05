@@ -10,11 +10,14 @@ Plain code, not an LLM. A DISMISS passes only if the investigation steps show
 
 The gate checks the form of the evidence, not its meaning: it cannot tell whether a cited
 HIT really supports the benign hypothesis.
+
+Ablations may enforce a subset of the requirements (`enforced`); requirements that are not
+enforced are not evaluated and never produce a message.
 """
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 
 from triagebench.application.strategies.checklist import (
     AlertRequirements,
@@ -35,9 +38,18 @@ NOT_EVIDENCE = UNUSABLE | {QueryStatus.EMPTY_NO_COVERAGE}
 class EvidenceSufficiencyGate:
     """Evaluates a proposed DISMISS against the investigation steps and the checklist."""
 
-    def __init__(self, checklist: Checklist) -> None:
-        """Use `checklist` for rule-group requirements and positive-evidence tools."""
+    def __init__(
+        self, checklist: Checklist, enforced: Iterable[GateRequirement] | None = None
+    ) -> None:
+        """Use `checklist`; enforce `enforced` requirements (default: all four)."""
         self._checklist = checklist
+        wanted = set(GateRequirement) if enforced is None else set(enforced)
+        self._enforced = tuple(r for r in GateRequirement if r in wanted)
+
+    @property
+    def enforced(self) -> tuple[GateRequirement, ...]:
+        """The requirements this gate checks, in `GateRequirement` order."""
+        return self._enforced
 
     @property
     def checklist_version(self) -> int:
@@ -58,12 +70,13 @@ class EvidenceSufficiencyGate:
         """Return the unmet requirements and what the agent should do about each."""
         required = self.requirements(alert)
         by_number = {step.number: step for step in steps}
-        checks = (
-            (GateRequirement.COVERAGE_VERIFIED, _coverage(alert, steps, required)),
-            (GateRequirement.POSITIVE_BENIGN_EVIDENCE, self._positive(decision, by_number)),
-            (GateRequirement.EMPTY_RESULTS_COVERED, _empty_results(decision, by_number)),
-            (GateRequirement.CHECKLIST_SATISFIED, _checklist(steps, required)),
-        )
+        evaluators = {
+            GateRequirement.COVERAGE_VERIFIED: lambda: _coverage(alert, steps, required),
+            GateRequirement.POSITIVE_BENIGN_EVIDENCE: lambda: self._positive(decision, by_number),
+            GateRequirement.EMPTY_RESULTS_COVERED: lambda: _empty_results(decision, by_number),
+            GateRequirement.CHECKLIST_SATISFIED: lambda: _checklist(steps, required),
+        }
+        checks = tuple((req, evaluators[req]()) for req in self._enforced)
         unmet = tuple(req for req, message in checks if message)
         messages = tuple(message for _, message in checks if message)
         return GateResult(unmet=unmet, messages=messages, round_index=round_index)

@@ -17,7 +17,7 @@ from tests.unit.application.strategies.support import (
 from triagebench.domain.errors import ConfigurationError, ExternalServiceError
 from triagebench.domain.ledger import EntryKind
 from triagebench.domain.llm import Role
-from triagebench.domain.triage import TriageDecision
+from triagebench.domain.triage import ForcedCause, TriageDecision
 
 pytestmark = pytest.mark.unit
 
@@ -69,11 +69,12 @@ class TestReact:
         assert tool_entry.data["coverage_verified"] == ("system.auth",)
         assert tool_entry.data["host"] == "web-1"
         assert tool_entry.status == "hit"
-        assert {e.prompt_template_version for e in h.ledger.entries} == {"react/system@v1"}
+        assert {e.prompt_template_version for e in h.ledger.entries} == {"react/system@v2"}
         decision_entry = h.entries(EntryKind.DECISION)[0]
         assert decision_entry.data["evidence_steps"] == (1, 2)
         assert decision_entry.data["forced"] is False
-        assert "common/tool_result@v1" in str(decision_entry.data["templates"])
+        assert decision_entry.data["forced_cause"] is None
+        assert "common/tool_result@v2" in str(decision_entry.data["templates"])
 
     def test_tool_results_are_shown_with_step_numbers(self) -> None:
         h = build("react", [*INVESTIGATE, DISMISS])
@@ -108,6 +109,7 @@ class TestReact:
         assert outcome.decision is TriageDecision.ESCALATE
         assert outcome.parse_failures == 2
         assert "invalid structured reply" in outcome.forced_reason
+        assert outcome.forced_cause is ForcedCause.PARSE
         failures = h.entries(EntryKind.PARSE_FAILURE)
         assert [f.status for f in failures] == ["repairable", "final"]
 
@@ -121,6 +123,7 @@ class TestReact:
         outcome = h.run()
         assert outcome.forced
         assert "token budget exhausted" in outcome.forced_reason
+        assert outcome.forced_cause is ForcedCause.BUDGET
         assert len(h.model.requests) == 2
 
     def test_wall_budget_exhaustion_forces_escalation(self) -> None:
@@ -129,6 +132,7 @@ class TestReact:
         outcome = h.run()
         assert outcome.forced
         assert "wall-time budget exhausted" in outcome.forced_reason
+        assert outcome.forced_cause is ForcedCause.BUDGET
 
     def test_identical_consecutive_calls_stop_the_loop(self) -> None:
         same = call("search_events", query="root")
@@ -178,6 +182,7 @@ class TestReact:
         outcome = h.run()
         assert outcome.forced
         assert "model error: ollama down" in outcome.forced_reason
+        assert outcome.forced_cause is ForcedCause.INFRASTRUCTURE
         assert h.entries(EntryKind.MODEL_TURN)[-1].status == "error"
         assert h.kinds()[-1] is EntryKind.DECISION
 
@@ -237,6 +242,7 @@ class TestSelfConsistency:
         outcome = h.run()
         assert outcome.forced
         assert "tie" in outcome.forced_reason
+        assert outcome.forced_cause is ForcedCause.TIE
         assert outcome.score == 0.5
 
     def test_unparseable_sample_abstains(self) -> None:
@@ -248,6 +254,7 @@ class TestSelfConsistency:
         outcome = build("self_consistency", script, self.PARAMS).run()
         assert outcome.forced
         assert "tie" in outcome.forced_reason
+        assert outcome.forced_cause is ForcedCause.TIE
         assert outcome.parse_failures == 2
 
     def test_no_valid_votes_escalates_forced(self) -> None:
@@ -255,11 +262,13 @@ class TestSelfConsistency:
         outcome = build("self_consistency", ["a", "x", "y"], params).run()
         assert outcome.forced
         assert "no valid sample" in outcome.forced_reason
+        assert outcome.forced_cause is ForcedCause.NO_VALID_VOTE
 
     def test_model_error_ends_all_samples(self) -> None:
         outcome = build("self_consistency", [ExternalServiceError("down")], self.PARAMS).run()
         assert outcome.forced
         assert "model error" in outcome.forced_reason
+        assert outcome.forced_cause is ForcedCause.INFRASTRUCTURE
 
     def test_seed_count_must_match_samples(self) -> None:
         with pytest.raises(ConfigurationError, match="one seed per sample"):

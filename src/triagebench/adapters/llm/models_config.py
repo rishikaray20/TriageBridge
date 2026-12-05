@@ -33,6 +33,7 @@ class Provider(StrEnum):
 class SizeBand(StrEnum):
     """Parameter-count band of a model."""
 
+    TINY = "1-2b"
     SMALL = "3-4b"
     MEDIUM = "7-9b"
     LARGE = "12-14b"

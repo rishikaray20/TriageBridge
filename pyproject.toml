@@ -13,9 +13,12 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
+    "duckdb>=2.0.1",
     "httpx>=0.29.0",
     "jinja2>=3.1",
     "lightgbm>=4.7",
+    "matplotlib>=3.11.2",
+    "numpy>=2.3",
     "opensearch-py>=3.2.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.3",
@@ -29,6 +32,7 @@ tb = "triagebench.interfaces.cli.app:main"
 
 [dependency-groups]
 dev = [
+    "hypothesis==6.155.7",
     "import-linter>=2.17",
     "mypy>=2.4.1",
     "pre-commit>=4.7.0",
@@ -206,19 +210,23 @@ forbidden_modules = ["triagebench.adapters.ground_truth"]
 allow_indirect_imports = true
 
 [[tool.importlinter.contracts]]
-name = "No tool, strategy, run service, model or prompt code can reach ground truth (Phase 2)"
+name = "No tool, strategy, run or experiment service, model or prompt code can reach ground truth"
 type = "forbidden"
 source_modules = [
     "triagebench.application.tools",
     "triagebench.application.strategies",
     "triagebench.application.baselines",
     "triagebench.application.runs",
+    "triagebench.application.experiments",
     "triagebench.adapters.llm",
     "triagebench.adapters.prompts",
     "triagebench.adapters.ledger",
     "triagebench.adapters.classifier",
     "triagebench.adapters.assets",
     "triagebench.adapters.config",
+    "triagebench.adapters.results",
+    "triagebench.adapters.environment",
+    "triagebench.adapters.samples",
 ]
 forbidden_modules = [
     "triagebench.ports.ground_truth",

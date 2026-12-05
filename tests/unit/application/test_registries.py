@@ -93,6 +93,25 @@ class TestStrategyRegistry:
         outcome = strategy.triage(alert(), RunContext("r", InMemoryLedger()))
         assert outcome.decision is TriageDecision.ESCALATE
 
+    def test_variant_overrides_params_and_renames(self) -> None:
+        seen: list[StrategySpec] = []
+
+        def factory(spec: StrategySpec, model: str) -> ConstantStrategy:
+            seen.append(spec)
+            return ConstantStrategy(spec.name, model)
+
+        registry = StrategyRegistry([StrategySpec("react", "k", {"max_steps": 8, "x": 1})])
+        registry.register("k", factory)
+        strategy = registry.variant("react", "m", {"max_steps": 4}, label="react-steps4")
+        assert (strategy.name, strategy.model) == ("react-steps4", "m")
+        assert dict(seen[-1].params) == {"max_steps": 4, "x": 1}
+        assert registry.variant("react", "m", {}).name == "react"
+        assert registry.spec("react").params["max_steps"] == 8
+        with pytest.raises(ConfigurationError):
+            registry.variant("missing", "m", {})
+        with pytest.raises(ConfigurationError):
+            StrategyRegistry([StrategySpec("a", "nokind")]).variant("a", "m", {})
+
     def test_errors(self) -> None:
         spec = StrategySpec("a", "k")
         with pytest.raises(ConfigurationError):

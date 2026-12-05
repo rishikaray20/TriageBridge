@@ -20,7 +20,13 @@ from triagebench.domain.errors import ExternalServiceError, TriageBenchError
 from triagebench.domain.investigation import InvestigationContext
 from triagebench.domain.ledger import EntryKind, LedgerEntry
 from triagebench.domain.llm import ChatMessage, GenerationParams, ModelResponse, ToolCall, ToolSpec
-from triagebench.domain.triage import EvidenceItem, GateResult, TriageDecision, TriageOutcome
+from triagebench.domain.triage import (
+    EvidenceItem,
+    ForcedCause,
+    GateResult,
+    TriageDecision,
+    TriageOutcome,
+)
 from triagebench.ports.llm import ChatModel
 from triagebench.ports.strategy import RunContext
 
@@ -28,16 +34,21 @@ PREVIEW_CHARS = 300
 
 
 class ForcedEscalation(TriageBenchError):  # noqa: N818 - control flow, not a failure name
-    """Ends a triage with a forced ESCALATE; `reason` goes to the ledger and the outcome."""
+    """Ends a triage with a forced ESCALATE; `reason` and `cause` go to the ledger and outcome."""
 
-    def __init__(self, reason: str) -> None:
-        """Keep the reason."""
+    def __init__(self, reason: str, cause: ForcedCause = ForcedCause.INTERNAL) -> None:
+        """Keep the reason and its category."""
         super().__init__(reason)
         self.reason = reason
+        self.cause = cause
 
 
 class DecisionParseError(ForcedEscalation):
     """The model did not produce a valid decision after one repair attempt."""
+
+    def __init__(self, reason: str) -> None:
+        """A parse failure is always `ForcedCause.PARSE`."""
+        super().__init__(reason, ForcedCause.PARSE)
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,11 +81,19 @@ class Verdict:
     score: float | None = None
     # Strategy-specific facts for the DECISION entry (votes, challenger verdict).
     details: Mapping[str, object] = field(default_factory=dict)
+    forced_cause: ForcedCause | None = None
 
     @classmethod
-    def forced(cls, reason: str, gate: GateResult | None = None) -> Verdict:
-        """A forced ESCALATE."""
-        return cls(TriageDecision.ESCALATE, reason, forced_reason=reason, gate=gate)
+    def forced(cls, reason: str, cause: ForcedCause, gate: GateResult | None = None) -> Verdict:
+        """A forced ESCALATE with its cause."""
+        return cls(
+            TriageDecision.ESCALATE, reason, forced_reason=reason, gate=gate, forced_cause=cause
+        )
+
+
+def _forced_cause(verdict: Verdict) -> ForcedCause:
+    """The verdict's cause; a forced verdict built without one counts as INTERNAL."""
+    return verdict.forced_cause or ForcedCause.INTERNAL
 
 
 def preview(text: str, limit: int = PREVIEW_CHARS) -> str:
@@ -168,7 +187,7 @@ class TriageSession:
         """
         reason = self._guard.exhausted()
         if reason:
-            raise ForcedEscalation(reason)
+            raise ForcedEscalation(reason, ForcedCause.BUDGET)
         try:
             response = self._model.complete(messages, tools or None, schema, params)
         except ExternalServiceError as exc:
@@ -176,7 +195,7 @@ class TriageSession:
                 replace(self._blank(EntryKind.MODEL_TURN), status="error", summary=str(exc))
             )
             msg = f"model error: {exc}"
-            raise ForcedEscalation(msg) from exc
+            raise ForcedEscalation(msg, ForcedCause.INFRASTRUCTURE) from exc
         self._account(response)
         return response
 
@@ -195,6 +214,7 @@ class TriageSession:
             "truncated": result.truncated,
             "detail": result.detail,
             "query_echo": dict(result.query_echo),
+            "coercions": list(result.coercions),
         }
         entry = replace(
             self._blank(EntryKind.TOOL_CALL),
@@ -248,6 +268,7 @@ class TriageSession:
             "benign_evidence_steps": list(verdict.benign_evidence_steps),
             "forced": forced,
             "forced_reason": verdict.forced_reason,
+            "forced_cause": str(_forced_cause(verdict)) if forced else None,
             "score": verdict.score,
             "steps": self.total_steps,
             "parse_failures": self.parse_failures,
@@ -291,6 +312,7 @@ class TriageSession:
             gate=verdict.gate,
             forced=forced,
             forced_reason=verdict.forced_reason,
+            forced_cause=_forced_cause(verdict) if forced else None,
             score=verdict.score,
         )
 

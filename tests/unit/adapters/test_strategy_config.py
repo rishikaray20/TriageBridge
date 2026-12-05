@@ -32,6 +32,10 @@ TOOL_NAMES = (
 LLM_STRATEGIES = (
     "direct_prompt", "react", "self_consistency", "self_refine", "cove",
     "evidence_sufficient", "evidence_sufficient_challenger",
+    # E3 ablations (docs/notes/ablations.md)
+    "react_coverage_blind", "evidence_sufficient_no_negative_rule",
+    "evidence_sufficient_gate_no_negative_rule", "react_no_coverage_tool",
+    "evidence_sufficient_no_coverage_tool", "evidence_sufficient_same_context",
 )  # fmt: skip
 
 
