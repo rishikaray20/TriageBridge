@@ -165,7 +165,7 @@ def report_metrics(
         out = container.settings.paths.results_dir / experiment.experiment_id
         writer = TextFileWriter()
         writer.write_json(out / "metrics.json", report.to_dict())
-        title = f"False dismissals: {experiment.name} ({experiment.experiment_id})"
+        title = f"{experiment.name} ({experiment.experiment_id})"
         writer.write_text(out / "false_dismissals.md", render_false_dismissals(title, items))
     _print_metrics(report)
     ok(f"wrote {out / 'metrics.json'} and {out / 'false_dismissals.md'}")

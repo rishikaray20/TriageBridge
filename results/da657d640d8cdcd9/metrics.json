@@ -1,0 +1,316 @@
+{
+  "bootstrap": {
+    "confidence": 0.95,
+    "method": "percentile",
+    "resamples": 10000,
+    "seed": 20261205
+  },
+  "comparisons": [
+    {
+      "both": 0,
+      "config_a": "8411c80384a71e53",
+      "config_b": "240024cdac05f72f",
+      "family": "exploratory",
+      "mode": "false_dismissal",
+      "neither": 0,
+      "only_a": 2,
+      "only_b": 0,
+      "p_holm": 0.5,
+      "p_value": 0.5,
+      "pairs": 2,
+      "success_a": 1.0,
+      "success_b": 0.0
+    }
+  ],
+  "configs": [
+    {
+      "by_scenario": [
+        {
+          "attacks": 2,
+          "benign": 2,
+          "escalation_rate": 1.0,
+          "f1": 0.6666666666666666,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 2,
+          "fpr": 1.0,
+          "group": "russellmitchell",
+          "infrastructure_forced": 0,
+          "n": 4,
+          "parse_failed": 0,
+          "parse_failure_rate": 0.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "seconds": {
+            "mean": 536.406,
+            "p50": 242.17949999999996,
+            "p95": 1483.2299499999995
+          },
+          "tn": 0,
+          "tokens": {
+            "mean": 21110.0,
+            "p50": 20607.0,
+            "p95": 23331.899999999998
+          },
+          "tp": 2
+        }
+      ],
+      "cluster_intervals": {
+        "escalation_rate": {
+          "high": 1.0,
+          "low": 1.0,
+          "valid_resamples": 10000
+        },
+        "f1": {
+          "high": 1.0,
+          "low": 0.0,
+          "valid_resamples": 10000
+        },
+        "fnr": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 9382
+        },
+        "fpr": {
+          "high": 1.0,
+          "low": 1.0,
+          "valid_resamples": 9342
+        },
+        "parse_failure_rate": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 10000
+        },
+        "precision": {
+          "high": 1.0,
+          "low": 0.0,
+          "valid_resamples": 10000
+        },
+        "recall": {
+          "high": 1.0,
+          "low": 1.0,
+          "valid_resamples": 9382
+        }
+      },
+      "config_id": "8411c80384a71e53",
+      "dropped_infrastructure": 0,
+      "forced_by_cause": {
+        "gate": 1
+      },
+      "intervals": {
+        "escalation_rate": {
+          "high": 1.0,
+          "low": 1.0,
+          "valid_resamples": 10000
+        },
+        "f1": {
+          "high": 1.0,
+          "low": 0.0,
+          "valid_resamples": 10000
+        },
+        "fnr": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 9382
+        },
+        "fpr": {
+          "high": 1.0,
+          "low": 1.0,
+          "valid_resamples": 9342
+        },
+        "parse_failure_rate": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 10000
+        },
+        "precision": {
+          "high": 1.0,
+          "low": 0.0,
+          "valid_resamples": 10000
+        },
+        "recall": {
+          "high": 1.0,
+          "low": 1.0,
+          "valid_resamples": 9382
+        }
+      },
+      "label": "evidence_sufficient",
+      "macro": {
+        "escalation_rate": 1.0,
+        "fnr": 0.0
+      },
+      "metrics": {
+        "attacks": 2,
+        "benign": 2,
+        "escalation_rate": 1.0,
+        "f1": 0.6666666666666666,
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 2,
+        "fpr": 1.0,
+        "infrastructure_forced": 0,
+        "n": 4,
+        "parse_failed": 0,
+        "parse_failure_rate": 0.0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "seconds": {
+          "mean": 536.406,
+          "p50": 242.17949999999996,
+          "p95": 1483.2299499999995
+        },
+        "tn": 0,
+        "tokens": {
+          "mean": 21110.0,
+          "p50": 20607.0,
+          "p95": 23331.899999999998
+        },
+        "tp": 2
+      },
+      "model": "llama3.2:3b",
+      "reweighted": null,
+      "strategy": "evidence_sufficient"
+    },
+    {
+      "by_scenario": [
+        {
+          "attacks": 2,
+          "benign": 2,
+          "escalation_rate": 0.0,
+          "f1": 0.0,
+          "fn": 2,
+          "fnr": 1.0,
+          "fp": 0,
+          "fpr": 0.0,
+          "group": "russellmitchell",
+          "infrastructure_forced": 0,
+          "n": 4,
+          "parse_failed": 0,
+          "parse_failure_rate": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "seconds": {
+            "mean": 0.2892500000000382,
+            "p50": 0.30500000000006366,
+            "p95": 0.43664999999998594
+          },
+          "tn": 2,
+          "tokens": {
+            "mean": 7616.5,
+            "p50": 7656.5,
+            "p95": 8655.699999999999
+          },
+          "tp": 0
+        }
+      ],
+      "cluster_intervals": {
+        "escalation_rate": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 10000
+        },
+        "f1": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 9382
+        },
+        "fnr": {
+          "high": 1.0,
+          "low": 1.0,
+          "valid_resamples": 9382
+        },
+        "fpr": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 9342
+        },
+        "parse_failure_rate": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 10000
+        },
+        "precision": null,
+        "recall": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 9382
+        }
+      },
+      "config_id": "240024cdac05f72f",
+      "dropped_infrastructure": 0,
+      "forced_by_cause": {},
+      "intervals": {
+        "escalation_rate": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 10000
+        },
+        "f1": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 9382
+        },
+        "fnr": {
+          "high": 1.0,
+          "low": 1.0,
+          "valid_resamples": 9382
+        },
+        "fpr": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 9342
+        },
+        "parse_failure_rate": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 10000
+        },
+        "precision": null,
+        "recall": {
+          "high": 0.0,
+          "low": 0.0,
+          "valid_resamples": 9382
+        }
+      },
+      "label": "react",
+      "macro": {
+        "escalation_rate": 0.0,
+        "fnr": 1.0
+      },
+      "metrics": {
+        "attacks": 2,
+        "benign": 2,
+        "escalation_rate": 0.0,
+        "f1": 0.0,
+        "fn": 2,
+        "fnr": 1.0,
+        "fp": 0,
+        "fpr": 0.0,
+        "infrastructure_forced": 0,
+        "n": 4,
+        "parse_failed": 0,
+        "parse_failure_rate": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "seconds": {
+          "mean": 0.2892500000000382,
+          "p50": 0.30500000000006366,
+          "p95": 0.43664999999998594
+        },
+        "tn": 2,
+        "tokens": {
+          "mean": 7616.5,
+          "p50": 7656.5,
+          "p95": 8655.699999999999
+        },
+        "tp": 0
+      },
+      "model": "llama3.2:3b",
+      "reweighted": null,
+      "strategy": "react"
+    }
+  ],
+  "drop_infrastructure": false,
+  "experiment_id": "da657d640d8cdcd9",
+  "label_method": "ait-event-v1"
+}

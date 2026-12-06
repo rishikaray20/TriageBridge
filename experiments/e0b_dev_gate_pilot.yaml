@@ -1,0 +1,17 @@
+# E0b: time-boxed dev pilot (owner request, 2026-12-06: about 90 minutes). The gate against
+# the same agent without it (react) on llama3.2:3b, first 4 dev-sample alerts. Exploratory,
+# not confirmatory; dev split only. evidence_sufficient runs first so that react's
+# investigation turns are response-cache hits.
+name: e0b_dev_gate_pilot
+description: evidence_sufficient vs react on llama3.2:3b, 4 dev alerts (time-boxed pilot)
+alert_set: dev_sample
+limit: 4
+models: [llama3.2:3b]
+seeds: [0]
+temperatures: [null]
+flags: {lenient_arguments: true}
+max_attempts: 2
+default_seconds_per_alert: 1800
+configs:
+  - strategy: evidence_sufficient
+  - strategy: react

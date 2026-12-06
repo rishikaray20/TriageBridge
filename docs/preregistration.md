@@ -87,8 +87,9 @@ The six confirmatory configurations cost about 1.8 h per alert on llama3.2:3b an
 qwen3:1.7b under these conditions. Phase 2 measured `direct_prompt` at about 50 s with free
 memory, so these figures are likely 3 to 10 times too high.
 
-**Precondition for the test run (validity, not only time).** The wall-time budget is
-1,800 s per alert. Under memory starvation one `react` alert hit it and was forced to
+**Precondition for the test run (validity, not only time).** Every strategy has a wall-time
+budget per alert (`config/strategies.yaml`: react 1,800 s, evidence_sufficient 2,700 s,
+self_consistency 5,400 s). Under memory starvation one `react` alert hit it and was forced to
 ESCALATE (`forced_cause = budget`), which would bias every strategy towards escalation and
 mask false dismissals. Test runs start only after (a) memory is fixed (other apps closed
 and/or the Docker VM capped), and (b) a fresh dev timing run shows no `budget` or

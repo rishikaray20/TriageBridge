@@ -35,9 +35,11 @@ about 4 times as many tokens.
   0.4 GB of about 4 to 5 GB committed, so weights were paged in on every call. Phase 2 measured
   direct_prompt at about 50 s with free memory; here it took 680 s on llama3.2:3b.
 - **Budget hit.** react, llama3.2:3b, second alert: forced ESCALATE after 1,812 s
-  (`forced_cause = budget`, wall-time budget 1,800 s). evidence_sufficient on llama3.2:3b
-  finished just under the budget twice. Starvation therefore changes decisions, not only
-  timings; see the precondition in `docs/preregistration.md` section 6.
+  (`forced_cause = budget`, react's wall-time budget is 1,800 s). evidence_sufficient on
+  llama3.2:3b took about 1,840 s twice, two thirds of its 2,700 s budget. direct_prompt
+  (budget 600 s) took 666 to 695 s without being forced, because the budget is checked
+  before each model call and direct_prompt makes only one. Starvation therefore changes
+  decisions, not only timings; see the precondition in `docs/preregistration.md` section 6.
 - **Cache sharing.** The response cache is keyed by model, messages and parameters, so
   configs share identical turns: the first investigation turns of evidence_sufficient,
   self_refine and cove were cache hits from react, and evidence_sufficient_challenger was
