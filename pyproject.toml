@@ -132,7 +132,7 @@ filterwarnings = ["error"]
 
 [tool.coverage.run]
 branch = true
-source = ["triagebench.domain", "triagebench.application"]
+source = ["triagebench.domain", "triagebench.application", "triagebench.evaluation"]
 
 [tool.coverage.report]
 fail_under = 85

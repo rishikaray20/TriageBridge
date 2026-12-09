@@ -8,6 +8,7 @@ from typing import Annotated
 
 import typer
 
+from triagebench.application.doctor import needs_healthy_environment
 from triagebench.application.experiments.estimate import Estimate
 from triagebench.application.experiments.lock import TestRunPermission
 from triagebench.application.experiments.plan import WorkPlan
@@ -20,7 +21,7 @@ from triagebench.evaluation.comparisons import reference_comparisons
 from triagebench.evaluation.error_analysis import render_false_dismissals
 from triagebench.evaluation.files import TextFileWriter
 from triagebench.evaluation.service import EvaluationOptions, EvaluationReport
-from triagebench.interfaces.cli.common import ok, open_container
+from triagebench.interfaces.cli.common import ok, open_container, print_doctor
 
 experiment_app = typer.Typer(
     help="Experiments from experiments/*.yaml (resumable, ADR 0018).", no_args_is_help=True
@@ -94,6 +95,9 @@ def experiment_run(
     accept_estimate: Annotated[
         bool, typer.Option("--accept-estimate", help="Run although the estimate exceeds 8 h.")
     ] = False,
+    force: Annotated[
+        bool, typer.Option("--force", help="Run although `tb env doctor` fails (ADR 0024).")
+    ] = False,
 ) -> None:
     """Run (or resume) an experiment; Ctrl-C stops scheduling and keeps finished work."""
     with open_container() as container:
@@ -104,6 +108,7 @@ def experiment_run(
         if estimate.exceeds(MAX_HOURS_WITHOUT_ASKING) and not accept_estimate:
             typer.secho("estimate exceeds 8 h; rerun with --accept-estimate", fg="yellow")
             raise typer.Exit(code=EXIT_REFUSED)
+        _require_doctor(container, experiment, force=force)
         permission = _permission(container, experiment, confirm_test, post_hoc=post_hoc)
         options = RunOptions(workers=workers, permission=permission, progress=_progress)
         report = container.experiment_runner(results).run(experiment, options)
@@ -115,6 +120,21 @@ def experiment_run(
             os._exit(EXIT_INTERRUPTED)  # worker threads still hold abandoned decisions
         raise typer.Exit(code=EXIT_INTERRUPTED)
     ok(f"experiment {experiment.experiment_id} done")
+
+
+def _require_doctor(container: Container, experiment: Experiment, *, force: bool) -> None:
+    models = experiment.models_used()
+    if not needs_healthy_environment(experiment.alert_set, models, container.chat_model_names()):
+        return
+    report = container.environment_doctor().diagnose()
+    print_doctor(report)
+    if report.passed:
+        return
+    if force:
+        typer.secho("doctor failed; running anyway (--force): timings are suspect", fg="yellow")
+        return
+    typer.secho("doctor failed: fix the above or rerun with --force", fg="red")
+    raise typer.Exit(code=EXIT_REFUSED)
 
 
 def _permission(

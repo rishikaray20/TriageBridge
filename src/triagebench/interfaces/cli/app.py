@@ -8,7 +8,7 @@ import typer
 
 from triagebench.application.runs import RunReport
 from triagebench.domain.splits import SplitName
-from triagebench.interfaces.cli.common import ok, open_container
+from triagebench.interfaces.cli.common import ok, open_container, print_doctor
 from triagebench.interfaces.cli.experiments import experiment_app, report_app
 from triagebench.interfaces.cli.progress import ConsoleProgress
 from triagebench.ports.system import ServiceHealth
@@ -59,6 +59,16 @@ def env_check() -> None:
         status = tool.version if tool.found else f"MISSING - install: {tool.hint}"
         typer.echo(f"{tool.name:15} {status}")
     if not report.all_found:
+        raise typer.Exit(code=1)
+
+
+@env_app.command("doctor")
+def env_doctor() -> None:
+    """Check memory, the WSL cap, OpenSearch and Ollama before timed LLM runs (ADR 0024)."""
+    with _container() as container:
+        report = container.environment_doctor().diagnose()
+    print_doctor(report)
+    if not report.passed:
         raise typer.Exit(code=1)
 
 

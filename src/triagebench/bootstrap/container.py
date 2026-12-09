@@ -63,6 +63,7 @@ from triagebench.adapters.storage.splits import FileSplitStore
 from triagebench.adapters.system.compose_lab import ComposeLabController
 from triagebench.adapters.system.tools import default_probes
 from triagebench.application.datasets import GIGABYTE, DatasetDownloadService
+from triagebench.application.doctor import EnvironmentDoctor
 from triagebench.application.environment import EnvironmentCheckService
 from triagebench.application.experiments.builder import RegistryStrategyBuilder
 from triagebench.application.experiments.estimate import ExperimentPlanner
@@ -87,6 +88,7 @@ from triagebench.application.strategies.registry import StrategyRegistry
 from triagebench.application.tools.defaults import default_tools
 from triagebench.application.tools.normalize import ArgumentNormalizer
 from triagebench.application.tools.registry import ToolRegistry
+from triagebench.bootstrap.doctor import build_doctor
 from triagebench.bootstrap.settings import DEFAULT_CONFIG_FILE, Settings
 from triagebench.domain.errors import ConfigurationError
 from triagebench.domain.investigation import TimeHorizon
@@ -214,6 +216,19 @@ class Container:
     def environment_service(self) -> EnvironmentCheckService:
         """Tool probes."""
         return EnvironmentCheckService(default_probes())
+
+    def chat_model_names(self) -> tuple[str, ...]:
+        """Every configured chat model (`config/models.yaml`)."""
+        return self.model_registry.names()
+
+    def environment_doctor(self) -> EnvironmentDoctor:
+        """Preconditions for timed LLM runs (ADR 0024)."""
+        return build_doctor(self._settings, self._pooled_client)
+
+    def _pooled_client(self, base_url: str) -> httpx.Client:
+        client = httpx.Client(base_url=base_url)
+        self._http_clients.append(client)
+        return client
 
     def lab_service(self) -> LabService:
         """Docker Compose lab."""

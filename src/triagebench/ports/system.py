@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from enum import StrEnum
 from typing import Protocol
 
 
@@ -70,4 +71,30 @@ class CheckpointStore(Protocol):
 
     def reset(self, namespace: str) -> None:
         """Forget every key in `namespace`."""
+        ...
+
+
+class CheckState(StrEnum):
+    """Outcome of one environment-doctor check."""
+
+    PASS = "pass"  # noqa: S105 - a check outcome, not a password
+    WARN = "warn"
+    FAIL = "fail"
+
+
+@dataclass(frozen=True, slots=True)
+class DoctorCheck:
+    """One environment-doctor finding, with a fix hint when it is not a pass."""
+
+    name: str
+    state: CheckState
+    detail: str
+    hint: str = ""
+
+
+class DoctorProbe(Protocol):
+    """Checks one precondition for timed LLM runs (memory, VM cap, services)."""
+
+    def check(self) -> DoctorCheck:
+        """Return the finding; never raises for an unhealthy or unreachable service."""
         ...

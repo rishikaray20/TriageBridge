@@ -64,6 +64,14 @@ investigation:
   # Repair list-as-string and host-with-IP tool arguments and log each repair (ADR 0017).
   lenient_arguments: true
 
+# `tb env doctor` (ADR 0024): LLM and test runs refuse to start while a check fails.
+# min_available_gb: free memory (plus memory of already loaded models) needed for one model.
+# wslconfig_path: null means %UserProfile%/.wslconfig.
+doctor:
+  min_available_gb: 2.5
+  max_wsl_memory_gb: 3.5
+  wslconfig_path: null
+
 logging:
   level: INFO
   json_format: true

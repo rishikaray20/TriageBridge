@@ -48,3 +48,30 @@ No tool is missing.
    the Linux `dev` compose service, and the CLI runs as `uv run python -m triagebench`. See
    [notes/windows-smart-app-control.md](notes/windows-smart-app-control.md). Turning Smart App
    Control off is a system setting we did not change.
+
+## Memory configuration for timed runs (2026-12-09, ADR 0024)
+
+Measured before: 0.7 GB free; Docker VM 3.94 GB (no `.wslconfig`); Chrome 1.45 GB,
+VS Code 1.2 GB. Changes made (all user-level, reversible):
+
+| Setting | Value | How to undo |
+|---|---|---|
+| `%UserProfile%\.wslconfig` | `[wsl2] memory=3GB`, `swap=2GB` (no earlier file existed) | delete the file, `wsl --shutdown`, restart Docker Desktop |
+| user env `OLLAMA_MAX_LOADED_MODELS` | `1` | remove in "Edit environment variables for your account", restart Ollama |
+| user env `OLLAMA_NUM_PARALLEL` | `1` | same |
+| user env `OLLAMA_KEEP_ALIVE` | `30m` | same |
+
+Apply: `wsl --shutdown`, then `docker desktop start`; quit Ollama from the tray and start
+it from the Start menu (it reads user variables at start). After the change Docker reports
+3.05 GB and OpenSearch is green.
+
+Before any timed run:
+
+```
+uv run python -m triagebench env doctor
+```
+
+It checks available memory (>= 2.5 GB, counting already loaded models), the WSL cap,
+OpenSearch health and Ollama (version, loaded models), and prints a fix for each failure.
+`tb experiment run` refuses LLM and test runs while it fails (`--force` overrides). Close
+browsers, chat and game clients before long runs.

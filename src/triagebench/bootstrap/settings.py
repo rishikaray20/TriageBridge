@@ -105,6 +105,14 @@ class InvestigationSettings(_Section):
     lenient_arguments: bool = True
 
 
+class DoctorSettings(_Section):
+    """`tb env doctor` thresholds (ADR 0024)."""
+
+    min_available_gb: float = Field(default=2.5, gt=0)
+    max_wsl_memory_gb: float = Field(default=3.5, gt=0)
+    wslconfig_path: Path | None = None
+
+
 class LoggingSettings(_Section):
     """structlog output."""
 
@@ -126,6 +134,7 @@ class Settings(BaseSettings):
     downloads: DownloadSettings = DownloadSettings()
     llm: LlmSettings = LlmSettings()
     investigation: InvestigationSettings = InvestigationSettings()
+    doctor: DoctorSettings = DoctorSettings()
     logging: LoggingSettings = LoggingSettings()
 
     @classmethod
