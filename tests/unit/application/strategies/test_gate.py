@@ -135,14 +135,31 @@ def test_messages_say_what_to_do() -> None:
     target, steps, parsed = _scenario("missing", "nonexistent_step", "no_coverage", "missing")
     messages = EvidenceSufficiencyGate(checklist()).evaluate(target, steps, parsed).messages
     coverage, positive, empty, check = messages
-    assert "check_coverage for host 'web-1'" in coverage
-    assert "system.auth" in coverage
-    assert ALERT.timestamp.isoformat() in coverage
+    assert 'check_coverage with host="web-1"' in coverage
+    assert 'sources=["system.auth"]' in coverage
+    # a concrete window around the alert (regression: models ended windows at the alert)
+    assert (ALERT.timestamp - timedelta(hours=1)).isoformat() in coverage
+    assert (ALERT.timestamp + timedelta(hours=1)).isoformat() in coverage
     assert "benign_evidence_steps" in positive
     assert "[99]" in positive
     assert "1 (empty_no_coverage)" in empty
     assert "logon_timeline" in check
     assert "sshd" in check
+
+
+@pytest.mark.parametrize(
+    ("end_offset", "verified"),
+    [(timedelta(0), True), (timedelta(seconds=-1), False), (timedelta(hours=1), True)],
+)
+def test_coverage_window_ending_at_the_alert_counts(end_offset: timedelta, verified: bool) -> None:
+    # Regression (ADR 0023): `[start, end)` excluded a window that ends at the alert time,
+    # which is how models naturally ask for "coverage up to the alert".
+    end = ALERT.timestamp + end_offset
+    window = TimeWindow(end - timedelta(hours=2), end)
+    steps = [InvestigationStep(1, coverage_result(window=window))]
+    parsed = ParsedDecision(TriageDecision.DISMISS, "r")
+    outcome = EvidenceSufficiencyGate(checklist()).evaluate(ALERT, steps, parsed)
+    assert (GateRequirement.COVERAGE_VERIFIED not in outcome.unmet) is verified
 
 
 def test_coverage_error_result_does_not_verify() -> None:

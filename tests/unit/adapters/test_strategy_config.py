@@ -66,7 +66,7 @@ class TestShippedFiles:
 
     def test_checklist_file_is_versioned_and_covers_observed_groups(self) -> None:
         checklist = load_checklist(CONFIG / "checklists.yaml", TOOL_NAMES)
-        assert checklist.version == 1
+        assert checklist.version == 2
         assert "check_coverage" not in checklist.positive_evidence_tools
         assert "related_alerts" not in checklist.positive_evidence_tools
         observed = {"web", "accesslog", "attack", "ids", "suricata", "dovecot", "sshd", "pam"}

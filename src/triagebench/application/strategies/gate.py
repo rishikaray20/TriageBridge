@@ -3,7 +3,7 @@
 Plain code, not an LLM. A DISMISS passes only if the investigation steps show
 
 1. verified coverage (`check_coverage`) of the required sources for the alert's host and a
-   window containing the alert time;
+   window that reaches the alert time (a window ending exactly at it counts);
 2. a cited positive benign explanation: a retrieved (not derived) HIT from a
    positive-evidence tool; the class of an IP address is a fact, not an explanation;
 3. no cited step that is empty without coverage, an error or unsupported;
@@ -19,6 +19,7 @@ enforced are not evaluated and never produce a message.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
+from datetime import timedelta
 
 from triagebench.application.strategies.checklist import (
     AlertRequirements,
@@ -29,6 +30,7 @@ from triagebench.application.strategies.protocol import ParsedDecision
 from triagebench.application.strategies.steps import InvestigationStep
 from triagebench.domain.alert import Alert
 from triagebench.domain.query import QueryStatus
+from triagebench.domain.time import TimeWindow
 from triagebench.domain.triage import GateRequirement, GateResult
 
 COVERAGE_TOOL = "check_coverage"
@@ -117,16 +119,26 @@ def _coverage(alert: Alert, steps: Sequence[InvestigationStep], required: AlertR
             # With no named source, at least one source must be verified complete.
             and (bool(wanted) or bool(result.coverage_verified))
             and result.host == alert.host.name
-            and result.window is not None
-            and result.window.contains(alert.timestamp)
+            and _anchored(result.window, alert)
         ):
             return ""
-    sources = ", ".join(str(s) for s in required.sources) or "the host's log sources"
+    sources = ", ".join(f'"{s}"' for s in required.sources)
+    around = f"start={_iso(alert, -1)}, end={_iso(alert, +1)}"
+    named = f", sources=[{sources}]" if sources else ""
     return (
-        f"Coverage is not verified. Call {COVERAGE_TOOL} for host '{alert.host.name}' with a "
-        f"window that contains {alert.timestamp.isoformat()} and confirm complete coverage "
-        f"of: {sources}."
+        f'Coverage is not verified. Call {COVERAGE_TOOL} with host="{alert.host.name}", '
+        f"{around}{named} (a window around the alert time) and confirm that it reports "
+        "complete coverage."
     )
+
+
+def _anchored(window: TimeWindow | None, alert: Alert) -> bool:
+    """The window reaches the alert time; a window that ends at it counts (ADR 0023)."""
+    return window is not None and window.start <= alert.timestamp <= window.end
+
+
+def _iso(alert: Alert, hours: int) -> str:
+    return (alert.timestamp + timedelta(hours=hours)).isoformat()
 
 
 def _empty_results(decision: ParsedDecision, by_number: Mapping[int, InvestigationStep]) -> str:

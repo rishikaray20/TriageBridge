@@ -33,6 +33,14 @@ opensearch:
 
 coverage:
   bucket_minutes: 60
+  # Request-driven sources are silent without traffic. A quiet run up to this long is not a
+  # gap (ADR 0023). Calibrated on dev telemetry (russellmitchell, all hosts, no labels):
+  # longest quiet runs 19 h (apache.access, mail.syslog) and 24 h (apache.error);
+  # docs/notes/coverage_calibration.md. Continuous sources keep the 60-minute rule.
+  quiet_tolerance_minutes:
+    apache.access: 1200
+    mail.syslog: 1200
+    apache.error: 1440
 
 labels:
   # The first method is primary (headline metrics); the others are for sensitivity analysis.

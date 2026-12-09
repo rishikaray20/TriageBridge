@@ -81,6 +81,9 @@ ignore = [
     "FBT001",  # boolean parametrize arguments
     "FBT003",  # positional booleans mirror dataclass field order in value-object tests
 ]
+"scripts/**" = [
+    "T201",    # diagnosis scripts print their Markdown report to stdout
+]
 "tests/unit/adapters/test_parsers.py" = [
     "E501",    # synthetic log lines are kept verbatim, one per line, so they read like the logs
 ]

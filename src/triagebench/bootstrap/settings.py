@@ -66,6 +66,8 @@ class CoverageSettings(_Section):
     """Granularity of coverage gap detection."""
 
     bucket_minutes: int = Field(default=60, gt=0)
+    # Request-driven sources: quiet runs up to this many minutes are not gaps (ADR 0023).
+    quiet_tolerance_minutes: dict[str, int] = Field(default_factory=dict)
 
 
 class LabelSettings(_Section):

@@ -11,7 +11,14 @@
 # mapping uses rule groups, decoders and log locations only, never labels.
 # Generic groups (authentication_*, syslog) add checks but no sources; the specific group
 # that comes with them (dovecot, pam, sshd, ...) names the source.
-version: 1
+#
+# Version 2 (2026-12-09, ADR 0023, docs/notes/gate_diagnosis.md): the entries are unchanged;
+# the version marks the gate fixes that change what the entries mean in practice:
+# request-driven sources tolerate calibrated quiet runs (coverage.quiet_tolerance_minutes),
+# a coverage window ending at the alert time counts, gate messages name a concrete window
+# and the real argument syntax, and derived enrichments are not benign evidence (ADR 0022).
+# Results under version 1 are not comparable.
+version: 2
 
 # A HIT from one of these tools may be cited as positive benign evidence.
 # check_coverage and related_alerts are excluded: coverage is not an explanation, and more

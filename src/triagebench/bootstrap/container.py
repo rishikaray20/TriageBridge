@@ -93,6 +93,7 @@ from triagebench.bootstrap.doctor import build_doctor
 from triagebench.bootstrap.settings import DEFAULT_CONFIG_FILE, Settings
 from triagebench.domain.errors import ConfigurationError
 from triagebench.domain.investigation import TimeHorizon
+from triagebench.domain.telemetry import EventDataset
 from triagebench.evaluation.baselines import BaselineTrainingService
 from triagebench.evaluation.error_analysis import FalseDismissalAnalyzer
 from triagebench.evaluation.service import EvaluationService
@@ -181,8 +182,13 @@ class Container:
     @cached_property
     def coverage_inspector(self) -> CoverageInspector:
         """Coverage inspector over the telemetry indices."""
-        bucket = timedelta(minutes=self._settings.coverage.bucket_minutes)
-        return OpenSearchCoverageInspector(self.gateway, self.index_names, bucket)
+        coverage = self._settings.coverage
+        bucket = timedelta(minutes=coverage.bucket_minutes)
+        quiet = {
+            EventDataset(source): timedelta(minutes=minutes)
+            for source, minutes in coverage.quiet_tolerance_minutes.items()
+        }
+        return OpenSearchCoverageInspector(self.gateway, self.index_names, bucket, quiet)
 
     @cached_property
     def telemetry_query(self) -> TelemetryQuery:
