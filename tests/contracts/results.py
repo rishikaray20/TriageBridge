@@ -89,3 +89,6 @@ class ResultsStoreContract:
         )
         assert store.environments("0123456789abcdef") == ()
         assert store.experiments() == ("0123456789abcdef", "eeeeeeeeeeeeeeee")
+        by_run = store.environments_by_run("eeeeeeeeeeeeeeee")
+        assert dict(by_run) == {"inv-1": CAPTURE, "inv-2": replace(CAPTURE, git_dirty=True)}
+        assert dict(store.environments_by_run("0123456789abcdef")) == {}

@@ -65,8 +65,9 @@ class SearchEventsTool(TelemetryTool[SearchEventsArguments]):
     description = (
         "Search log events (telemetry) in a time window, filtered by host, user, ip "
         "(source or destination), process name and words in the message. Returns one line "
-        "per event. An empty result states whether the searched sources had complete "
-        "coverage, i.e. whether the absence of events is meaningful."
+        "per event. Narrow the log sources with sources=[...] (a list, e.g. "
+        '["apache.access"]). An empty result states whether the searched sources had '
+        "complete coverage, i.e. whether the absence of events is meaningful."
     )
     input_model = SearchEventsArguments
 
@@ -100,8 +101,9 @@ class CountEventsTool(TelemetryTool[CountEventsArguments]):
     name = "count_events"
     description = (
         "Count log events in a time window by the values of one field (e.g. event.action, "
-        "source.ip, user.name), with the same filters as search_events. Shows the most "
-        "frequent values. Zero counts state whether coverage was complete."
+        "source.ip, user.name), with the same filters as search_events. `field` is "
+        "required. Shows the most frequent values. Zero counts state whether coverage was "
+        "complete."
     )
     input_model = CountEventsArguments
 

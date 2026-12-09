@@ -67,6 +67,7 @@ from triagebench.application.doctor import EnvironmentDoctor
 from triagebench.application.environment import EnvironmentCheckService
 from triagebench.application.experiments.builder import RegistryStrategyBuilder
 from triagebench.application.experiments.estimate import ExperimentPlanner
+from triagebench.application.experiments.forecast import CacheForecast
 from triagebench.application.experiments.lock import TestLockService
 from triagebench.application.experiments.runner import ExperimentPorts, ExperimentRunner
 from triagebench.application.experiments.spec import Experiment
@@ -460,8 +461,15 @@ class Container:
         )
         guard = self.split_guard()
         return ProcessEnvironmentProbe(
-            sources, self._model_digests, lambda: guard.verify().content_hash()
+            sources,
+            self._model_digests,
+            lambda: guard.verify().content_hash(),
+            extra_hashes=lambda: {"toolset": self.tool_registry.fingerprint()},
         )
+
+    def cache_forecast(self, results: ResultsStore, experiment: Experiment) -> CacheForecast:
+        """Which pending pairs the response cache will answer (ADR 0021)."""
+        return CacheForecast(results, self.environment_probe().capture(experiment.models_used()))
 
     def _model_digests(self, models: Sequence[str]) -> Mapping[str, str]:
         known = set(self.model_registry.names())

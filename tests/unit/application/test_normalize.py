@@ -128,3 +128,41 @@ class TestRegistryNormalization:
         registry = ToolRegistry([ScopedTool()], ArgumentNormalizer())
         result = registry.execute(ToolCall("scoped", {"host": "mail"}), CONTEXT)
         assert result.coercions == ()
+
+
+class TestSingularAlias:
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [("apache.access", ["apache.access"]), (["a", "b"], ["a", "b"]), ('["x"]', ["x"])],
+    )
+    def test_source_becomes_sources(self, value: object, expected: list[str]) -> None:
+        # Regression (gate pilot): 22 of 34 argument errors were `source` for `sources`.
+        result = NORMALIZER.normalize({"source": value}, SCHEMA)
+        assert result.arguments == {"sources": expected}
+        assert result.coercions == ("source: renamed to sources (a list)",)
+
+    def test_given_list_is_never_overwritten(self) -> None:
+        result = NORMALIZER.normalize({"source": "x", "sources": ["y"]}, SCHEMA)
+        assert result.arguments == {"source": "x", "sources": ["y"]}
+        assert result.coercions == ()
+
+    def test_schema_without_the_list_or_with_the_alias_is_left_alone(self) -> None:
+        no_list = {"properties": {"host": {"type": "string"}}}
+        assert NORMALIZER.normalize({"source": "x"}, no_list).coercions == ()
+        both = {"properties": {"source": {"type": "string"}, "sources": {"type": "array"}}}
+        assert NORMALIZER.normalize({"source": "x"}, both).coercions == ()
+        assert NORMALIZER.normalize({"source": "x"}, {"properties": []}).coercions == ()
+
+    def test_ambiguous_names_are_not_guessed(self) -> None:
+        # `entity` could be a host or a user: validation must reject it.
+        result = NORMALIZER.normalize({"entity": "10.0.0.1"}, SCHEMA)
+        assert result.arguments == {"entity": "10.0.0.1"}
+        assert result.coercions == ()
+
+    def test_repairs_are_counted_in_order(self) -> None:
+        result = NORMALIZER.normalize({"source": "a", "host": "mail (10.0.0.1)"}, SCHEMA)
+        assert result.arguments == {"sources": ["a"], "host": "mail"}
+        assert len(result.coercions) == 2
+
+    def test_custom_rule_set(self) -> None:
+        assert ArgumentNormalizer(()).normalize({"source": "a"}, SCHEMA).coercions == ()

@@ -39,7 +39,7 @@ BEFORE = TimeWindow.around(
 )
 
 COVERAGE = ("verified", "missing", "wrong_host", "window_excludes_alert", "missing_source")
-POSITIVE = ("positive_hit", "non_positive_hit", "none", "nonexistent_step")
+POSITIVE = ("positive_hit", "non_positive_hit", "derived_hit", "none", "nonexistent_step")
 EMPTY = ("with_coverage", "no_coverage", "error", "unsupported", "none")
 CHECKLIST = ("satisfied", "missing", "error_only", "default_group")
 
@@ -85,6 +85,10 @@ def _scenario(
         tool = "enrich_entity" if positive == "positive_hit" else "process_tree"
         results.append(result(tool))
         benign.append(len(results))
+    elif positive == "derived_hit":
+        # An address class (enrich_entity on an undocumented IP) is a fact, not evidence.
+        results.append(result("enrich_entity", derived=True))
+        benign.append(len(results))
     elif positive == "nonexistent_step":
         benign.append(99)
     if empty != "none":
@@ -124,7 +128,7 @@ def test_gate_truth_table(coverage: str, positive: str, empty: str, check: str) 
 
 
 def test_truth_table_is_complete() -> None:
-    assert len(CASES) == 5 * 4 * 5 * 4
+    assert len(CASES) == 5 * 5 * 5 * 4
 
 
 def test_messages_say_what_to_do() -> None:
@@ -210,7 +214,8 @@ class TestChecklist:
     def test_check_needs_a_tool_and_describes_itself(self) -> None:
         with pytest.raises(InvariantViolationError):
             RequiredCheck(" ")
-        assert RequiredCheck("t", AUTH).describe() == "t (source=system.auth)"
+        # The message uses the real argument syntax (regression: `source=` did not exist).
+        assert RequiredCheck("t", AUTH).describe() == 't with sources=["system.auth"]'
         assert RequiredCheck("t").describe() == "t"
 
 

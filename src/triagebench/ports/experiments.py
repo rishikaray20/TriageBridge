@@ -39,6 +39,10 @@ class ResultsStore(Protocol):
         """Environment captures of an experiment, oldest first."""
         ...
 
+    def environments_by_run(self, experiment_id: str) -> Mapping[str, EnvironmentCapture]:
+        """Captures of an experiment keyed by runner invocation id (the last one wins)."""
+        ...
+
 
 class EnvironmentProbe(Protocol):
     """Captures git, lock-file, model, prompt, config, split and hardware facts."""

@@ -100,6 +100,20 @@ def test_capture_from_a_clean_then_dirty_repository(tmp_path: Path) -> None:
     assert changed.reproducibility_key() != capture.reproducibility_key()
 
 
+def test_extra_hashes_join_the_config_hashes(tmp_path: Path) -> None:
+    config = tmp_path / "strategies.yaml"
+    config.write_text("version: 1\n", encoding="utf-8")
+    probe = ProcessEnvironmentProbe(
+        ProbeSources(tmp_path, tmp_path, (config,)),
+        _digests,
+        lambda: "s" * 64,
+        extra_hashes=lambda: {"toolset": "t" * 64},
+    )
+    hashes = probe._config_hashes()
+    assert hashes["toolset"] == "t" * 64
+    assert set(hashes) == {"strategies.yaml", "toolset"}
+
+
 @needs_git
 def test_probe_errors(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     sources = _repo(tmp_path)

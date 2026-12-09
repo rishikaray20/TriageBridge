@@ -74,12 +74,18 @@ class ProcessEnvironmentProbe:
         model_digests: ModelDigests,
         split_hash: Callable[[], str],
         clock: Callable[[], datetime] = _now,
+        extra_hashes: Callable[[], Mapping[str, str]] | None = None,
     ) -> None:
-        """Wire the file locations, the model-digest lookup, the split hash and a clock."""
+        """Wire file locations, model digests, the split hash, a clock and extra hashes.
+
+        `extra_hashes` adds named hashes of things that are not files (the `toolset`
+        fingerprint of tool schemas) to `config_hashes`.
+        """
         self._sources = sources
         self._model_digests = model_digests
         self._split_hash = split_hash
         self._clock = clock
+        self._extra_hashes = extra_hashes
 
     def capture(self, models: Sequence[str]) -> EnvironmentCapture:
         """Capture everything a run depends on.
@@ -118,6 +124,8 @@ class ProcessEnvironmentProbe:
                 msg = f"two config files are named {path.name}; names key the capture"
                 raise ConfigurationError(msg)
             hashes[path.name] = sha256_file(path)
+        if self._extra_hashes is not None:
+            hashes.update(self._extra_hashes())
         return hashes
 
     def _hardware(self) -> str:

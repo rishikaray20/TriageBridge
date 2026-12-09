@@ -35,6 +35,7 @@ from triagebench.domain.ground_truth import GroundTruthLabel
 from triagebench.domain.ledger import EntryKind, LedgerEntry
 from triagebench.domain.query import QueryStatus
 from triagebench.domain.triage import TriageDecision
+from triagebench.evaluation.metrics import SYSTEM_FORCED_CAUSES
 from triagebench.ports.ledger import LedgerReader
 
 NOT_EVIDENCE = frozenset(
@@ -220,8 +221,49 @@ def _item_lines(number: int, item: FalseDismissal) -> list[str]:
     return [*lines, ""]
 
 
-def render_false_dismissals(title: str, items: Sequence[FalseDismissal]) -> str:
-    """Markdown report of `items` (deterministic: same input, same text)."""
+def masked_attacks(
+    joined: Iterable[tuple[DecisionRecord, GroundTruthLabel]],
+) -> tuple[DecisionRecord, ...]:
+    """Attack alerts escalated only because a system failure forced it (issue 1).
+
+    The strategy never decided these: the budget, the model server, the parser or an
+    internal error forced ESCALATE. Whether it would have dismissed them is unknown, so
+    they are listed instead of silently counting as caught attacks.
+    """
+    return tuple(
+        record
+        for record, label in sorted(joined, key=lambda pair: pair[0].key)
+        if label.is_attack and record.forced_cause in SYSTEM_FORCED_CAUSES
+    )
+
+
+def _masked_lines(masked: Sequence[DecisionRecord]) -> list[str]:
+    if not masked:
+        return []
+    lines = [
+        "## Forced decisions on attacks",
+        "",
+        (
+            f"{len(masked)} attack alert(s) were escalated only because a budget, server, "
+            "parse or internal failure forced it. They are not caught attacks: the "
+            "strategy did not decide them (metrics.json, `excluding_system_forced`)."
+        ),
+        "",
+        "| alert | config | model | forced cause | seconds |",
+        "|---|---|---|---|---:|",
+    ]
+    lines.extend(
+        f"| {_cell(r.alert_id)} | {_cell(r.config_label)} | {_cell(r.model)} | "
+        f"{r.forced_cause} | {r.seconds:.0f} |"
+        for r in masked
+    )
+    return [*lines, ""]
+
+
+def render_false_dismissals(
+    title: str, items: Sequence[FalseDismissal], masked: Sequence[DecisionRecord] = ()
+) -> str:
+    """Markdown report of `items` and forced attack escalations (deterministic)."""
     lines = [
         f"# False dismissals: {title}",
         "",
@@ -234,4 +276,5 @@ def render_false_dismissals(title: str, items: Sequence[FalseDismissal]) -> str:
     ]
     for number, item in enumerate(items, start=1):
         lines.extend(_item_lines(number, item))
+    lines.extend(_masked_lines(masked))
     return "\n".join(lines).rstrip("\n") + "\n"

@@ -218,3 +218,10 @@ class TestQueryAdditions:
 
 def test_event_builder_still_valid() -> None:
     assert event().dataset is EventDataset.AUTH
+
+
+def test_only_a_hit_can_be_derived() -> None:
+    with pytest.raises(InvariantViolationError, match="derived"):
+        ToolResult(
+            tool="enrich_entity", status=QueryStatus.EMPTY_NO_COVERAGE, text="x", derived=True
+        )

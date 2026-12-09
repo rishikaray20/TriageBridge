@@ -102,7 +102,9 @@ class EntityTimelineTool(TelemetryTool[TimelineArguments]):
     name = "entity_timeline"
     description = (
         "Chronological activity of one host or one user across log sources in a time "
-        "window, one line per event. Empty results state whether coverage was complete."
+        "window, one line per event. Pass host=<host name> or user=<user name>; there is "
+        "no 'entity' argument (for an IP address use search_events with ip=<address>). "
+        "Empty results state whether coverage was complete."
     )
     input_model = TimelineArguments
 
@@ -144,7 +146,8 @@ class LogonTimelineTool(TelemetryTool[LogonArguments]):
     description = (
         "Authentication and session events (sshd, PAM sessions, su, OpenVPN, IMAP logins, "
         "auditd USER_AUTH/USER_LOGIN) for a user and/or a host in a time window, in time "
-        "order. Empty results state whether the logon sources had complete coverage."
+        "order. Arguments: user, host, start, end, limit (no text filter). Empty results "
+        "state whether the logon sources had complete coverage."
     )
     input_model = LogonArguments
 

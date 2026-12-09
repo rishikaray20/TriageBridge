@@ -198,6 +198,22 @@ class EnvironmentCapture:
             "hardware": self.hardware,
         }
 
+    def response_fingerprint(self, model: str) -> str:
+        """Hash of what shapes a model's messages and replies for `model` (ADR 0021).
+
+        Prompt templates, config files (including the `toolset` hash of tool schemas and
+        descriptions when captured) and the model digest. Two runs with equal fingerprints
+        send identical requests for the same config and alert, so the second is served by
+        the response cache. The git SHA is excluded: most commits do not change requests.
+        """
+        return canonical_hash(
+            {
+                "prompts": thaw(self.prompt_templates),
+                "configs": thaw(self.config_hashes),
+                "model_digest": self.model_digests.get(model, ""),
+            }
+        )
+
     def reproducibility_key(self) -> str:
         """Hash of everything that must not change between a test lock and a test run.
 

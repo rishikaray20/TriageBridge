@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Annotated
 
@@ -18,8 +19,9 @@ from triagebench.bootstrap.container import Container
 from triagebench.domain.experiment import AlertSet, latest_attempts
 from triagebench.evaluation.bootstrap import BootstrapSettings, Interval
 from triagebench.evaluation.comparisons import reference_comparisons
-from triagebench.evaluation.error_analysis import render_false_dismissals
+from triagebench.evaluation.error_analysis import masked_attacks, render_false_dismissals
 from triagebench.evaluation.files import TextFileWriter
+from triagebench.evaluation.metrics import MetricSummary
 from triagebench.evaluation.service import EvaluationOptions, EvaluationReport
 from triagebench.interfaces.cli.common import ok, open_container, print_doctor
 
@@ -43,11 +45,16 @@ def _print_estimate(experiment: Experiment, estimate: Estimate) -> None:
     for row in estimate.rows:
         source = f"measured n={row.samples}" if row.measured else "spec default"
         typer.echo(
-            f"  {row.config.label:42} {row.config.model:14} remaining {row.remaining:4}  "
-            f"{row.seconds_per_alert:7.0f} s/alert ({source})  {_hours(row.seconds)}"
+            f"  {row.config.label:42} {row.config.model:14} remaining {row.remaining:4} "
+            f"(cached {row.cached:3}, live {row.live:4})  "
+            f"{row.seconds_per_alert:7.0f} s/live alert ({source})  {_hours(row.seconds)}"
         )
     hours = _hours(estimate.total_seconds)
-    typer.echo(f"total remaining: {estimate.remaining_pairs} pairs, {hours}")
+    typer.echo(
+        f"total remaining: {estimate.remaining_pairs} pairs "
+        f"({estimate.cached_pairs} cached, {estimate.remaining_pairs - estimate.cached_pairs} "
+        f"live), {hours}"
+    )
 
 
 def _print_status(plan: WorkPlan) -> None:
@@ -65,7 +72,9 @@ def experiment_estimate(spec: SpecOption) -> None:
     """Remaining pairs and estimated hours (measured seconds per alert where available)."""
     with open_container() as container:
         experiment = container.experiment(spec)
-        estimate = container.experiment_planner(container.results_store()).estimate(experiment)
+        results = container.results_store()
+        forecast = container.cache_forecast(results, experiment)
+        estimate = container.experiment_planner(results).estimate(experiment, forecast)
     _print_estimate(experiment, estimate)
     if estimate.exceeds(MAX_HOURS_WITHOUT_ASKING):
         typer.secho(f"over {MAX_HOURS_WITHOUT_ASKING:.0f} h: ask before running", fg="yellow")
@@ -103,7 +112,8 @@ def experiment_run(
     with open_container() as container:
         experiment = container.experiment(spec)
         results = container.results_store()
-        estimate = container.experiment_planner(results).estimate(experiment)
+        forecast = container.cache_forecast(results, experiment)
+        estimate = container.experiment_planner(results).estimate(experiment, forecast)
         _print_estimate(experiment, estimate)
         if estimate.exceeds(MAX_HOURS_WITHOUT_ASKING) and not accept_estimate:
             typer.secho("estimate exceeds 8 h; rerun with --accept-estimate", fg="yellow")
@@ -182,11 +192,14 @@ def report_metrics(
         report = container.evaluation_service().evaluate(records, options)
         joined = container.evaluation_service().join(records, method)
         items = container.false_dismissal_analyzer().analyse(joined)
+        masked = masked_attacks(joined)
         out = container.settings.paths.results_dir / experiment.experiment_id
         writer = TextFileWriter()
         writer.write_json(out / "metrics.json", report.to_dict())
         title = f"{experiment.name} ({experiment.experiment_id})"
-        writer.write_text(out / "false_dismissals.md", render_false_dismissals(title, items))
+        writer.write_text(
+            out / "false_dismissals.md", render_false_dismissals(title, items, masked)
+        )
     _print_metrics(report)
     ok(f"wrote {out / 'metrics.json'} and {out / 'false_dismissals.md'}")
 
@@ -198,16 +211,26 @@ def _rate(value: float | None, interval: Interval | None = None) -> str:
     return f"{text} [{interval.low:.2f}, {interval.high:.2f}]" if interval else text
 
 
+def _print_summary(
+    label: str, model: str, summary: MetricSummary, ci: Mapping[str, Interval | None]
+) -> None:
+    c = summary.confusion
+    typer.echo(
+        f"{label:40} {model:12} {c.n:4} {_rate(c.fnr, ci.get('fnr')):>19} "
+        f"{_rate(c.escalation_rate, ci.get('escalation_rate')):>19} {_rate(c.f1)}"
+    )
+
+
 def _print_metrics(report: EvaluationReport) -> None:
     typer.echo(f"{'config':40} {'model':12} {'n':>4} {'FNR [95% CI]':>19} {'escalation':>19} F1")
     by_id = {}
     for config in report.configs:
         by_id[config.config_id] = f"{config.label}@{config.model}"
-        c, ci = config.summary.confusion, config.intervals
-        typer.echo(
-            f"{config.label:40} {config.model:12} {c.n:4} {_rate(c.fnr, ci.get('fnr')):>19} "
-            f"{_rate(c.escalation_rate, ci.get('escalation_rate')):>19} {_rate(c.f1)}"
-        )
+        _print_summary(config.label, config.model, config.summary, config.intervals)
+        decided = config.excluding_system_forced
+        if decided is not None and config.summary.system_forced:
+            note = f"  excl. {config.summary.system_forced} system-forced"
+            _print_summary(note, "", decided, config.excluding_intervals or {})
     for row in report.comparisons:
         k = row.counts
         typer.echo(

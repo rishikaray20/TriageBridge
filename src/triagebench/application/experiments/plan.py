@@ -2,13 +2,19 @@
 
 A pair is complete when its latest stored attempt is not `retryable`. A retryable pair
 (infrastructure failure) is pending again until it has `max_attempts` attempts; after that
-it is "exhausted" and stays as recorded. Work is ordered by model (first use in the spec),
-then config (spec order), then the frozen alert order, so one model stays loaded.
+it is "exhausted" and stays as recorded.
+
+Run order (ADR 0021): by model (first use in the spec), so each model loads once; within a
+model, alert-major: every config of that model on the first alert, then the next alert, in
+the frozen alert order, with configs in spec order. Consecutive requests for one alert
+share the system prompt and the alert block, which the model server can reuse from the
+previous request's prompt cache, and an interrupted run leaves complete paired data (all
+configs) for the alerts it finished, which is what the paired analysis needs.
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
 from triagebench.application.experiments.spec import Experiment
@@ -93,18 +99,42 @@ def plan_work(
     """
     alerts = select_alerts(experiment, alert_sets)
     latest = {record.key: record for record in latest_attempts(records)}
-    pending: list[PendingPair] = []
-    statuses: list[ConfigStatus] = []
-    for config in ordered_configs(experiment.expand()):
-        mine = _config_pending(experiment, config, alerts, latest)
-        pending.extend(mine)
-        statuses.append(_status(experiment, config, alerts, latest, len(mine)))
+    configs = ordered_configs(experiment.expand())
+    by_config = {
+        config.config_id: _config_pending(experiment, config, alerts, latest) for config in configs
+    }
+    statuses = tuple(
+        _status(experiment, config, alerts, latest, len(by_config[config.config_id]))
+        for config in configs
+    )
     return WorkPlan(
         experiment.experiment_id,
         alert_sets.content_hash(experiment.alert_set),
         alerts,
-        tuple(pending),
-        tuple(statuses),
+        alert_major(configs, alerts, by_config),
+        statuses,
+    )
+
+
+def alert_major(
+    configs: Sequence[RunConfig],
+    alerts: Sequence[tuple[str, str]],
+    pending: Mapping[str, Sequence[PendingPair]],
+) -> tuple[PendingPair, ...]:
+    """Pending pairs (keyed by config id) per model block, alert by alert."""
+    rank = {alert_id: index for index, (_, alert_id) in enumerate(alerts)}
+    models = list(dict.fromkeys(config.model for config in configs))
+    position = {config.config_id: index for index, config in enumerate(configs)}
+    pairs = [pair for config in configs for pair in pending[config.config_id]]
+    return tuple(
+        sorted(
+            pairs,
+            key=lambda p: (
+                models.index(p.config.model),
+                rank[p.alert_id],
+                position[p.config.config_id],
+            ),
+        )
     )
 
 

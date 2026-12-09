@@ -92,6 +92,10 @@ class ToolResult:
     # Argument repairs applied before the tool ran (e.g. a JSON string parsed into a list),
     # so lenient argument handling stays visible in the ledger.
     coercions: tuple[str, ...] = ()
+    # True when the result was computed offline from the arguments alone (the class of an
+    # IP address), not retrieved from telemetry or documentation. It is a fact about the
+    # argument, never an explanation, so the gate does not accept it as benign evidence.
+    derived: bool = False
 
     def __post_init__(self) -> None:
         """Keep status, counts and truncation consistent."""
@@ -108,6 +112,8 @@ class ToolResult:
             raise InvariantViolationError("only a HIT can be truncated")
         if not set(self.coverage_verified) <= set(self.sources):
             raise InvariantViolationError("coverage_verified must be a subset of sources")
+        if self.derived and self.status is not QueryStatus.HIT:
+            raise InvariantViolationError("only a HIT can be derived")
         object.__setattr__(self, "query_echo", freeze_mapping(self.query_echo))
 
     @property

@@ -20,6 +20,15 @@ from triagebench.domain.experiment import DecisionRecord
 from triagebench.domain.ground_truth import GroundTruthLabel
 from triagebench.domain.triage import ForcedCause, TriageDecision
 
+# Escalations the strategy did not decide (issue 1, ADR 0021 addendum): a wall-time or
+# token budget, a model-server failure, an unparseable reply or an internal error forced
+# them. A forced ESCALATE can never be a false dismissal, so these make a strategy look
+# safer than it is; metrics are reported with and without them. Gate, challenger, tie and
+# no-valid-vote escalations are the strategy's own logic and always count.
+SYSTEM_FORCED_CAUSES = frozenset(
+    {ForcedCause.BUDGET, ForcedCause.INFRASTRUCTURE, ForcedCause.PARSE, ForcedCause.INTERNAL}
+)
+
 
 @dataclass(frozen=True, slots=True)
 class ScoredDecision:
@@ -84,6 +93,11 @@ class ScoredDecision:
     def infrastructure_forced(self) -> bool:
         """True when an infrastructure failure forced the ESCALATE (ADR 0017, 0020)."""
         return self.forced_cause is ForcedCause.INFRASTRUCTURE
+
+    @property
+    def system_forced(self) -> bool:
+        """True when budget, server, parse or internal failure forced the ESCALATE."""
+        return self.forced_cause in SYSTEM_FORCED_CAUSES
 
 
 def cell_index(*, is_attack: bool, escalated: bool) -> int:
@@ -216,6 +230,7 @@ class MetricSummary:
     infrastructure_forced: int
     tokens: Distribution
     seconds: Distribution
+    system_forced: int = 0
 
     @property
     def parse_failure_rate(self) -> float | None:
@@ -248,6 +263,7 @@ class MetricSummary:
             "tn": c.tn,
             "parse_failed": self.parse_failed,
             "infrastructure_forced": self.infrastructure_forced,
+            "system_forced": self.system_forced,
             **self.rates(),
             "tokens": _distribution_dict(self.tokens),
             "seconds": _distribution_dict(self.seconds),
@@ -267,6 +283,7 @@ def summarise(decisions: Sequence[ScoredDecision]) -> MetricSummary:
         confusion=Confusion.of(decisions),
         parse_failed=sum(1 for item in decisions if item.parse_failed),
         infrastructure_forced=sum(1 for item in decisions if item.infrastructure_forced),
+        system_forced=sum(1 for item in decisions if item.system_forced),
         tokens=Distribution.of([float(item.tokens) for item in decisions]),
         seconds=Distribution.of([item.seconds for item in decisions]),
     )

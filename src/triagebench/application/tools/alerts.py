@@ -40,7 +40,7 @@ class RelatedAlertsTool(BaseTool[RelatedAlertsArguments]):
     description = (
         "List other detector alerts in a time window on the alert's host (or another host, "
         "or all hosts), optionally only those whose rule description contains given words. "
-        "The alert under investigation is excluded."
+        "The alert under investigation is excluded. There is no sources argument."
     )
     input_model = RelatedAlertsArguments
 

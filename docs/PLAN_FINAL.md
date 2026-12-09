@@ -51,12 +51,13 @@ Order: 1 before any LLM run; 2-5 before 6 (timings must reflect final prompts an
 
 ## ADRs written in this phase
 
-- 0021 Cache-aware estimate and alert-major run order.
-- 0022 Deterministic `enrich_entity` and coverage-modelling fixes (checklist v2).
-- 0023 Untrusted data in prompts (prompts v3) and output escaping.
+- 0021 Cache-aware estimate, alert-major run order, system-forced decisions.
+- 0022 Deterministic `enrich_entity`, explicit argument repair, gate message syntax.
+- 0023 Gate diagnosis fixes (checklist v2), if the diagnosis finds genuine defects.
 - 0024 Environment doctor and memory limits.
-- 0025 Reporting registry (tables and figures).
-- 0026 Read-only dashboard and demo bundle.
+- 0025 Untrusted data in prompts (prompts v3) and output escaping.
+- 0026 Reporting registry (tables and figures).
+- 0027 Read-only dashboard and demo bundle.
 
 ## Risks
 

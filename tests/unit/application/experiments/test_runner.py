@@ -239,8 +239,10 @@ def test_worker_pool_runs_pairs_concurrently() -> None:
     harness.builder.events = {"a-1": threading.Event()}
     harness.builder.scripts = {"a-1": Script("wait"), "a-2": Script(release="a-1")}
     report = harness.runner().run(make_experiment(limit=2), RunOptions(workers=2))
+    # a-1 can only finish because a-2 ran while it waited; completion order is a race
+    # (a-2 releases a-1 before returning), so only the set of records is asserted.
     assert harness.builder.strategies[0].timeouts == []
-    assert [r.alert_id for r in report.records] == ["a-2", "a-1"]
+    assert sorted(r.alert_id for r in report.records) == ["a-1", "a-2"]
 
 
 def _test_experiment() -> Experiment:

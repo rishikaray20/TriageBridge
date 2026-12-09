@@ -11,6 +11,7 @@ from tests.fakes_evaluation import record
 from tests.fakes_ledger import InMemoryLedgerStore
 from triagebench.adapters.ledger.jsonl import JsonlLedgerReader
 from triagebench.domain.ledger import EntryKind, LedgerEntry
+from triagebench.domain.triage import ForcedCause
 from triagebench.evaluation.error_analysis import (
     RULE_BENIGN,
     RULE_FIRST_TOOL,
@@ -18,6 +19,7 @@ from triagebench.evaluation.error_analysis import (
     RULE_NOT_EVIDENCE,
     FalseDismissalAnalyzer,
     find_misread,
+    masked_attacks,
     render_false_dismissals,
 )
 
@@ -215,3 +217,18 @@ def test_long_cells_are_truncated() -> None:
     text = render_false_dismissals("t", items)
     assert "x" * 197 + "..." in text
     assert "x" * 198 not in text
+
+
+def test_forced_attack_escalations_are_flagged() -> None:
+    joined = [
+        (record("a1", escalate=True, forced=ForcedCause.BUDGET), label("a1", attack=True)),
+        (record("a2", escalate=True, forced=ForcedCause.GATE), label("a2", attack=True)),
+        (record("b1", escalate=True, forced=ForcedCause.PARSE), label("b1", attack=False)),
+        (record("a3", escalate=True), label("a3", attack=True)),
+    ]
+    masked = masked_attacks(joined)
+    assert [r.alert_id for r in masked] == ["a1"]
+    text = render_false_dismissals("t", (), masked)
+    assert "## Forced decisions on attacks" in text
+    assert "| a1 | react | m-small | budget |" in text
+    assert "## Forced decisions" not in render_false_dismissals("t", ())

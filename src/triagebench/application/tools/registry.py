@@ -13,6 +13,8 @@ from pydantic import ValidationError
 
 from triagebench.application.tools.normalize import ArgumentNormalizer
 from triagebench.domain.errors import ConfigurationError
+from triagebench.domain.experiment import canonical_hash
+from triagebench.domain.frozen import thaw
 from triagebench.domain.investigation import InvestigationContext, ToolResult
 from triagebench.domain.llm import ToolCall, ToolSpec
 from triagebench.domain.query import QueryStatus
@@ -71,6 +73,19 @@ class ToolRegistry:
         return tuple(
             ToolSpec(tool.name, tool.description, tool.input_model.model_json_schema())
             for tool in self._tools.values()
+        )
+
+    def fingerprint(self) -> str:
+        """SHA-256 of every tool's name, description and argument schema (ADR 0021).
+
+        Tool descriptions and schemas are part of every request; the environment capture
+        records this hash so a description change is visible as a new toolset.
+        """
+        return canonical_hash(
+            [
+                {"name": s.name, "description": s.description, "parameters": thaw(s.parameters)}
+                for s in self.specs()
+            ]
         )
 
     def execute(self, call: ToolCall, context: InvestigationContext) -> ToolResult:

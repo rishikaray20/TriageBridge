@@ -195,3 +195,28 @@ def test_errors() -> None:
         service.evaluate([_rec("x9", "cfg-a", escalate=True)], options)
     with pytest.raises(ConfigurationError):
         ComparisonRequest("cfg-a", "cfg-a")
+
+
+@pytest.mark.parametrize("cause", [ForcedCause.BUDGET, INFRA, ForcedCause.PARSE])
+def test_system_forced_decisions_are_reported_separately(cause: ForcedCause) -> None:
+    # Issue 1: a budget/server/parse-forced ESCALATE on an attack hides a possible false
+    # dismissal; the second view keeps only what the strategy decided itself.
+    records = [
+        _rec("x1", "cfg-a", escalate=True, forced=cause),
+        _rec("x2", "cfg-a", escalate=False),
+        _rec("x3", "cfg-a", escalate=True, forced=ForcedCause.GATE),
+        _rec("x4", "cfg-a", escalate=False),
+    ]
+    report = EvaluationService(_repo()).evaluate(records, EvaluationOptions(METHOD, FAST))
+    (config,) = report.configs
+    assert config.summary.system_forced == 1
+    assert config.summary.confusion.fnr == pytest.approx(1 / 2)
+    decided = config.excluding_system_forced
+    assert decided is not None
+    assert decided.confusion.n == 3  # the gate-forced escalation is the strategy's own
+    assert decided.confusion.fnr == pytest.approx(1.0)
+    assert decided.confusion.escalation_rate == pytest.approx(1 / 3)
+    as_json = config.to_dict()["excluding_system_forced"]
+    assert isinstance(as_json, dict)
+    assert as_json["metrics"]["fnr"] == pytest.approx(1.0)
+    assert "fnr" in as_json["intervals"]

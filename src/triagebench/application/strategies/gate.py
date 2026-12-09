@@ -4,7 +4,8 @@ Plain code, not an LLM. A DISMISS passes only if the investigation steps show
 
 1. verified coverage (`check_coverage`) of the required sources for the alert's host and a
    window containing the alert time;
-2. a cited positive benign explanation: a HIT from a positive-evidence tool;
+2. a cited positive benign explanation: a retrieved (not derived) HIT from a
+   positive-evidence tool; the class of an IP address is a fact, not an explanation;
 3. no cited step that is empty without coverage, an error or unsupported;
 4. every check of the alert's rule-group checklist, with a usable status.
 
@@ -87,7 +88,7 @@ class EvidenceSufficiencyGate:
         tools = self._checklist.positive_evidence_tools
         for number in decision.benign_evidence_steps:
             step = by_number.get(number)
-            if step and step.result.status is QueryStatus.HIT and step.tool in tools:
+            if step and _explains(step, tools):
                 return ""
         missing = sorted(n for n in set(decision.benign_evidence_steps) if n not in by_number)
         note = f" Steps {missing} do not exist." if missing else ""
@@ -95,8 +96,14 @@ class EvidenceSufficiencyGate:
             "No positive benign explanation is cited. Find a result that shows why this "
             "activity is expected (a HIT from one of: "
             f"{', '.join(sorted(tools))}) and cite its step in benign_evidence_steps. "
-            f"Absence of bad signs is not enough.{note}"
+            "Absence of bad signs is not enough, and an address class (private or public) "
+            f"is not an explanation.{note}"
         )
+
+
+def _explains(step: InvestigationStep, tools: frozenset[str]) -> bool:
+    result = step.result
+    return result.status is QueryStatus.HIT and not result.derived and step.tool in tools
 
 
 def _coverage(alert: Alert, steps: Sequence[InvestigationStep], required: AlertRequirements) -> str:

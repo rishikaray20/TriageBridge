@@ -3,6 +3,11 @@
 Only two sources, both offline: the address class from the standard library `ipaddress`,
 and the documented asset role (`AssetDirectory`, from `config/assets.yaml`). Hosts that the
 documentation does not describe are "undocumented"; a role never reveals ground truth.
+
+Status (ADR 0022): a documented asset is a HIT. Any valid IP address is a HIT too, because
+its class is computed deterministically; such a result is `derived` (a fact about the
+argument, not retrieved evidence) unless the address is also a documented asset. Only an
+undocumented host *name* is `empty_no_coverage`: nothing is known about it.
 """
 
 from __future__ import annotations
@@ -68,19 +73,20 @@ class EnrichEntityTool(BaseTool[EnrichEntityArguments]):
     ) -> ToolResult:
         entity = arguments.entity.strip()
         asset = self._assets.lookup(context.scenario_id, entity)
-        facts = [fact for fact in (address_class(entity), _asset_text(asset)) if fact]
+        address = address_class(entity)
+        facts = [fact for fact in (address, _asset_text(asset)) if fact]
         if asset is None:
             facts.append(f"asset role: {UNDOCUMENTED} (not in the scenario's asset documentation)")
-        echo = echo_of(arguments, window, entity=entity)
-        status = QueryStatus.HIT if asset is not None else QueryStatus.EMPTY_NO_COVERAGE
+        known = asset is not None or address is not None
         return ToolResult(
             tool=self.name,
-            status=status,
+            status=QueryStatus.HIT if known else QueryStatus.EMPTY_NO_COVERAGE,
             text=f"enrich_entity {entity}: " + "; ".join(facts),
-            row_count=1 if asset is not None else 0,
-            query_echo=echo,
+            row_count=1 if known else 0,
+            query_echo=echo_of(arguments, window, entity=entity),
             window=window,
             host=asset.name if asset is not None else None,
+            derived=asset is None and address is not None,
         )
 
 

@@ -91,6 +91,10 @@ class ConfigEvaluation:
     forced_by_cause: Mapping[str, int]
     dropped_infrastructure: int = 0
     reweighted: ReweightedRates | None = None
+    # The same metrics without decisions forced by budget, server, parse or internal
+    # failure (SYSTEM_FORCED_CAUSES): what the strategy itself decided.
+    excluding_system_forced: MetricSummary | None = None
+    excluding_intervals: Mapping[str, Interval | None] | None = None
 
     def to_dict(self) -> dict[str, object]:
         """JSON form."""
@@ -110,6 +114,14 @@ class ConfigEvaluation:
             "forced_by_cause": dict(self.forced_by_cause),
             "dropped_infrastructure": self.dropped_infrastructure,
             "reweighted": None if self.reweighted is None else self.reweighted.to_dict(),
+            "excluding_system_forced": (
+                None
+                if self.excluding_system_forced is None
+                else {
+                    "metrics": self.excluding_system_forced.to_dict(),
+                    "intervals": _intervals_dict(self.excluding_intervals),
+                }
+            ),
         }
 
 
@@ -265,6 +277,7 @@ def _evaluate_config(
 ) -> ConfigEvaluation:
     settings = options.bootstrap
     causes = Counter(str(item.forced_cause) for item in every if item.forced_cause is not None)
+    decided = [item for item in kept if not item.system_forced]
     return ConfigEvaluation(
         config_id=config_id,
         label=meta[0],
@@ -281,4 +294,6 @@ def _evaluate_config(
             if options.prevalence is None
             else reweighted_rates(kept, options.prevalence, options.scenario_weights)
         ),
+        excluding_system_forced=summarise(decided),
+        excluding_intervals=alert_bootstrap(decided, settings),
     )

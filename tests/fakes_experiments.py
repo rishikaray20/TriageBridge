@@ -78,6 +78,10 @@ class InMemoryResultsStore:
         """Captures of one experiment in insertion order."""
         return tuple(c for e, _, c in self.captures if e == experiment_id)
 
+    def environments_by_run(self, experiment_id: str) -> dict[str, EnvironmentCapture]:
+        """Captures of one experiment keyed by invocation id (later ones win)."""
+        return {run: c for e, run, c in self.captures if e == experiment_id}
+
 
 @dataclass
 class FixedEnvironmentProbe:

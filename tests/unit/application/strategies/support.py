@@ -69,6 +69,8 @@ def result(
     status: QueryStatus = QueryStatus.HIT,
     sources: tuple[EventDataset, ...] = (),
     text: str = "",
+    *,
+    derived: bool = False,
 ) -> ToolResult:
     """A tool result with the given status (HITs report one row)."""
     return ToolResult(
@@ -77,6 +79,7 @@ def result(
         text=text or f"{tool} output",
         row_count=1 if status is QueryStatus.HIT else 0,
         sources=sources,
+        derived=derived,
     )
 
 

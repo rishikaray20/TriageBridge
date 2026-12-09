@@ -30,8 +30,14 @@ class RequiredCheck:
             raise InvariantViolationError("RequiredCheck.tool must be non-empty")
 
     def describe(self) -> str:
-        """`tool` or `tool (source=...)`, for gate messages."""
-        return self.tool if self.source is None else f"{self.tool} (source={self.source})"
+        """The call to make, in the tools' own argument syntax, for gate messages.
+
+        Regression (ADR 0022): the old form `tool (source=x)` named an argument that does
+        not exist; models copied it and every such call failed validation.
+        """
+        if self.source is None:
+            return self.tool
+        return f'{self.tool} with sources=["{self.source}"]'
 
 
 @dataclass(frozen=True, slots=True)

@@ -301,15 +301,25 @@ class TestEnrichEntity:
         result = call(world, "enrich_entity", entity="10.0.0.10")
         assert "IPv4 address 10.0.0.10 in a private (non-global) range" in result.text
         assert "documented asset web-1" in result.text
+        assert (result.status, result.derived) == (QueryStatus.HIT, False)
 
     def test_undocumented_public_ip(self, world: ToolWorld) -> None:
         result = call(world, "enrich_entity", entity=" 8.8.8.8 ")
-        assert result.status is QueryStatus.EMPTY_NO_COVERAGE
+        assert (result.status, result.row_count, result.derived) == (QueryStatus.HIT, 1, True)
         assert "public (global) range" in result.text
         assert "undocumented" in result.text
 
+    @pytest.mark.parametrize("ip", ["192.168.230.122", "172.19.130.4", "10.1.2.3", "fd00::1"])
+    def test_undocumented_private_ip_is_a_derived_hit(self, world: ToolWorld, ip: str) -> None:
+        # Regression (issue 3, E0b pilot): a private IP was empty_no_coverage although its
+        # class is known offline. It is a HIT, marked derived, and never names a host.
+        result = call(world, "enrich_entity", entity=ip)
+        assert (result.status, result.derived, result.host) == (QueryStatus.HIT, True, None)
+        assert "private (non-global) range" in result.text
+
     def test_undocumented_host_reveals_nothing(self, world: ToolWorld) -> None:
         result = call(world, "enrich_entity", entity="attacker_0")
+        assert (result.status, result.derived) == (QueryStatus.EMPTY_NO_COVERAGE, False)
         assert "asset role: undocumented" in result.text
         assert "attack" not in result.text.replace("attacker_0", "")
 
@@ -332,3 +342,11 @@ class TestQueryTranslation:
 def test_default_tools_are_complete_and_offered_in_order(world: ToolWorld) -> None:
     assert world.registry.names == TOOL_NAMES
     assert all(spec.parameters["type"] == "object" for spec in world.registry.specs())
+
+
+def test_toolset_fingerprint_tracks_descriptions_and_schemas(world: ToolWorld) -> None:
+    registry = world.registry
+    same = registry.subset([spec.name for spec in registry.specs()])
+    assert same.fingerprint() == registry.fingerprint()
+    fewer = registry.subset([registry.specs()[0].name])
+    assert fewer.fingerprint() != registry.fingerprint()

@@ -90,6 +90,9 @@ _INSERT_ENVIRONMENT = (
     "reproducibility_key, capture_json) VALUES (?, ?, ?, ?, ?, ?, ?)"
 )
 _SELECT_ENVIRONMENTS = "SELECT capture_json FROM environments WHERE experiment_id = ? ORDER BY seq"
+_SELECT_RUN_ENVIRONMENTS = (
+    "SELECT run_id, capture_json FROM environments WHERE experiment_id = ? ORDER BY seq"
+)
 _SELECT_EXPERIMENTS = (
     "SELECT experiment_id FROM decisions UNION SELECT experiment_id FROM environments "
     "ORDER BY experiment_id"
@@ -197,6 +200,11 @@ class DuckDbResultsStore:
         """Captures of `experiment_id` in insertion order."""
         rows = self._fetch(_SELECT_ENVIRONMENTS, [experiment_id])
         return tuple(_capture(str(row[0])) for row in rows)
+
+    def environments_by_run(self, experiment_id: str) -> dict[str, EnvironmentCapture]:
+        """Captures of `experiment_id` keyed by invocation id (later rows win)."""
+        rows = self._fetch(_SELECT_RUN_ENVIRONMENTS, [experiment_id])
+        return {str(row[0]): _capture(str(row[1])) for row in rows}
 
     def _execute(self, sql: str, params: list[object]) -> None:
         try:

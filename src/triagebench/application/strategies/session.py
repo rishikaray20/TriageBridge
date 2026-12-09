@@ -215,6 +215,7 @@ class TriageSession:
             "detail": result.detail,
             "query_echo": dict(result.query_echo),
             "coercions": list(result.coercions),
+            "derived": result.derived,
         }
         entry = replace(
             self._blank(EntryKind.TOOL_CALL),

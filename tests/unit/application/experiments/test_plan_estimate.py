@@ -129,3 +129,41 @@ def test_estimate_threshold() -> None:
     assert estimate.total_hours == 8.0
     assert not estimate.exceeds(8)
     assert estimate.exceeds(7.99)
+
+
+def test_pending_pairs_are_model_blocks_then_alert_major() -> None:
+    # Issue 6 (ADR 0021): each model loads once; within it, all configs of one alert run
+    # back to back (shared prompt prefix, complete pairs if interrupted).
+    experiment = make_experiment(
+        models=("m1", "m2"),
+        configs=(ExperimentConfig("react"), ExperimentConfig("cove")),
+        limit=2,
+    )
+    plan = ExperimentPlanner(SETS, InMemoryResultsStore()).plan(experiment)
+    order = [(p.config.model, p.alert_id, p.config.strategy) for p in plan.pending]
+    assert order == [
+        ("m1", "a-1", "react"),
+        ("m1", "a-1", "cove"),
+        ("m1", "a-2", "react"),
+        ("m1", "a-2", "cove"),
+        ("m2", "a-1", "react"),
+        ("m2", "a-1", "cove"),
+        ("m2", "a-2", "react"),
+        ("m2", "a-2", "cove"),
+    ]
+
+
+def test_alert_major_order_survives_resume() -> None:
+    experiment = make_experiment(
+        configs=(ExperimentConfig("react"), ExperimentConfig("cove")), limit=2
+    )
+    react, cove = experiment.expand()
+    store = InMemoryResultsStore()
+    store.append(_record(experiment, react, "a-1"))
+    store.append(_record(experiment, cove, "a-2"))
+    plan = ExperimentPlanner(SETS, store).plan(experiment)
+    assert [(p.alert_id, p.config.strategy) for p in plan.pending] == [
+        ("a-1", "cove"),
+        ("a-2", "react"),
+    ]
+    assert [s.pending for s in plan.statuses] == [1, 1]

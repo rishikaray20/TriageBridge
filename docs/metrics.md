@@ -26,6 +26,22 @@ after the last attempt are **kept as the ESCALATE they were** in the primary ana
 sensitivity analysis (`EvaluationOptions(drop_infrastructure=True)`) removes them from the
 metrics, the intervals and the pairing; `dropped_infrastructure` says how many.
 
+### System-forced decisions (issue 1, ADR 0021)
+
+A forced ESCALATE can never be a false dismissal, so a budget or server failure makes a
+strategy look safer than it is. `SYSTEM_FORCED_CAUSES` = {`budget`, `infrastructure`
+(model server), `parse`, `internal`}: escalations the strategy did not decide. Every
+configuration reports its metrics twice: `metrics` (all decisions, primary) and
+`excluding_system_forced` (those decisions removed, with their own bootstrap intervals).
+Gate, challenger, tie and no-valid-vote escalations are the strategy's own logic and stay
+in both. `system_forced` counts the removed decisions.
+
+Worked example (`tests/unit/evaluation/test_service.py`): attacks x1 (budget-forced
+ESCALATE) and x2 (DISMISS); benign x3 (gate-forced ESCALATE) and x4 (DISMISS).
+All decisions: FN = 1 (x2) of 2 attacks, FNR = 1 / 2. Excluding x1: n = 3, FN = 1 of
+1 attack, FNR = 1 / 1 = 1.0; escalation rate = 1 (x3) / 3. The budget-forced escalation
+had halved the FNR.
+
 ## Rate metrics
 
 Worked example (`test_hand_computed_fixture`): TP = 6, FN = 2, FP = 3, TN = 9, so
