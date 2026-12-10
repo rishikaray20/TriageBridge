@@ -3,9 +3,11 @@
 # DEV-ONLY SECURITY: the OpenSearch security plugin is disabled and the API is plain HTTP on
 # 127.0.0.1. Never expose these ports beyond localhost or reuse this file for a shared host.
 #
-#   docker compose up -d                      OpenSearch only
+#   docker compose up -d opensearch           OpenSearch only (or: --profile lab up -d)
 #   docker compose --profile dashboards up -d OpenSearch + Dashboards (needs ~1 GB more RAM)
 #   docker compose --profile dev run --rm dev scripts/gates.sh   quality gates in Linux
+#   docker compose --profile demo up          results dashboard only, http://127.0.0.1:8000
+#                                             (no OpenSearch, Ollama or datasets; ADR 0027)
 
 name: triagebench
 
@@ -14,6 +16,9 @@ services:
     # Tag plus index digest (docs/notes/container_hardening.md). Runs as uid 1000.
     image: opensearchproject/opensearch:3.10.0@sha256:02d6d6e40c820ae08233b60540aa5d3d9364d64e2dc724e38d6c8c794879b2a0
     container_name: triagebench-opensearch
+    # In a profile so `--profile demo up` starts the demo alone; naming the service
+    # (`docker compose up -d opensearch`, `tb lab up`) still starts it.
+    profiles: ["lab", "dashboards"]
     environment:
       discovery.type: single-node
       cluster.name: triagebench
@@ -77,6 +82,22 @@ services:
       - uv-cache:/home/dev/.cache/uv
       - dev-venv:/opt/venv
     entrypoint: ["bash"]
+
+  # Read-only results dashboard over the committed results/ (docker/demo.Dockerfile).
+  demo:
+    build:
+      context: .
+      dockerfile: docker/demo.Dockerfile
+    image: triagebench-demo:local
+    container_name: triagebench-demo
+    profiles: ["demo"]
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-8000}:8000"
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
 
   # Placeholder for a future Wazuh adapter (ADR 0004). Intentionally has no services yet:
   # add wazuh.manager / wazuh.indexer here under `profiles: ["wazuh"]`.

@@ -531,7 +531,11 @@ class Container:
 
     def false_dismissal_analyzer(self) -> FalseDismissalAnalyzer:
         """Builds the false-dismissal error analysis from ledgers."""
-        return FalseDismissalAnalyzer(JsonlLedgerReader(self._settings.paths.runs_dir))
+        return FalseDismissalAnalyzer(self.runs_ledger_reader())
+
+    def runs_ledger_reader(self) -> LedgerReader:
+        """Reads ledgers named by the results store, only inside `paths.runs_dir` (ADR 0025)."""
+        return JsonlLedgerReader(self._settings.paths.runs_dir)
 
 
 def _triage_run_id() -> str:

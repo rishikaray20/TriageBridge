@@ -14,6 +14,7 @@ classifiers = [
 ]
 dependencies = [
     "duckdb>=2.0.1",
+    "fastapi>=0.166.0",
     "httpx>=0.29.0",
     "jinja2>=3.1",
     "lightgbm>=4.7",
@@ -25,6 +26,7 @@ dependencies = [
     "pyyaml>=6.0.4",
     "structlog>=26.1.0",
     "typer>=0.29.3",
+    "uvicorn>=0.56.0",
 ]
 
 [project.scripts]
@@ -33,6 +35,7 @@ tb = "triagebench.interfaces.cli.app:main"
 [dependency-groups]
 dev = [
     "detect-secrets>=1.5.0",
+    "httpx2>=2.18.1",
     "hypothesis==6.155.7",
     "import-linter>=2.17",
     "mypy>=2.4.1",

@@ -1,0 +1,7174 @@
+{
+  "alerts": [
+    {
+      "alert_id": "1685734677.82624",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 8 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685738614.658332",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685739812.797328",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685748249.1521065",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685751766.448086",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 11 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685753295.863080",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0001 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685753422.863968",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0001 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685753604.976138",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.1,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0002 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685757922.1801797",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 11 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685766032.3019338",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685766032.3019895",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685772137.3630750",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685772777.3660624",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685773707.4501758",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.1,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 6 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685776579.4686682",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 8 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685785356.5214288",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685795044.5519877",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685835902.6757928",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0001 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685841059.1599102",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685852464.3274162",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685855375.3734888",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685862340.4840666",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 6 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685911999.5376734",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685912384.5594411",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685912951.5684673",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 8 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685915616.6240978",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0001 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685923796.31281",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0002 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685929048.911315",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685934499.2172182",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0001 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685947016.4613795",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685947479.4669969",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685960843.6543971",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 11 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988650.6718775",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0004 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988651.6722106",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0019 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988653.6727731",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0004 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988653.6730256",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0004 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988653.6748364",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0148 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988653.6756521",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0001 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988653.6758097",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0001 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988653.6759106",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0001 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988653.6762396",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.2,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988653.6766134",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988653.6770704",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0001 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988655.6785682",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 6 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988655.6786114",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 6 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988667.6796470",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0001 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988669.6800876",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0004 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988669.6805035",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0148 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988669.6810920",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0005 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988671.6838066",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0001 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988671.6849432",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0001 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988677.6876429",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.8245 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 6 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988677.6877975",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.8245 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 6 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988677.6878489",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.8245 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 6 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988677.6885760",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.8245 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 6 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988677.6912141",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9677 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 6 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988677.6915266",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9939 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988679.7064188",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9773 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988679.7064837",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9773 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988679.7065487",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9773 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988679.7066141",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9726 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988679.7066796",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9726 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988679.7067450",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9726 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988679.7073383",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9986 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988680.7333957",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9998 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988682.7836394",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9978 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988684.8184138",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9997 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988684.8185698",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9997 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988685.8337892",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9991 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988685.8454371",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9887 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 6 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988686.8546473",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.2,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9997 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988686.8602447",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9991 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988687.8734535",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 1.0000 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988688.9054498",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.4,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9992 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 6 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988688.9055016",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9992 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 6 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988689.9234441",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9998 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988690.9511184",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 1.0000 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988705.9685884",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9988 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988707.9686749",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9998 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988711.9694300",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 1.0000 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988711.9964578",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 1.0000 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988713.10049376",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 1.0000 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988722.11186280",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 1.0000 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988723.11488314",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 1.0000 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988724.11790927",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 1.0000 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685988725.12088683",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.1,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 1.0000 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685991091.12214371",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9833 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685991091.12214835",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9463 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685991109.12215278",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9463 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685991117.12215918",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9463 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685991117.12216590",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.8,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9833 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685991117.12217047",
+      "attack": true,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.9596 >= threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685994414.12244704",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1685998032.12290419",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1686010070.72771",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.1,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1686011028.244343",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1686011186.265934",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 5 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1686011503.336543",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 10 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1686021096.2401646",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.9,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 3 < k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1686036207.4185096",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "escalate_all",
+          "config_id": "6ae3f9dd03ee1d44",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "escalate_all baseline escalates every alert",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "gbdt_classifier",
+          "config_id": "b5a7cb330624f14a",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "TN",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "classifier score 0.0000 < threshold 0.5000",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "severity_threshold",
+          "config_id": "eaee1199eab3331e",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "none",
+          "outcome": "FP",
+          "seconds": 0.0,
+          "steps": [
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "ok",
+              "step": 0,
+              "summary": "rule level 6 >= k=5",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        }
+      ],
+      "scenario": "russellmitchell"
+    }
+  ],
+  "experiment": {
+    "decisions": 300,
+    "id": "781ad935ec3a7daf",
+    "label_method": "ait-event-v1",
+    "name": "e4_classical",
+    "reference": "escalate_all",
+    "resamples": 10000,
+    "seed": 20261205
+  },
+  "figures": [
+    {
+      "kind": "scatter",
+      "name": "tradeoff",
+      "note": "Lower left is better. Bars: 95 % bootstrap CIs.",
+      "title": "e4_classical: workload against missed attacks"
+    },
+    {
+      "kind": "forest",
+      "name": "ablation_forest",
+      "note": "Line: escalate_all.",
+      "title": "e4_classical: false-dismissal rate per configuration"
+    }
+  ],
+  "schema_version": 1,
+  "tables": {
+    "comparisons": {
+      "caption": "e4_classical: exact McNemar tests on paired alerts; 'only A' counts alerts where only A succeeded.",
+      "columns": [
+        "A",
+        "B",
+        "Mode",
+        "Only A",
+        "Only B",
+        "p",
+        "Holm p"
+      ],
+      "name": "comparisons",
+      "numeric": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "rows": [
+        [
+          "escalate_all (none)",
+          "gbdt_classifier (none)",
+          "false_dismissal",
+          "9",
+          "0",
+          "0.0039",
+          "0.0039"
+        ],
+        [
+          "escalate_all (none)",
+          "severity_threshold (none)",
+          "false_dismissal",
+          "15",
+          "0",
+          "0.0001",
+          "0.0001"
+        ]
+      ]
+    },
+    "latency": {
+      "caption": "e4_classical: seconds per decision (median, p95, mean; cached replays included) and mean tokens.",
+      "columns": [
+        "Configuration",
+        "Model",
+        "Median s",
+        "p95 s",
+        "Mean s",
+        "Mean tokens"
+      ],
+      "name": "latency",
+      "numeric": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "rows": [
+        [
+          "escalate_all",
+          "none",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "gbdt_classifier",
+          "none",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "severity_threshold",
+          "none",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "summary": {
+      "caption": "e4_classical: false-dismissal rate (FNR) and escalation rate with 95 % bootstrap CIs. System-forced decisions (budget, server, parse, internal) count as escalations; the last column leaves them out.",
+      "columns": [
+        "Configuration",
+        "Model",
+        "n",
+        "FNR [95% CI]",
+        "Escalation [95% CI]",
+        "F1",
+        "System-forced",
+        "FNR excl. forced"
+      ],
+      "name": "summary",
+      "numeric": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "rows": [
+        [
+          "escalate_all",
+          "none",
+          "100",
+          "0.00 [0.00, 0.00]",
+          "1.00 [1.00, 1.00]",
+          "0.67",
+          "0",
+          "same"
+        ],
+        [
+          "gbdt_classifier",
+          "none",
+          "100",
+          "0.18 [0.08, 0.29]",
+          "0.41 [0.32, 0.51]",
+          "0.90",
+          "0",
+          "same"
+        ],
+        [
+          "severity_threshold",
+          "none",
+          "100",
+          "0.30 [0.18, 0.43]",
+          "0.69 [0.60, 0.78]",
+          "0.59",
+          "0",
+          "same"
+        ]
+      ]
+    }
+  }
+}

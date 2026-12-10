@@ -17,8 +17,9 @@ from triagebench.evaluation.comparisons import reference_comparisons
 from triagebench.evaluation.error_analysis import masked_attacks, render_false_dismissals
 from triagebench.evaluation.files import TextFileWriter
 from triagebench.evaluation.metrics import MetricSummary
-from triagebench.evaluation.reporting.builder import ReportBuilder
+from triagebench.evaluation.reporting.builder import ReportBuilder, ReportBundle
 from triagebench.evaluation.reporting.context import ReportContext
+from triagebench.evaluation.reporting.dashboard import LedgerExcerpts, dashboard_document
 from triagebench.evaluation.reporting.registry import default_registry
 from triagebench.evaluation.service import EvaluationOptions, EvaluationReport
 from triagebench.interfaces.cli.common import fail, ok, open_container
@@ -135,15 +136,26 @@ def _build_one(container: Container, spec: Path, overrides: _Overrides) -> Path 
     context = ReportContext(
         experiment.name, experiment.experiment_id, report, records, request.reference
     )
-    bundle = ReportBuilder(default_registry()).build(context)
+    registry = default_registry()
+    bundle = ReportBuilder(registry).build(context)
     out = container.settings.paths.results_dir / experiment.experiment_id / "report"
+    joined = container.evaluation_service().join(records, _label_method(container))
+    excerpts = LedgerExcerpts(container.runs_ledger_reader())
+    document = dashboard_document(context, bundle, registry, joined, excerpts)
+    _write_bundle(container, out, bundle, document)
+    return out
+
+
+def _write_bundle(
+    container: Container, out: Path, bundle: ReportBundle, document: Mapping[str, object]
+) -> None:
     writer = TextFileWriter()
     writer.write_text(out / "report.md", bundle.markdown)
     writer.write_text(out / "tables.tex", bundle.latex)
+    writer.write_json(out / "dashboard.json", document)
     figures = container.figure_writer()
     for chart in bundle.charts:
         figures.write(chart, str(out / "figures"))
-    return out
 
 
 def _index(built: Mapping[str, Path], root: Path) -> str:

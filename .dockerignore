@@ -1,0 +1,17 @@
+# Allowlist: the build context is the repository, which also holds ~80 GB of datasets under
+# data/. Only what the demo image needs is sent (docker/demo.Dockerfile, ADR 0027).
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!src/
+!config/
+!results/
+!web/
+web/node_modules
+web/dist
+web/coverage
+web/playwright-report
+web/test-results
+**/__pycache__

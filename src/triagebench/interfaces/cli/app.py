@@ -9,6 +9,7 @@ import typer
 from triagebench.application.runs import RunReport
 from triagebench.domain.splits import SplitName
 from triagebench.interfaces.cli.common import ok, open_container, print_doctor
+from triagebench.interfaces.cli.dashboard import dashboard_app
 from triagebench.interfaces.cli.experiments import experiment_app
 from triagebench.interfaces.cli.progress import ConsoleProgress
 from triagebench.interfaces.cli.reports import report_app
@@ -39,6 +40,7 @@ app.add_typer(triage_app, name="triage")
 app.add_typer(ledger_app, name="ledger")
 app.add_typer(experiment_app, name="experiment")
 app.add_typer(report_app, name="report")
+app.add_typer(dashboard_app, name="dashboard")
 
 StrategyOption = Annotated[str, typer.Option("--strategy", help="Name in config/strategies.yaml.")]
 ModelOption = Annotated[

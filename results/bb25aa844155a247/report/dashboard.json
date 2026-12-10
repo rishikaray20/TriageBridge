@@ -1,0 +1,3935 @@
+{
+  "alerts": [
+    {
+      "alert_id": "1685988653.6762396",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "evidence_sufficient_challenger",
+          "config_id": "025c770259f86674",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "llama3.2:3b",
+          "outcome": "FP",
+          "seconds": 0.3,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=44509",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "gate",
+              "status": "",
+              "step": 2,
+              "summary": "unmet: coverage_verified, positive_benign_evidence, checklist_satisfied",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "check_coverage: hit rows=17203",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "error",
+              "step": 4,
+              "summary": "search_events: error rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 4,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "error",
+              "step": 5,
+              "summary": "search_events: error rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 5,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "error",
+              "step": 6,
+              "summary": "entity_timeline: error rows=0",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 6,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 6,
+              "summary": "Inadequate coverage and no clear benign explanation",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 6
+        },
+        {
+          "config": "self_consistency",
+          "config_id": "130fcf6853e032bc",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "qwen3:1.7b",
+          "outcome": "TN",
+          "seconds": 624.6,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 1,
+              "summary": "search_events: empty_no_coverage rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "check_coverage: hit rows=6",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=28 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 1,
+              "summary": "search_events: empty_no_coverage rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "check_coverage: hit rows=6",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=28 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 1,
+              "summary": "search_events: empty_no_coverage rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "check_coverage: hit rows=6",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=28 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "",
+              "step": 3,
+              "summary": "Majority 0 escalate / 3 dismiss of 3 valid votes. Multiple AH01630 entries in Apache error log show expected behavior, logs incomplete but entity_timeline confirms existence, no false positive evidence.",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 9
+        },
+        {
+          "config": "react",
+          "config_id": "240024cdac05f72f",
+          "decision": "escalate",
+          "forced": true,
+          "forced_cause": "budget",
+          "model": "llama3.2:3b",
+          "outcome": "FP",
+          "seconds": 1812.5,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=44509",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 2,
+              "summary": "wall-time budget exhausted (1812.5s >= 1800.0s)",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 2
+        },
+        {
+          "config": "self_refine",
+          "config_id": "35093ed0a2b1445b",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "llama3.2:3b",
+          "outcome": "FP",
+          "seconds": 774.7,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=44509",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 2,
+              "summary": "Insufficient evidence to determine benignity",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 2
+        },
+        {
+          "config": "self_refine",
+          "config_id": "7ea46e3b42ec5d66",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "qwen3:1.7b",
+          "outcome": "TN",
+          "seconds": 528.1,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 1,
+              "summary": "search_events: empty_no_coverage rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "check_coverage: hit rows=6",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=28 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "",
+              "step": 3,
+              "summary": "No evidence of an actual attack; routine server configuration and logs show expected behavior.",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 3
+        },
+        {
+          "config": "evidence_sufficient",
+          "config_id": "8411c80384a71e53",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "llama3.2:3b",
+          "outcome": "FP",
+          "seconds": 1842.6,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=44509",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "gate",
+              "status": "",
+              "step": 2,
+              "summary": "unmet: coverage_verified, positive_benign_evidence, checklist_satisfied",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "check_coverage: hit rows=17203",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "error",
+              "step": 4,
+              "summary": "search_events: error rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 4,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "error",
+              "step": 5,
+              "summary": "search_events: error rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 5,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "error",
+              "step": 6,
+              "summary": "entity_timeline: error rows=0",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 6,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 6,
+              "summary": "Inadequate coverage and no clear benign explanation",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 6
+        },
+        {
+          "config": "self_consistency",
+          "config_id": "9c9ad331940eb4d3",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "llama3.2:3b",
+          "outcome": "TN",
+          "seconds": 3951.5,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=150",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "check_coverage: hit rows=7",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=24",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=150",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 2,
+              "summary": "enrich_entity: empty_no_coverage rows=0",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 3,
+              "summary": "enrich_entity: empty_no_coverage rows=0",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "",
+              "step": 3,
+              "summary": "Majority 1 escalate / 2 dismiss of 3 valid votes. benign access attempt by client 192.168.230.122:34642",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 8
+        },
+        {
+          "config": "direct_prompt",
+          "config_id": "a69915ef2539d147",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "qwen3:1.7b",
+          "outcome": "FP",
+          "seconds": 81.2,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 0,
+              "summary": "The alert indicates an attempt to access a forbidden file or directory (/var/www/html/sdk) by a client IP address (192.168.230.122), which is likely a legitimate internal network. However, the location field points to a log file that is not typically accessible from an external client, suggesting potential misconfiguration or a false positive. The rule is triggered, but the evidence is inconclu...",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "react",
+          "config_id": "c02a86399a7d66bc",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "qwen3:1.7b",
+          "outcome": "TN",
+          "seconds": 1972.0,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 1,
+              "summary": "search_events: empty_no_coverage rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "check_coverage: hit rows=6",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=28 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "",
+              "step": 3,
+              "summary": "No evidence of an actual attack; routine server configuration and logs show expected behavior.",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 3
+        },
+        {
+          "config": "evidence_sufficient",
+          "config_id": "ccbaee339e1a0a2c",
+          "decision": "escalate",
+          "forced": true,
+          "forced_cause": "gate",
+          "model": "qwen3:1.7b",
+          "outcome": "FP",
+          "seconds": 1047.5,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 1,
+              "summary": "search_events: empty_no_coverage rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "check_coverage: hit rows=6",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=28 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "gate",
+              "status": "",
+              "step": 3,
+              "summary": "unmet: coverage_verified, empty_results_covered, checklist_satisfied",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 4,
+              "summary": "check_coverage: hit rows=17192",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 5,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 6,
+              "summary": "check_coverage: hit rows=17192",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 7,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "gate",
+              "status": "",
+              "step": 7,
+              "summary": "unmet: coverage_verified, empty_results_covered",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 7,
+              "summary": "evidence gate failed after the extra investigation round",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 7
+        },
+        {
+          "config": "direct_prompt",
+          "config_id": "eddec1f5a6a71f47",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "llama3.2:3b",
+          "outcome": "TN",
+          "seconds": 666.3,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "",
+              "step": 0,
+              "summary": "Routine access attempt from a client IP that is expected to be blocked by the server configuration.",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "cove",
+          "config_id": "f3ea160a87e54871",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "qwen3:1.7b",
+          "outcome": "TN",
+          "seconds": 119.1,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 1,
+              "summary": "search_events: empty_no_coverage rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "check_coverage: hit rows=6",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=28 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "",
+              "step": 3,
+              "summary": "Verification confirms no actual attack, routine behavior, and no suspicious patterns.",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 3
+        },
+        {
+          "config": "cove",
+          "config_id": "f4870a9a630a8676",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "llama3.2:3b",
+          "outcome": "FP",
+          "seconds": 126.8,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=44509",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 2,
+              "summary": "Insufficient evidence to confirm benign access attempt",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 2
+        },
+        {
+          "config": "evidence_sufficient_challenger",
+          "config_id": "f675c1d4c1766b55",
+          "decision": "escalate",
+          "forced": true,
+          "forced_cause": "gate",
+          "model": "qwen3:1.7b",
+          "outcome": "FP",
+          "seconds": 0.5,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 1,
+              "summary": "search_events: empty_no_coverage rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "check_coverage: hit rows=6",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=28 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "gate",
+              "status": "",
+              "step": 3,
+              "summary": "unmet: coverage_verified, empty_results_covered, checklist_satisfied",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 4,
+              "summary": "check_coverage: hit rows=17192",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 5,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 6,
+              "summary": "check_coverage: hit rows=17192",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 7,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "gate",
+              "status": "",
+              "step": 7,
+              "summary": "unmet: coverage_verified, empty_results_covered",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 7,
+              "summary": "evidence gate failed after the extra investigation round",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 7
+        }
+      ],
+      "scenario": "russellmitchell"
+    },
+    {
+      "alert_id": "1686021096.2401646",
+      "attack": false,
+      "decisions": [
+        {
+          "config": "evidence_sufficient_challenger",
+          "config_id": "025c770259f86674",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "llama3.2:3b",
+          "outcome": "FP",
+          "seconds": 1.2,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=162",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "gate",
+              "status": "",
+              "step": 2,
+              "summary": "unmet: coverage_verified, checklist_satisfied",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "check_coverage: hit rows=2358",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 4,
+              "summary": "logon_timeline: hit rows=2044 (truncated)",
+              "tool": "logon_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 4,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 5,
+              "summary": "logon_timeline: hit rows=96 (truncated)",
+              "tool": "logon_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 5,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 6,
+              "summary": "logon_timeline: hit rows=2044 (truncated)",
+              "tool": "logon_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 6,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 6,
+              "summary": "Insufficient coverage and unclear benign explanation",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 6
+        },
+        {
+          "config": "self_consistency",
+          "config_id": "130fcf6853e032bc",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "qwen3:1.7b",
+          "outcome": "TN",
+          "seconds": 1545.6,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=2646",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "search_events: hit rows=1268 (truncated)",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=2478 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 4,
+              "summary": "logon_timeline: hit rows=158 (truncated)",
+              "tool": "logon_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 4,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 5,
+              "summary": "related_alerts: empty_no_coverage rows=0",
+              "tool": "related_alerts"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 5,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 5,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=2646",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "search_events: hit rows=1210 (truncated)",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "error",
+              "step": 3,
+              "summary": "entity_timeline: error rows=0",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 4,
+              "summary": "search_events: hit rows=1210 (truncated)",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 4,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 5,
+              "summary": "related_alerts: hit rows=1871 (truncated)",
+              "tool": "related_alerts"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 5,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "error",
+              "step": 6,
+              "summary": "count_events: error rows=0",
+              "tool": "count_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 6,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "skipped",
+              "step": 6,
+              "summary": "loop_detected",
+              "tool": "count_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 6,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=2646",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "",
+              "step": 1,
+              "summary": "Majority 0 escalate / 3 dismiss of 3 valid votes. No malicious activity detected; routine Dovecot authentication logs. Logs complete and no false positives.",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 12
+        },
+        {
+          "config": "react",
+          "config_id": "240024cdac05f72f",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "llama3.2:3b",
+          "outcome": "TN",
+          "seconds": 619.1,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=162",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "",
+              "step": 2,
+              "summary": "Benign authentication success with expected user and method",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 2
+        },
+        {
+          "config": "self_refine",
+          "config_id": "35093ed0a2b1445b",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "llama3.2:3b",
+          "outcome": "FP",
+          "seconds": 498.3,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=162",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 2,
+              "summary": "Insufficient evidence to confirm benign authentication success",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 2
+        },
+        {
+          "config": "self_refine",
+          "config_id": "7ea46e3b42ec5d66",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "qwen3:1.7b",
+          "outcome": "FP",
+          "seconds": 607.7,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=2478",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "search_events: hit rows=1210 (truncated)",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=2478 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 4,
+              "summary": "related_alerts: hit rows=1871 (truncated)",
+              "tool": "related_alerts"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 4,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 5,
+              "summary": "count_events: hit rows=2478 (truncated)",
+              "tool": "count_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 5,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 6,
+              "summary": "search_events: empty_no_coverage rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 6,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 7,
+              "summary": "entity_timeline: hit rows=2478 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 7,
+              "summary": "Routine Dovecot events lack a concrete benign explanation",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 7
+        },
+        {
+          "config": "evidence_sufficient",
+          "config_id": "8411c80384a71e53",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "llama3.2:3b",
+          "outcome": "FP",
+          "seconds": 1828.6,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=162",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "gate",
+              "status": "",
+              "step": 2,
+              "summary": "unmet: coverage_verified, checklist_satisfied",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "check_coverage: hit rows=2358",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 4,
+              "summary": "logon_timeline: hit rows=2044 (truncated)",
+              "tool": "logon_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 4,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 5,
+              "summary": "logon_timeline: hit rows=96 (truncated)",
+              "tool": "logon_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 5,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 6,
+              "summary": "logon_timeline: hit rows=2044 (truncated)",
+              "tool": "logon_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 6,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 6,
+              "summary": "Insufficient coverage and unclear benign explanation",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 6
+        },
+        {
+          "config": "self_consistency",
+          "config_id": "9c9ad331940eb4d3",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "llama3.2:3b",
+          "outcome": "TN",
+          "seconds": 577.5,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=156",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "check_coverage: hit rows=162",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=162",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=162",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "",
+              "step": 2,
+              "summary": "Majority 0 escalate / 3 dismiss of 3 valid votes. expected user activity, complete log coverage, matching pattern in log",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 7
+        },
+        {
+          "config": "direct_prompt",
+          "config_id": "a69915ef2539d147",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "qwen3:1.7b",
+          "outcome": "TN",
+          "seconds": 71.4,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "",
+              "step": 0,
+              "summary": "The alert indicates a successful Dovecot authentication event, which is a routine and expected activity in a mail server environment. The alert is not suspicious and does not indicate any malicious activity.",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "react",
+          "config_id": "c02a86399a7d66bc",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "qwen3:1.7b",
+          "outcome": "TN",
+          "seconds": 1319.5,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=2478",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "search_events: hit rows=1210 (truncated)",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=2478 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 4,
+              "summary": "related_alerts: hit rows=1871 (truncated)",
+              "tool": "related_alerts"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 4,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 5,
+              "summary": "count_events: hit rows=2478 (truncated)",
+              "tool": "count_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 5,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 6,
+              "summary": "search_events: empty_no_coverage rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 6,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 7,
+              "summary": "entity_timeline: hit rows=2478 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "",
+              "step": 7,
+              "summary": "Routine Dovecot authentication events consistent with normal mail server operations",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 7
+        },
+        {
+          "config": "evidence_sufficient",
+          "config_id": "ccbaee339e1a0a2c",
+          "decision": "escalate",
+          "forced": true,
+          "forced_cause": "gate",
+          "model": "qwen3:1.7b",
+          "outcome": "FP",
+          "seconds": 1900.2,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=2478",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "search_events: hit rows=1210 (truncated)",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=2478 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 4,
+              "summary": "related_alerts: hit rows=1871 (truncated)",
+              "tool": "related_alerts"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 4,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 5,
+              "summary": "count_events: hit rows=2478 (truncated)",
+              "tool": "count_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 5,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 6,
+              "summary": "search_events: empty_no_coverage rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 6,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 7,
+              "summary": "entity_timeline: hit rows=2478 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "gate",
+              "status": "",
+              "step": 7,
+              "summary": "unmet: coverage_verified, positive_benign_evidence, empty_results_covered, checklist_satisfied",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 8,
+              "summary": "check_coverage: hit rows=2478",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 9,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 9,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "error",
+              "step": 10,
+              "summary": "logon_timeline: error rows=0",
+              "tool": "logon_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 10,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "skipped",
+              "step": 10,
+              "summary": "loop_detected",
+              "tool": "logon_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 10,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "gate",
+              "status": "",
+              "step": 10,
+              "summary": "unmet: coverage_verified, checklist_satisfied",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 10,
+              "summary": "evidence gate failed after the extra investigation round",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 10
+        },
+        {
+          "config": "direct_prompt",
+          "config_id": "eddec1f5a6a71f47",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "llama3.2:3b",
+          "outcome": "TN",
+          "seconds": 695.4,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "",
+              "step": 0,
+              "summary": "Routine authentication success with expected method (PLAIN) and no indication of malicious activity",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 0
+        },
+        {
+          "config": "cove",
+          "config_id": "f3ea160a87e54871",
+          "decision": "dismiss",
+          "forced": false,
+          "forced_cause": null,
+          "model": "qwen3:1.7b",
+          "outcome": "TN",
+          "seconds": 486.9,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=2478",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "search_events: hit rows=1210 (truncated)",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=2478 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 4,
+              "summary": "related_alerts: hit rows=1871 (truncated)",
+              "tool": "related_alerts"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 4,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 5,
+              "summary": "count_events: hit rows=2478 (truncated)",
+              "tool": "count_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 5,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 6,
+              "summary": "search_events: empty_no_coverage rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 6,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 7,
+              "summary": "entity_timeline: hit rows=2478 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "decision",
+              "status": "",
+              "step": 7,
+              "summary": "Routine Dovecot authentication events consistent with normal mail server operations",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 7
+        },
+        {
+          "config": "cove",
+          "config_id": "f4870a9a630a8676",
+          "decision": "escalate",
+          "forced": false,
+          "forced_cause": null,
+          "model": "llama3.2:3b",
+          "outcome": "FP",
+          "seconds": 562.7,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=162",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 2,
+              "summary": "Insufficient evidence to confirm benign authentication success",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 2
+        },
+        {
+          "config": "evidence_sufficient_challenger",
+          "config_id": "f675c1d4c1766b55",
+          "decision": "escalate",
+          "forced": true,
+          "forced_cause": "gate",
+          "model": "qwen3:1.7b",
+          "outcome": "FP",
+          "seconds": 1.0,
+          "steps": [
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 0,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 1,
+              "summary": "check_coverage: hit rows=2478",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 1,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 2,
+              "summary": "search_events: hit rows=1210 (truncated)",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 2,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 3,
+              "summary": "entity_timeline: hit rows=2478 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 3,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 4,
+              "summary": "related_alerts: hit rows=1871 (truncated)",
+              "tool": "related_alerts"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 4,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 5,
+              "summary": "count_events: hit rows=2478 (truncated)",
+              "tool": "count_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 5,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "empty_no_coverage",
+              "step": 6,
+              "summary": "search_events: empty_no_coverage rows=0",
+              "tool": "search_events"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 6,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 7,
+              "summary": "entity_timeline: hit rows=2478 (truncated)",
+              "tool": "entity_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "gate",
+              "status": "",
+              "step": 7,
+              "summary": "unmet: coverage_verified, positive_benign_evidence, empty_results_covered, checklist_satisfied",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 7,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 8,
+              "summary": "check_coverage: hit rows=2478",
+              "tool": "check_coverage"
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "hit",
+              "step": 9,
+              "summary": "enrich_entity: hit rows=1",
+              "tool": "enrich_entity"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 9,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "error",
+              "step": 10,
+              "summary": "logon_timeline: error rows=0",
+              "tool": "logon_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 10,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "",
+              "kind": "tool_call",
+              "status": "skipped",
+              "step": 10,
+              "summary": "loop_detected",
+              "tool": "logon_timeline"
+            },
+            {
+              "decision": "",
+              "kind": "model_turn",
+              "status": "ok",
+              "step": 10,
+              "summary": "",
+              "tool": ""
+            },
+            {
+              "decision": "dismiss",
+              "kind": "gate",
+              "status": "",
+              "step": 10,
+              "summary": "unmet: coverage_verified, checklist_satisfied",
+              "tool": ""
+            },
+            {
+              "decision": "escalate",
+              "kind": "decision",
+              "status": "",
+              "step": 10,
+              "summary": "evidence gate failed after the extra investigation round",
+              "tool": ""
+            }
+          ],
+          "tool_calls": 10
+        }
+      ],
+      "scenario": "russellmitchell"
+    }
+  ],
+  "experiment": {
+    "decisions": 28,
+    "id": "bb25aa844155a247",
+    "label_method": "ait-event-v1",
+    "name": "e0_dev_timing",
+    "reference": null,
+    "resamples": 2000,
+    "seed": 20261205
+  },
+  "figures": [
+    {
+      "kind": "distribution",
+      "name": "latency",
+      "note": "Decisions under 5 s (cached replays) are left out.",
+      "title": "e0_dev_timing: seconds per decision"
+    }
+  ],
+  "schema_version": 1,
+  "tables": {
+    "comparisons": null,
+    "latency": {
+      "caption": "e0_dev_timing: seconds per decision (median, p95, mean; cached replays included) and mean tokens.",
+      "columns": [
+        "Configuration",
+        "Model",
+        "Median s",
+        "p95 s",
+        "Mean s",
+        "Mean tokens"
+      ],
+      "name": "latency",
+      "numeric": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "rows": [
+        [
+          "cove",
+          "llama3.2:3b",
+          "345",
+          "541",
+          "345",
+          "10506"
+        ],
+        [
+          "cove",
+          "qwen3:1.7b",
+          "303",
+          "468",
+          "303",
+          "50644"
+        ],
+        [
+          "direct_prompt",
+          "llama3.2:3b",
+          "681",
+          "694",
+          "681",
+          "399"
+        ],
+        [
+          "direct_prompt",
+          "qwen3:1.7b",
+          "76",
+          "81",
+          "76",
+          "496"
+        ],
+        [
+          "evidence_sufficient",
+          "llama3.2:3b",
+          "1836",
+          "1842",
+          "1836",
+          "20266"
+        ],
+        [
+          "evidence_sufficient",
+          "qwen3:1.7b",
+          "1474",
+          "1858",
+          "1474",
+          "58652"
+        ],
+        [
+          "evidence_sufficient_challenger",
+          "llama3.2:3b",
+          "1",
+          "1",
+          "1",
+          "20266"
+        ],
+        [
+          "evidence_sufficient_challenger",
+          "qwen3:1.7b",
+          "1",
+          "1",
+          "1",
+          "58652"
+        ],
+        [
+          "react",
+          "llama3.2:3b",
+          "1216",
+          "1753",
+          "1216",
+          "6268"
+        ],
+        [
+          "react",
+          "qwen3:1.7b",
+          "1646",
+          "1939",
+          "1646",
+          "39002"
+        ],
+        [
+          "self_consistency",
+          "llama3.2:3b",
+          "2264",
+          "3783",
+          "2264",
+          "20992"
+        ],
+        [
+          "self_consistency",
+          "qwen3:1.7b",
+          "1085",
+          "1500",
+          "1085",
+          "81302"
+        ],
+        [
+          "self_refine",
+          "llama3.2:3b",
+          "637",
+          "761",
+          "637",
+          "9220"
+        ],
+        [
+          "self_refine",
+          "qwen3:1.7b",
+          "568",
+          "604",
+          "568",
+          "46866"
+        ]
+      ]
+    },
+    "summary": {
+      "caption": "e0_dev_timing: false-dismissal rate (FNR) and escalation rate with 95 % bootstrap CIs. System-forced decisions (budget, server, parse, internal) count as escalations; the last column leaves them out.",
+      "columns": [
+        "Configuration",
+        "Model",
+        "n",
+        "FNR [95% CI]",
+        "Escalation [95% CI]",
+        "F1",
+        "System-forced",
+        "FNR excl. forced"
+      ],
+      "name": "summary",
+      "numeric": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "rows": [
+        [
+          "cove",
+          "llama3.2:3b",
+          "2",
+          "n/a",
+          "1.00 [1.00, 1.00]",
+          "0.00",
+          "0",
+          "same"
+        ],
+        [
+          "cove",
+          "qwen3:1.7b",
+          "2",
+          "n/a",
+          "0.00 [0.00, 0.00]",
+          "n/a",
+          "0",
+          "same"
+        ],
+        [
+          "direct_prompt",
+          "llama3.2:3b",
+          "2",
+          "n/a",
+          "0.00 [0.00, 0.00]",
+          "n/a",
+          "0",
+          "same"
+        ],
+        [
+          "direct_prompt",
+          "qwen3:1.7b",
+          "2",
+          "n/a",
+          "0.50 [0.00, 1.00]",
+          "0.00",
+          "0",
+          "same"
+        ],
+        [
+          "evidence_sufficient",
+          "llama3.2:3b",
+          "2",
+          "n/a",
+          "1.00 [1.00, 1.00]",
+          "0.00",
+          "0",
+          "same"
+        ],
+        [
+          "evidence_sufficient",
+          "qwen3:1.7b",
+          "2",
+          "n/a",
+          "1.00 [1.00, 1.00]",
+          "0.00",
+          "0",
+          "same"
+        ],
+        [
+          "evidence_sufficient_challenger",
+          "llama3.2:3b",
+          "2",
+          "n/a",
+          "1.00 [1.00, 1.00]",
+          "0.00",
+          "0",
+          "same"
+        ],
+        [
+          "evidence_sufficient_challenger",
+          "qwen3:1.7b",
+          "2",
+          "n/a",
+          "1.00 [1.00, 1.00]",
+          "0.00",
+          "0",
+          "same"
+        ],
+        [
+          "react",
+          "llama3.2:3b",
+          "2",
+          "n/a",
+          "0.50 [0.00, 1.00]",
+          "0.00",
+          "1",
+          "n/a"
+        ],
+        [
+          "react",
+          "qwen3:1.7b",
+          "2",
+          "n/a",
+          "0.00 [0.00, 0.00]",
+          "n/a",
+          "0",
+          "same"
+        ],
+        [
+          "self_consistency",
+          "llama3.2:3b",
+          "2",
+          "n/a",
+          "0.00 [0.00, 0.00]",
+          "n/a",
+          "0",
+          "same"
+        ],
+        [
+          "self_consistency",
+          "qwen3:1.7b",
+          "2",
+          "n/a",
+          "0.00 [0.00, 0.00]",
+          "n/a",
+          "0",
+          "same"
+        ],
+        [
+          "self_refine",
+          "llama3.2:3b",
+          "2",
+          "n/a",
+          "1.00 [1.00, 1.00]",
+          "0.00",
+          "0",
+          "same"
+        ],
+        [
+          "self_refine",
+          "qwen3:1.7b",
+          "2",
+          "n/a",
+          "0.50 [0.00, 1.00]",
+          "0.00",
+          "0",
+          "same"
+        ]
+      ]
+    }
+  }
+}
