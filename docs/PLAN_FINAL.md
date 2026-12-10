@@ -1,6 +1,7 @@
 # Final build plan: fixes, reporting, dashboard, release v0.9.0
 
-Status: in progress (started 2026-12-09). The test split stays untouched until the owner
+Status: complete except the model runs of Steps 5 ("after" numbers), 6 and 9, which are
+blocked on memory (2026-12-10; see `docs/STATUS.md`). Started 2026-12-09. The test split stays untouched until the owner
 approves `docs/preregistration.md` in chat (Step 11, the one human gate).
 
 ## Step 0 findings (verified 2026-12-09)

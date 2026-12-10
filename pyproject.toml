@@ -1,6 +1,6 @@
 [project]
 name = "triagebench"
-version = "0.1.0"
+version = "0.9.0"
 description = "Can a small, local, open-weight LLM agent triage SOC alerts without silently dismissing real attacks?"
 readme = "README.md"
 license = "Apache-2.0"

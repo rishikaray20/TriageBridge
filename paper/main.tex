@@ -1,0 +1,121 @@
+% TriageBench-Local paper scaffold (final build, Step 10).
+% Structure, methods text drawn from the docs, and generated tables/figures only.
+% Every number comes from results/ (tb report build); never type a number by hand.
+% TODO-VERIFY marks claims or references that still need a source.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage[numbers]{natbib}
+
+\graphicspath{{../results/}}
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+\newcommand{\todoverify}[1]{\textbf{[TODO-VERIFY: #1]}}
+
+\title{Can Small Local LLM Agents Triage SOC Alerts Without Silently Dismissing Attacks?
+  \\ \large An Evidence-Sufficiency Gate and the TriageBench-Local Benchmark}
+\author{\todo{authors and affiliations}}
+\date{\todo{date}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\todo{Write after the pre-registered test run. No headline result exists yet: hypotheses
+H1--H4 are untested on the test split. State the question, the gate, the benchmark, the
+test-split FNR and escalation results with CIs, and the limitations.}
+\end{abstract}
+
+\section{Introduction}
+Security operations centres receive more alerts than analysts can investigate. A triage
+assistant that closes alerts saves work, but a \emph{false dismissal} of an attack is the
+costly error. We ask whether small open-weight models (1.7--3B parameters) running on one
+laptop can support triage without silently dismissing attacks, and whether a deterministic
+\emph{evidence-sufficiency gate} before every DISMISS helps more than LLM self-reflection.
+The system is decision support for analysts, never autonomous alert closure.
+
+Contributions: \todo{finalise after results}
+(1) TriageBench-Local, an open, zero-cost benchmark over AIT-LDSv2 telemetry and AIT-ADS
+alerts~\cite{landauer2023maintainable,landauer2024ads} with isolated ground truth and frozen
+scenario splits; (2) a negative-evidence rule in the domain model: an empty telemetry search
+cannot exist without a coverage report; (3) a pre-registered comparison of the gate with
+ReAct~\cite{yao2022react}, Self-Refine~\cite{madaan2023selfrefine},
+Chain-of-Verification~\cite{dhuliawala2023cove} and
+self-consistency~\cite{wang2022selfconsistency}.
+
+\section{Related work}
+\todoverify{LLM agents for alert triage and SOC automation; evidence and abstention in LLM
+agents; log-based intrusion-detection benchmarks. No reference has been read yet; add only
+read sources (docs/notes/paper_sources.md).}
+
+\section{Benchmark}
+\subsection{Data}
+Telemetry: AIT Log Data Set V2.1~\cite{aitldsv2,landauer2021haveit}, ingested into a local
+OpenSearch SIEM. Alerts: the AIT Alert Data Set~\cite{aitads} (Wazuh, Suricata via Wazuh,
+AMiner). Ground truth: per-alert labels (method \texttt{ait-event-v1}; \texttt{ait-time-v1}
+as a sensitivity analysis), stored outside the SIEM; import contracts and leakage tests
+prove that no agent, tool or prompt can read them.
+\todo{Dataset statistics: generate from docs/data\_report.md.}
+
+\subsection{Splits}
+Scenarios are split into dev and test and frozen (manifest with SHA-256). All prompt,
+checklist and threshold tuning used dev scenarios only. Test scenarios: shaw, wardbeck,
+wheeler, wilson.
+
+\section{System}
+\subsection{Tools and the negative-evidence rule}
+Eight read-only tools query only a time horizon around the alert (24\,h back, 1\,h ahead).
+Each result has a status: hit, \emph{empty with verified coverage}, \emph{empty without
+coverage}, or error. Only the first kind of empty result is evidence of absence.
+
+\subsection{Strategies}
+Direct prompt, ReAct, self-consistency, Self-Refine, CoVe, and
+\texttt{evidence\_sufficient}: ReAct followed by a deterministic gate that checks coverage,
+positive benign evidence, covered empty results and a rule-group checklist before a DISMISS
+is accepted; unmet requirements return to the model once, then force ESCALATE. A
+separate-context challenger reviews gated dismissals. Classical baselines: escalate-all,
+severity threshold and LightGBM. Models: llama3.2:3b~\cite{grattafiori2024llama3} and
+qwen3:1.7b~\cite{yang2025qwen3} via Ollama, temperature 0.
+
+\subsection{Failures are data}
+Invalid JSON (one repair), unknown tools, invalid arguments, timeouts and budget exhaustion
+end in a forced ESCALATE with a recorded cause; every step is in a hash-chained ledger.
+Untrusted alert and telemetry text is delimited and neutralised in prompts.
+
+\section{Evaluation protocol}
+Pre-registered before any test alert was triaged (\texttt{docs/preregistration.md}).
+Primary metric: false-negative rate on attack alerts. Confirmatory tests: exact two-sided
+McNemar~\cite{mcnemar1947} on paired alerts with Holm correction
+\todoverify{Holm 1979}; 95\,\% percentile bootstrap CIs \todoverify{Efron 1979}, 10{,}000
+resamples, seed 20261205, plus a scenario-clustered bootstrap.
+
+\section{Results}
+\subsection{Development split (exploratory)}
+Classical baselines on 100 dev alerts:
+\input{../results/781ad935ec3a7daf/report/tables.tex}
+
+\subsection{Test split (confirmatory)}
+\todo{Pending owner approval of the pre-registration and the test run. Insert
+results/<test experiment>/report/tables.tex and the trade-off figure here.}
+
+\subsection{Ablations and cost}
+\todo{E3 ablations and E5 cost/latency (dev, exploratory) once run.}
+
+\section{Limitations}
+One dataset family (Linux and web servers, simulated attacks); small models on CPU; small
+test sample (pre-registered size); label methods differ (sensitivity analysis). A second
+dataset (OTRF Security-Datasets with SigmaHQ rules) is designed but not built
+(\texttt{docs/notes/e6\_mordor\_sigma.md}).
+
+\section{Ethics and availability}
+Zero cost and local: no data leaves the machine. Code under Apache-2.0; datasets are not
+redistributed and keep their licences. \todo{Zenodo DOI of the release.}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

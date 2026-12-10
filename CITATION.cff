@@ -4,8 +4,8 @@ message: >-
   datasets as described in docs/datasets.md.
 title: "TriageBench-Local: evidence-gated SOC alert triage with small local LLM agents"
 type: software
-version: 0.1.0
-date-released: "2026-12-02"
+version: 0.9.0
+date-released: "2026-12-10"
 license: Apache-2.0
 authors:
   - name: "TriageBench-Local contributors"

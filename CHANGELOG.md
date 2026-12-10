@@ -1,9 +1,45 @@
 # Changelog
 
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-No release has been tagged yet.
 
 ## [Unreleased]
+
+## [0.9.0] - 2026-12-10
+
+Final build. The test split is untouched; the pre-registration awaits approval.
+
+### Added
+
+- `tb env doctor` and a runner refusal below 2.5 GB usable memory (ADR 0024).
+- Cache-aware estimates, alert-major run order, and system-forced decisions reported
+  separately from model decisions (ADR 0021).
+- Prompts v3: alert and tool text inside delimited, neutralised untrusted-data blocks;
+  report escaping for Markdown and LaTeX; ledger reads confined to the runs directory
+  (ADR 0025).
+- Images pinned by digest and run as non-root; detect-secrets, pip-audit and npm audit in
+  the gates and CI.
+- `tb report build`: Markdown and booktabs tables, colour-blind-safe PDF/PNG figures from
+  a section registry (ADR 0026).
+- Read-only dashboard (FastAPI and React), `docker compose --profile demo up` (ADR 0027).
+- `tb experiment test-sample --confirm-test`: write-once stratified test sample.
+- Specs `e0r_dev_retiming` (re-timing) and `t1_confirmatory` (pre-registered test run).
+- `scripts/latency_profile.py` and `docs/notes/performance.md`.
+- `scripts/run_detached.ps1` for detached, resumable runs.
+- Paper scaffold (`paper/`), blog draft, release notes, quality report, E6 design note.
+
+### Changed
+
+- Deterministic `enrich_entity` status; explicit, recorded argument repair (ADR 0022).
+- Checklist v2: the three gate defects found in the diagnosis are fixed, and no
+  requirement is loosened (ADR 0023).
+- E3 ablations run on 10 dev alerts, not 20.
+- `config/reports.yaml` version 2: entries for e0r and e3; existing entries unchanged.
+- OpenSearch starts only with the `lab` or `dashboards` profile, or when named.
+
+### Removed
+
+- Unused `OpenSearchGateway.delete_index` and the `JsonSchema` alias (dead code).
+
 
 ### Phase 3 (in progress, stopped at stop point 1)
 
