@@ -32,9 +32,11 @@ tb = "triagebench.interfaces.cli.app:main"
 
 [dependency-groups]
 dev = [
+    "detect-secrets>=1.5.0",
     "hypothesis==6.155.7",
     "import-linter>=2.17",
     "mypy>=2.4.1",
+    "pip-audit>=2.10.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",

@@ -35,6 +35,7 @@ from triagebench.domain.ground_truth import GroundTruthLabel
 from triagebench.domain.ledger import EntryKind, LedgerEntry
 from triagebench.domain.query import QueryStatus
 from triagebench.domain.triage import TriageDecision
+from triagebench.evaluation.escape import markdown_code, markdown_text
 from triagebench.evaluation.metrics import SYSTEM_FORCED_CAUSES
 from triagebench.ports.ledger import LedgerReader
 
@@ -169,14 +170,21 @@ class FalseDismissalAnalyzer:
 
 
 def _cell(text: str) -> str:
-    flat = " ".join(text.split()).replace("|", "\\|")
-    return flat if len(flat) <= _SUMMARY_LIMIT else flat[: _SUMMARY_LIMIT - 3] + "..."
+    """Untrusted text, cut to the summary limit, then escaped (ADR 0025)."""
+    flat = " ".join(text.split())
+    cut = flat if len(flat) <= _SUMMARY_LIMIT else flat[: _SUMMARY_LIMIT - 3] + "..."
+    return markdown_text(cut)
+
+
+def _code_cell(text: str) -> str:
+    return markdown_code(text, in_table=True) if text else ""
 
 
 def _excerpt_table(excerpt: Sequence[LedgerEntry]) -> list[str]:
     lines = ["| step | kind | tool | status | decision | summary |", "|---|---|---|---|---|---|"]
     lines.extend(
-        f"| {e.step} | {e.kind} | {_cell(e.tool)} | {_cell(e.status)} | {_cell(e.decision)} "
+        f"| {e.step} | {e.kind} | {_code_cell(e.tool)} | {_code_cell(e.status)} "
+        f"| {_cell(e.decision)} "
         f"| {_cell(e.summary or e.rationale)} |"
         for e in excerpt
     )
@@ -190,10 +198,10 @@ def _misread_lines(misread: Misread) -> list[str]:
     arguments = json.dumps(dict(entry.arguments), sort_keys=True, default=str)
     return [
         (
-            f"- misread tool result ({misread.rule}): step {entry.step} `{entry.tool}` "
-            f"status `{entry.status}`"
+            f"- misread tool result ({misread.rule}): step {entry.step} "
+            f"{markdown_code(entry.tool)} status {markdown_code(entry.status)}"
         ),
-        f"  - arguments: `{_cell(arguments)}`",
+        f"  - arguments: {markdown_code(arguments)}",
         f"  - result: {_cell(entry.summary)}",
     ]
 
@@ -202,20 +210,24 @@ def _item_lines(number: int, item: FalseDismissal) -> list[str]:
     record = item.record
     decision = _last(item.excerpt, EntryKind.DECISION)
     lines = [
-        f"## {number}. `{record.alert_id}` ({record.scenario_id})",
+        f"## {number}. {markdown_code(record.alert_id)} ({_cell(record.scenario_id)})",
         "",
         (
-            f"- configuration: {record.config_label} (`{record.config_id}`), "
-            f"model {record.model}, attempt {record.attempt}"
+            f"- configuration: {_cell(record.config_label)} "
+            f"({markdown_code(record.config_id)}), "
+            f"model {_cell(record.model)}, attempt {record.attempt}"
         ),
-        f"- attack step (label): {item.attack_step or 'n/a'}",
-        f"- ledger: `{record.ledger_path or 'n/a'}`, run `{record.run_id or 'n/a'}`",
-        f"- gate: {item.gate}",
+        f"- attack step (label): {_cell(item.attack_step or 'n/a')}",
+        (
+            f"- ledger: {markdown_code(record.ledger_path or 'n/a')}, "
+            f"run {markdown_code(record.run_id or 'n/a')}"
+        ),
+        f"- gate: {_cell(item.gate)}",
         *_misread_lines(item.misread),
         f"- rationale: {_cell(decision.rationale) if decision else 'n/a'}",
     ]
     if item.ledger_problem:
-        lines.append(f"- ledger problem: {item.ledger_problem}")
+        lines.append(f"- ledger problem: {_cell(item.ledger_problem)}")
     if item.excerpt:
         lines.extend(["", *_excerpt_table(item.excerpt)])
     return [*lines, ""]

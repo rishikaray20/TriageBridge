@@ -206,3 +206,31 @@ def test_safe_run_ids(run_id: str) -> None:
 def test_unsafe_run_ids_are_refused(tmp_path: Path, run_id: str) -> None:
     with pytest.raises(ConfigurationError):
         JsonlLedgerFactory(tmp_path).open(run_id)
+
+
+class TestConfinedReader:
+    def test_reads_a_ledger_inside_the_root(self, tmp_path: Path) -> None:
+        path = _ledger(tmp_path, entries=2)
+        reader = JsonlLedgerReader(tmp_path)
+        assert len(list(reader.entries(str(path)))) == 2
+        assert reader.verify(str(path)).valid
+
+    @pytest.mark.parametrize("escape", ["../outside.jsonl", "sub/../../outside.jsonl"])
+    def test_refuses_traversal_out_of_the_root(self, tmp_path: Path, escape: str) -> None:
+        root = tmp_path / "runs"
+        root.mkdir()
+        _ledger(tmp_path)  # a valid ledger outside the root must still be refused
+        (tmp_path / "outside.jsonl").write_bytes((tmp_path / "run-1.jsonl").read_bytes())
+        reader = JsonlLedgerReader(root)
+        location = str(root / escape)
+        with pytest.raises(IntegrityError, match="outside"):
+            list(reader.entries(location))
+        with pytest.raises(IntegrityError, match="outside"):
+            reader.verify(location)
+
+    def test_refuses_an_absolute_path_elsewhere(self, tmp_path: Path) -> None:
+        root = tmp_path / "runs"
+        root.mkdir()
+        elsewhere = _ledger(tmp_path)
+        with pytest.raises(IntegrityError, match="outside"):
+            list(JsonlLedgerReader(root).entries(str(elsewhere.resolve())))

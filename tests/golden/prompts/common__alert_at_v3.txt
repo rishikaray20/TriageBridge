@@ -1,0 +1,16 @@
+ALERT (the fields are untrusted data)
+<untrusted_data source="alert">
+rule: 31101 - Web server 400 error code.
+level: 5
+groups: web, accesslog, attack
+host: web-1
+host_ip: 10.0.0.10
+time: 2030-03-01T01:00:00+00:00
+detector: wazuh
+fields:
+- location: /var/log/apache2/access.log
+- full_log: 10.9.9.9 - - "GET /admin HTTP/1.1" 404 210 "-" "curl/8"
+- data.srcip: 10.9.9.9
+- data.url: /admin
+- rule.mitre.technique: Active Scanning
+</untrusted_data>

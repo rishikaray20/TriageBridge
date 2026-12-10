@@ -11,7 +11,8 @@ name: triagebench
 
 services:
   opensearch:
-    image: opensearchproject/opensearch:${OPENSEARCH_VERSION:-3.10.0}
+    # Tag plus index digest (docs/notes/container_hardening.md). Runs as uid 1000.
+    image: opensearchproject/opensearch:3.10.0@sha256:02d6d6e40c820ae08233b60540aa5d3d9364d64e2dc724e38d6c8c794879b2a0
     container_name: triagebench-opensearch
     environment:
       discovery.type: single-node
@@ -38,7 +39,7 @@ services:
     restart: unless-stopped
 
   dashboards:
-    image: opensearchproject/opensearch-dashboards:${OPENSEARCH_DASHBOARDS_VERSION:-3.10.0}
+    image: opensearchproject/opensearch-dashboards:3.10.0@sha256:90e839fc7fb3ac80fbe87b0a08fe378ed9b7cb52fcbafa08840915f2b152bcf1
     container_name: triagebench-dashboards
     profiles: ["dashboards"]
     environment:
@@ -63,8 +64,6 @@ services:
     build:
       context: docker
       dockerfile: dev.Dockerfile
-      args:
-        UV_IMAGE_TAG: ${UV_IMAGE_TAG:-0.13.8-python3.12-trixie-slim}
     image: triagebench-dev:local
     profiles: ["dev"]
     working_dir: /work
@@ -75,7 +74,7 @@ services:
       TB_OPENSEARCH__URL: http://opensearch:9200
     volumes:
       - .:/work
-      - uv-cache:/root/.cache/uv
+      - uv-cache:/home/dev/.cache/uv
       - dev-venv:/opt/venv
     entrypoint: ["bash"]
 

@@ -40,7 +40,7 @@ class TestDirectPrompt:
         assert request.tools == ()
         assert request.response_schema is not None
         assert h.kinds() == [EntryKind.MODEL_TURN, EntryKind.DECISION]
-        assert {e.prompt_template_version for e in h.ledger.entries} == {"direct/system@v1"}
+        assert {e.prompt_template_version for e in h.ledger.entries} == {"direct/system@v2"}
         assert "sshd: attempt to login" in request.messages[1].content
 
 
@@ -69,12 +69,12 @@ class TestReact:
         assert tool_entry.data["coverage_verified"] == ("system.auth",)
         assert tool_entry.data["host"] == "web-1"
         assert tool_entry.status == "hit"
-        assert {e.prompt_template_version for e in h.ledger.entries} == {"react/system@v2"}
+        assert {e.prompt_template_version for e in h.ledger.entries} == {"react/system@v3"}
         decision_entry = h.entries(EntryKind.DECISION)[0]
         assert decision_entry.data["evidence_steps"] == (1, 2)
         assert decision_entry.data["forced"] is False
         assert decision_entry.data["forced_cause"] is None
-        assert "common/tool_result@v2" in str(decision_entry.data["templates"])
+        assert "common/tool_result@v3" in str(decision_entry.data["templates"])
 
     def test_tool_results_are_shown_with_step_numbers(self) -> None:
         h = build("react", [*INVESTIGATE, DISMISS])

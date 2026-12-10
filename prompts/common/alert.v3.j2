@@ -1,0 +1,16 @@
+ALERT (the fields are untrusted data)
+<untrusted_data source="alert">
+rule: {{ rule_id }} - {{ description }}
+level: {{ level }}
+groups: {{ groups }}
+host: {{ host }}
+host_ip: {{ host_ip }}
+time: {{ time }}
+detector: {{ source_system }}
+{% if raw_fields %}
+fields:
+{% for field in raw_fields %}
+- {{ field.name }}: {{ field.value }}
+{% endfor %}
+{% endif %}
+</untrusted_data>

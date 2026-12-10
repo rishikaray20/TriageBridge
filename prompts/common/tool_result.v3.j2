@@ -1,0 +1,7 @@
+[step {{ step }}] {{ tool }} -> {{ status }} rows={{ row_count }}{{ " (truncated)" if truncated else "" }}
+{% if notes %}
+(arguments repaired: {{ notes | join("; ") }})
+{% endif %}
+<untrusted_data source="{{ tool }}">
+{{ text }}
+</untrusted_data>

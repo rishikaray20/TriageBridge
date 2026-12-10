@@ -16,6 +16,7 @@ from enum import StrEnum
 
 from triagebench.application.strategies.prompting import render
 from triagebench.application.strategies.session import TriageSession
+from triagebench.application.strategies.untrusted import FIELD_TOKENS, TOOL_TOKENS, neutralize
 from triagebench.application.strategies.views import FULL_VIEW, ResultView
 from triagebench.application.tools.registry import ToolRegistry
 from triagebench.domain.frozen import thaw
@@ -130,8 +131,8 @@ class ToolLoopRunner:
                 "status": shown.status,
                 "row_count": result.row_count,
                 "truncated": result.truncated,
-                "text": shown.text,
-                "notes": list(result.coercions),
+                "text": neutralize(shown.text, TOOL_TOKENS),
+                "notes": [neutralize(note, FIELD_TOKENS) for note in result.coercions],
             },
         )
         state.history.append(ChatMessage.tool(call.name, text, call.call_id))

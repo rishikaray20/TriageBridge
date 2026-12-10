@@ -1,0 +1,4 @@
+[step 1] search_events -> empty_with_coverage rows=0
+<untrusted_data source="search_events">
+no events
+</untrusted_data>

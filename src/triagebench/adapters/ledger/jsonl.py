@@ -120,16 +120,25 @@ def _scan(path: Path) -> _Scan:
 
 
 class JsonlLedgerReader:
-    """`LedgerReader` for JSONL ledger files (the location is the file path)."""
+    """`LedgerReader` for JSONL ledger files (the location is the file path).
+
+    With a `root`, every location must resolve inside it: ledger paths that come from the
+    results store are data, and a stored `../../secret` must not be read (ADR 0025).
+    """
+
+    def __init__(self, root: Path | None = None) -> None:
+        """Read any path, or with `root` only paths that resolve inside `root`."""
+        self._root = root.resolve() if root is not None else None
 
     def entries(self, location: str) -> Iterator[LedgerEntry]:
         """Yield the stored entries in file order (without checking the chain).
 
         Raises:
             NotFoundError: If the file does not exist.
-            IntegrityError: If a line cannot be parsed (the message names the line).
+            IntegrityError: If a line cannot be parsed (the message names the line), or
+                the location lies outside the root.
         """
-        lines, _ = _split_lines(_read(Path(location)))
+        lines, _ = _split_lines(_read(self._confine(location)))
         for number, line in enumerate(lines, start=1):
             try:
                 yield decode_entry(line)
@@ -142,8 +151,19 @@ class JsonlLedgerReader:
 
         Raises:
             NotFoundError: If the file does not exist.
+            IntegrityError: If the location lies outside the root.
         """
-        return _scan(Path(location)).verification
+        return _scan(self._confine(location)).verification
+
+    def _confine(self, location: str) -> Path:
+        path = Path(location)
+        if self._root is None:
+            return path
+        resolved = path.resolve()
+        if not resolved.is_relative_to(self._root):
+            msg = f"ledger path {location!r} is outside {self._root}"
+            raise IntegrityError(msg)
+        return resolved
 
 
 class JsonlLedgerWriter:

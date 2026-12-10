@@ -38,7 +38,7 @@ class TestGateFlow:
         assert gate.data["checklist_version"] == 1
         assert gate.data["matched_groups"] == ("sshd",)
         assert gate.data["required_sources"] == ("system.auth",)
-        assert gate.prompt_template_version == "react/system@v2"
+        assert gate.prompt_template_version == "react/system@v3"
 
     def test_failed_gate_gets_one_extra_round_then_passes(self) -> None:
         script: list[Step] = ["looks fine", WEAK_DISMISS, *GOOD, GOOD_DISMISS]
@@ -121,7 +121,7 @@ class TestChallenger:
         (challenge,) = h.entries(EntryKind.CHALLENGE)
         assert challenge.decision == "dismiss"
         assert challenge.data["overrode"] is False
-        assert challenge.data["template"] == "challenger/system@v1"
+        assert challenge.data["template"] == "challenger/system@v2"
 
     def test_disagreement_overrides_the_dismissal(self) -> None:
         h = build(

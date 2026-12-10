@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
+from triagebench.application.strategies.untrusted import FIELD_TOKENS, neutralize
 from triagebench.domain.alert import Alert
 
 SAFE_RAW_FIELDS: tuple[str, ...] = (
@@ -67,7 +68,7 @@ def _lookup(raw: Mapping[str, object], path: str) -> object | None:
 
 def _text(value: object) -> str:
     items = value if isinstance(value, tuple | list) else (value,)
-    text = " ".join(", ".join(str(item) for item in items).split())
+    text = " ".join(neutralize(", ".join(str(item) for item in items), FIELD_TOKENS).split())
     return text if len(text) <= MAX_VALUE_CHARS else text[: MAX_VALUE_CHARS - 3] + "..."
 
 
@@ -90,10 +91,10 @@ def alert_variables(alert: Alert) -> dict[str, object]:
     """Template variables describing the alert (no ids, scenario or provenance)."""
     return {
         "rule_id": alert.rule_id,
-        "description": alert.rule_description,
+        "description": _text(alert.rule_description),
         "level": "unknown" if alert.severity_level is None else str(alert.severity_level),
-        "groups": ", ".join(alert.rule_groups) or "none",
-        "host": alert.host.name,
+        "groups": _text(", ".join(alert.rule_groups)) or "none",
+        "host": _text(alert.host.name),
         "host_ip": str(alert.host.ip) if alert.host.ip else "unknown",
         "time": alert.timestamp.isoformat(),
         "source_system": str(alert.source_system),

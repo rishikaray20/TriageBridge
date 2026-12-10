@@ -201,7 +201,8 @@ def test_render_is_deterministic_markdown() -> None:
     assert "3 attack alert(s) dismissed" in text
     assert "## 2. `x1` (lab)" in text
     assert "step 2 `search_logs` status `empty_no_coverage`" in text
-    assert "search_logs \\| result" in text  # pipes in cells are escaped
+    assert r"search\_logs \| result" in text  # untrusted cells are escaped (ADR 0025)
+    assert "| 2 | tool_call | `search_logs` | `empty_no_coverage` |" in text
     assert "- misread tool result: none (no tool step recorded)" in text
     assert "- ledger problem: the record has no ledger path" in text
     assert "| step | kind | tool | status | decision | summary |" in text
@@ -232,3 +233,17 @@ def test_forced_attack_escalations_are_flagged() -> None:
     assert "## Forced decisions on attacks" in text
     assert "| a1 | react | m-small | budget |" in text
     assert "## Forced decisions" not in render_false_dismissals("t", ())
+
+
+def test_attacker_text_in_the_ledger_renders_as_text() -> None:
+    hostile = "[x](http://evil) <img src=x onerror=alert(1)> | `"
+    entry = replace(_entry("h", EntryKind.TOOL_CALL, 1, tool="t", status="hit"), summary=hostile)
+    store = InMemoryLedgerStore()
+    store.open("run-1").append(entry)
+    items = FalseDismissalAnalyzer(store).analyse(
+        [(record("h`id", escalate=False), label("h`id", attack=True))]
+    )
+    text = render_false_dismissals("t", items)
+    assert "<img" not in text
+    assert "](http" not in text
+    assert "## 1. ``h`id``" in text

@@ -33,6 +33,7 @@ from triagebench.application.strategies.session import (
     Verdict,
 )
 from triagebench.application.strategies.steps import InvestigationStep
+from triagebench.application.strategies.untrusted import FIELD_TOKENS, TOOL_TOKENS, neutralize
 from triagebench.application.strategies.views import FULL_VIEW, ResultView
 from triagebench.domain.frozen import thaw
 from triagebench.domain.ledger import EntryKind
@@ -41,6 +42,11 @@ from triagebench.domain.triage import ForcedCause, GateResult, TriageDecision
 from triagebench.ports.prompts import PromptRenderer, RenderedPrompt
 
 CHALLENGER_SYSTEM = "challenger/system"
+
+
+def _arguments(step: InvestigationStep) -> str:
+    text = json.dumps(thaw(step.arguments), sort_keys=True, default=str)
+    return neutralize(text, FIELD_TOKENS)
 
 
 def step_summaries(
@@ -54,14 +60,14 @@ def step_summaries(
     summaries: list[dict[str, object]] = []
     for step in steps:
         shown = view.show(step.result)
-        text = " ".join(shown.text.split())
+        text = " ".join(neutralize(shown.text, TOOL_TOKENS).split())
         if len(text) > max_chars:
             text = text[: max_chars - 3] + "..."
         summaries.append(
             {
                 "step": step.number,
                 "tool": step.tool,
-                "arguments": json.dumps(thaw(step.arguments), sort_keys=True, default=str),
+                "arguments": _arguments(step),
                 "status": shown.status,
                 "row_count": step.result.row_count,
                 "text": text,

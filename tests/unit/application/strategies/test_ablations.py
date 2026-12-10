@@ -196,7 +196,7 @@ class TestNegativeEvidenceRuleOff:
         assert "coverage" not in tool_message.content.lower()
         assert BLIND_EMPTY_TEXT in tool_message.content
         data = _decision_data(h)
-        assert "react/system_coverage_blind@v1" in str(data["templates"])
+        assert "react/system_coverage_blind@v2" in str(data["templates"])
         assert data["ablation"] == {
             "status_view": "coverage_blind",
             "tools": ALL_TOOLS,

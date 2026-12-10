@@ -520,7 +520,7 @@ class Container:
 
     def false_dismissal_analyzer(self) -> FalseDismissalAnalyzer:
         """Builds the false-dismissal error analysis from ledgers."""
-        return FalseDismissalAnalyzer(self.ledger_reader())
+        return FalseDismissalAnalyzer(JsonlLedgerReader(self._settings.paths.runs_dir))
 
 
 def _triage_run_id() -> str:
