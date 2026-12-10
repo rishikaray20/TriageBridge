@@ -211,3 +211,28 @@ def test_malformed_test_samples_are_integrity_errors(tmp_path: Path, content: st
 def test_unreadable_test_sample(tmp_path: Path) -> None:
     with pytest.raises(ExternalServiceError):
         FrozenAlertSets(StubGuard(), tmp_path).alert_ids(AlertSet.TEST_SAMPLE)
+
+
+def test_test_sample_is_written_once_and_read_back(tmp_path: Path) -> None:
+    path = tmp_path / "test_sample.json"
+    sets = FrozenAlertSets(StubGuard(), path)
+    document: dict[str, object] = {
+        "name": "test_sample_v1",
+        "seed": 1,
+        "method": "stratified",
+        "alerts": [{"scenario": "heldout", "alert_id": "t-1"}],
+    }
+    digest = sets.write_test_sample(document)
+    assert digest == hashlib.sha256(path.read_bytes()).hexdigest()
+    assert b"\r\n" not in path.read_bytes()
+    assert sets.alert_ids(AlertSet.TEST_SAMPLE) == (("heldout", "t-1"),)
+    with pytest.raises(IntegrityError, match="written once"):
+        sets.write_test_sample(document)
+
+
+def test_malformed_or_unwritable_test_sample_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(IntegrityError):
+        FrozenAlertSets(StubGuard(), tmp_path / "s.json").write_test_sample({"alerts": []})
+    good: dict[str, object] = {"alerts": [{"scenario": "s", "alert_id": "a"}]}
+    with pytest.raises(ExternalServiceError):
+        FrozenAlertSets(StubGuard(), tmp_path / "missing" / "s.json").write_test_sample(good)

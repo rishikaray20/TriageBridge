@@ -1,0 +1,28 @@
+# T1: the pre-registered confirmatory test run (docs/preregistration.md sections 3 to 6).
+# Runs only after the owner approves the pre-registration, on the test sample built by
+# `tb experiment test-sample --confirm-test`, with `tb experiment run --confirm-test`.
+# llama3.2:3b runs the six confirmatory configurations (H1, H2, H3); qwen3:1.7b runs
+# react and evidence_sufficient only (H1 replication). Fallback (section 6): delete the
+# qwen3:1.7b entries before the lock is written, never after.
+name: t1_confirmatory
+description: Pre-registered test run - evidence gate vs react and self-reflection (H1-H3)
+alert_set: test_sample
+models: [llama3.2:3b]
+seeds: [0]
+temperatures: [null]
+flags: {lenient_arguments: true}
+max_attempts: 2
+default_seconds_per_alert: 900
+configs:
+  - strategy: evidence_sufficient
+  - strategy: react
+  - strategy: self_refine
+  - strategy: cove
+  - strategy: self_consistency
+  - strategy: evidence_sufficient_challenger
+  - strategy: evidence_sufficient
+    label: evidence_sufficient-qwen3
+    models: [qwen3:1.7b]
+  - strategy: react
+    label: react-qwen3
+    models: [qwen3:1.7b]

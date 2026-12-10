@@ -2,12 +2,13 @@
 
 The pre-registered family compares one reference configuration (our method) with every
 other configuration on the same model. Labels repeat across models, so pairs are formed
-per model from the decision records.
+per model from the decision records. A pre-registered family that is not "one reference
+against every other config" is given explicitly as labelled pairs (`labelled_comparisons`).
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 
 from triagebench.domain.errors import ConfigurationError
 from triagebench.domain.experiment import DecisionRecord
@@ -44,3 +45,24 @@ def reference_comparisons(
         msg = f"no records for reference configuration {reference!r}"
         raise ConfigurationError(msg)
     return tuple(requests)
+
+
+def labelled_comparisons(
+    records: Iterable[DecisionRecord],
+    pairs: Sequence[tuple[str, str, str]],
+    mode: PairingMode = PairingMode.FALSE_DISMISSAL,
+) -> tuple[ComparisonRequest, ...]:
+    """Explicit `(label A, label B, family)` pairs as config ids, in the given order.
+
+    Config labels are unique within an experiment, so each label names one config.
+
+    Raises:
+        ConfigurationError: If a label has no records (a planned comparison would silently
+            disappear otherwise).
+    """
+    ids = {record.config_label: record.config_id for record in records}
+    missing = sorted({label for a, b, _ in pairs for label in (a, b)} - set(ids))
+    if missing:
+        msg = f"planned comparisons name configurations without records: {missing}"
+        raise ConfigurationError(msg)
+    return tuple(ComparisonRequest(ids[a], ids[b], mode, family) for a, b, family in pairs)

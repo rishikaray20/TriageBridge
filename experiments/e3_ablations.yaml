@@ -5,7 +5,7 @@
 name: e3_ablations
 description: Negative-evidence rule, check_coverage, review context and step-budget ablations of react and evidence_sufficient
 alert_set: dev_sample
-limit: 20
+limit: 10
 models: [llama3.2:3b]
 seeds: [0]
 temperatures: [null]

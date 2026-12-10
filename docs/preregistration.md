@@ -1,7 +1,8 @@
 # Pre-registration: TriageBench-Local test-split evaluation
 
-Status: **DRAFT, awaiting owner approval** (stop point 1). Written 2026-12-05 before any
-test-split alert was triaged. After approval this file is frozen; any later change goes to
+Status: **DRAFT, awaiting owner approval** (stop point 1). Written 2026-12-05 and updated
+2026-12-10 for the final-build fixes (sections 3 and 6), before any test-split alert was
+triaged. After approval this file is frozen; any later change goes to
 "Deviations" with a date and reason, and affected results are reported as post-hoc.
 
 ## 1. Research question and hypotheses
@@ -37,10 +38,15 @@ uncorrected p-values clearly labelled as such.
 
 ## 3. Configurations (frozen at approval)
 
-Prompts v2 (ADR 0017), `config/checklists.yaml` version 1, `config/strategies.yaml` at the
-approved commit, lenient arguments on, `num_ctx` 8192, temperature 0 (self-consistency 0.7,
-seeds 101/202/303), seed 0. Models: llama3.2:3b (digest a80c4f17) and qwen3:1.7b
-(digest 8f68893c685c), see section 6. All tuning happened on dev scenarios.
+Latest prompt versions at the approved commit: prompts v3 with delimited untrusted data
+(ADR 0025; `react/system@v3`, `common/alert@v3`, `common/tool_result@v3`, `direct/system@v2`,
+`challenger/system@v2`, `challenger/evidence@v2`). `config/checklists.yaml` version 2 (gate
+defects fixed in ADR 0023, no requirement loosened). `config/strategies.yaml` at the approved
+commit. Lenient arguments on, with explicit repair recorded (ADR 0022). `num_ctx` 8192,
+temperature 0 (self-consistency 0.7, seeds 101/202/303), seed 0. Models: llama3.2:3b
+(digest a80c4f17) and qwen3:1.7b (digest 8f68893c685c), see section 6. All tuning happened
+on dev scenarios. The environment capture (prompt, config and model hashes) is written to
+the test lock and checked on every later run.
 
 ## 4. Metrics (definitions in `docs/metrics.md`)
 
@@ -111,10 +117,33 @@ configuration.
   therefore 4 (llama3.2:3b) + 1 (qwen3:1.7b) = 5 comparisons. H3 stays a family of one.
 - Estimate at the starved rate: about 160 h (6.6 days); with memory fixed, expected 1 to 3
   days. The estimate is re-measured after the memory fix and recorded here before the lock.
+- **Re-timing status (2026-12-10): not yet measured.** `experiments/e0r_dev_retiming.yaml`
+  (the same 2 dev alerts as E0, prompts v3, so no cache hits) is ready; its estimate from
+  the starved E0 rates is 7.4 h. It could not start because `tb env doctor` reported 0.7 to
+  1.5 GB usable memory (2.5 GB needed). The latency profile
+  (`docs/notes/performance.md`) shows that 99.7 % of investigation time is model turns and
+  that the per-token rate of llama3.2:3b was 3 to 6 times better on the one day with free
+  memory (2026-12-06). If E0r confirms a factor of 3 or more, the 60-alert matrix fits in
+  about 2 days (160 h / 3 = 53 h, about 2.2 days, or 32 h at a factor of 5); at a factor
+  below 2.2 it does not fit in 3 days and the fallback below applies. This paragraph is
+  replaced by the measured E0r numbers before the lock is written.
 - Fallback if that is still too long: llama3.2:3b only (about 107 h starved), with
   qwen3:1.7b moved to exploratory.
 - Dev-only, exploratory, after the test run: E3 ablations at limit 10, E5 cost and
   latency. E4 classical baselines are already complete on the dev sample.
+
+## 6a. Test-run procedure (after approval only)
+
+1. `uv run python -m triagebench env doctor` passes (memory, WSL cap, OpenSearch, Ollama).
+2. Ingest the test scenarios' telemetry (alerts and labels already exist):
+   `uv run python -m triagebench data ingest -s <scenario> --no-alerts` for shaw, wardbeck,
+   wheeler and wilson.
+3. Build the sample once: `uv run python -m triagebench experiment test-sample
+   --confirm-test` (A = 10, B = 5, K = 3, seed 20261205, `ait-event-v1`; refuses to
+   overwrite). Record its SHA-256 here.
+4. `uv run python -m triagebench experiment estimate --spec experiments/t1_confirmatory.yaml`.
+5. `uv run python -m triagebench experiment run --spec experiments/t1_confirmatory.yaml
+   --confirm-test` (writes `results/<exp>/test.lock`; resumable).
 
 ## 7. What would invalidate the comparison
 

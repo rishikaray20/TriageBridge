@@ -28,12 +28,15 @@ class ReportDefaults:
     """Evaluation settings for one experiment's report (`config/reports.yaml`, ADR 0026).
 
     `tb report build` uses them unless an option overrides them, so `--all` regenerates
-    every report with the settings its numbers were first published with.
+    every report with the settings its numbers were first published with. `comparisons`
+    holds pre-registered `(label A, label B, Holm family)` pairs; when given, they replace
+    the "reference against every other config" comparisons.
     """
 
     reference: str | None = None
     resamples: int = 10_000
     seed: int = 20261205
+    comparisons: tuple[tuple[str, str, str], ...] = ()
 
 
 class DataReportWriter(Protocol):

@@ -24,6 +24,24 @@ def test_repository_file_names_existing_experiments() -> None:
     assert defaults["e0_dev_timing"].resamples == 2000
 
 
+def test_confirmatory_comparisons_match_the_preregistration() -> None:
+    t1 = load_report_defaults(ROOT / "config" / "reports.yaml")["t1_confirmatory"]
+    confirmatory = [(a, b) for a, b, family in t1.comparisons if family == "confirmatory"]
+    assert confirmatory == [
+        ("evidence_sufficient", "react"),
+        ("evidence_sufficient", "self_refine"),
+        ("evidence_sufficient", "cove"),
+        ("evidence_sufficient", "self_consistency"),
+        ("evidence_sufficient-qwen3", "react-qwen3"),
+    ]
+    h3 = [(a, b) for a, b, family in t1.comparisons if family == "h3"]
+    assert h3 == [("evidence_sufficient_challenger", "evidence_sufficient")]
+    labels = {
+        c.label for c in load_experiment(ROOT / "experiments" / "t1_confirmatory.yaml").configs
+    }
+    assert {label for a, b, _ in t1.comparisons for label in (a, b)} <= labels
+
+
 def test_missing_entries_use_defaults(tmp_path: Path) -> None:
     path = tmp_path / "r.yaml"
     path.write_text("version: 1\nexperiments:\n  x: {}\n", encoding="utf-8")
@@ -36,6 +54,7 @@ def test_missing_entries_use_defaults(tmp_path: Path) -> None:
         "experiments: {}\n",
         "version: 1\nexperiments:\n  x: {resamples: 5}\n",
         "version: 1\nexperiments:\n  x: {colour: red}\n",
+        "version: 1\nexperiments:\n  x: {comparisons: [{a: p, b: q}]}\n",
     ],
 )
 def test_malformed_files_are_refused(tmp_path: Path, text: str) -> None:

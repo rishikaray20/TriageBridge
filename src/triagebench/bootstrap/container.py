@@ -99,6 +99,7 @@ from triagebench.domain.telemetry import EventDataset
 from triagebench.evaluation.baselines import BaselineTrainingService
 from triagebench.evaluation.error_analysis import FalseDismissalAnalyzer
 from triagebench.evaluation.service import EvaluationService
+from triagebench.evaluation.test_sample import TestSampleBuilder
 from triagebench.ports.alerts import AlertSource
 from triagebench.ports.datasets import ScenarioCatalog
 from triagebench.ports.experiments import ResultsStore
@@ -460,6 +461,14 @@ class Container:
     def alert_sets(self) -> FrozenAlertSets:
         """Frozen dev sample and pre-registered test sample (ids only)."""
         return FrozenAlertSets(self.split_guard(), self._settings.paths.test_sample)
+
+    def test_scenarios(self) -> tuple[str, ...]:
+        """Test scenarios of the verified frozen splits."""
+        return self.split_guard().verify().test_scenarios
+
+    def test_sample_builder(self) -> TestSampleBuilder:
+        """Label-aware stratified test-sample builder (ADR 0019; reads test labels)."""
+        return TestSampleBuilder(self._label_repository(), self.alert_store, self.catalog)
 
     def environment_probe(self) -> ProcessEnvironmentProbe:
         """Git, lock file, model digests, prompt, config and split hashes (ADR 0018)."""

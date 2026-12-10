@@ -6,7 +6,7 @@ import pytest
 
 from tests.fakes_evaluation import record
 from triagebench.domain.errors import ConfigurationError
-from triagebench.evaluation.comparisons import reference_comparisons
+from triagebench.evaluation.comparisons import labelled_comparisons, reference_comparisons
 from triagebench.evaluation.paired import PairingMode
 
 pytestmark = pytest.mark.unit
@@ -40,3 +40,26 @@ def test_restrict_to_named_labels_and_set_family_and_mode() -> None:
 def test_unknown_reference_is_rejected() -> None:
     with pytest.raises(ConfigurationError, match="missing"):
         reference_comparisons(RECORDS, "missing")
+
+
+def test_labelled_pairs_keep_their_order_and_families() -> None:
+    records = [
+        record("a1", escalate=True, config="es", label="es", model="small"),
+        record("a1", escalate=False, config="re", label="react", model="small"),
+        record("a1", escalate=True, config="esq", label="es-q", model="large"),
+        record("a1", escalate=True, config="req", label="react-q", model="large"),
+        record("a1", escalate=True, config="ch", label="challenger", model="small"),
+    ]
+    pairs = [("es", "react", "confirmatory"), ("es-q", "react-q", "confirmatory")]
+    pairs.append(("challenger", "es", "h3"))
+    requests = labelled_comparisons(records, pairs)
+    assert [(r.config_a, r.config_b, r.family) for r in requests] == [
+        ("es", "re", "confirmatory"),
+        ("esq", "req", "confirmatory"),
+        ("ch", "es", "h3"),
+    ]
+
+
+def test_labelled_pairs_without_records_are_refused() -> None:
+    with pytest.raises(ConfigurationError, match="without records"):
+        labelled_comparisons(RECORDS, [("es", "self_refine", "confirmatory")])

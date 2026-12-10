@@ -17,10 +17,13 @@ from triagebench.application.experiments.spec import Experiment
 from triagebench.bootstrap.container import Container
 from triagebench.domain.experiment import AlertSet
 from triagebench.interfaces.cli.common import ok, open_container, print_doctor
+from triagebench.interfaces.cli.test_sample import build_test_sample
 
 experiment_app = typer.Typer(
     help="Experiments from experiments/*.yaml (resumable, ADR 0018).", no_args_is_help=True
 )
+
+experiment_app.command("test-sample")(build_test_sample)
 
 SpecOption = Annotated[Path, typer.Option("--spec", help="Experiment spec (YAML).")]
 MAX_HOURS_WITHOUT_ASKING = 8.0

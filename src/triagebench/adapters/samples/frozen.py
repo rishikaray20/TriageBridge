@@ -9,6 +9,7 @@ builder in `evaluation` (ADR 0019): `{"name", "seed", "method", "alerts": [{"sce
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -81,3 +82,24 @@ class FrozenAlertSets:
             msg = f"test sample {path} is not valid JSON: {error}"
             raise IntegrityError(msg) from error
         return _pairs(body, path)
+
+    def write_test_sample(self, document: dict[str, object]) -> str:
+        """Write the test sample once (ADR 0019) and return the file's SHA-256.
+
+        Raises:
+            IntegrityError: If the document is malformed or a test sample already exists.
+            ExternalServiceError: If the file cannot be written.
+        """
+        path = self._test_sample_path
+        _pairs(document, path)
+        text = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+        try:
+            with path.open("x", encoding="utf-8", newline="\n") as handle:
+                handle.write(text)
+        except FileExistsError as error:
+            msg = f"a test sample already exists at {path}; it is written once and never replaced"
+            raise IntegrityError(msg) from error
+        except OSError as error:
+            msg = f"cannot write test sample {path}: {error}"
+            raise ExternalServiceError(msg) from error
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()

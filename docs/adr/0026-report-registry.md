@@ -40,3 +40,15 @@ never typed. `tb report metrics` wrote `metrics.json` and the false-dismissal fi
 - Regenerating the committed `metrics.json` files added the Milestone 2 fields
   (`system_forced`, `excluding_system_forced`) and changed no existing value; the
   false-dismissal files changed only by escaping.
+
+## Addendum (2026-12-10): pre-registered comparison families
+
+`reference` compares one configuration with every other configuration of the same model.
+For the confirmatory test run that is wrong twice: the challenger would join the
+confirmatory Holm family (H3 is a separate family), and the qwen3:1.7b pair has
+different labels (`evidence_sufficient-qwen3`, `react-qwen3`), so it would be dropped
+silently. `config/reports.yaml` (version 2) therefore accepts `comparisons`: explicit
+`(a, b, family)` pairs by config label, which replace the reference comparisons. A label
+without records is an error, never a silent omission. `t1_confirmatory` lists the five
+confirmatory comparisons of `docs/preregistration.md` section 5 and H3 as family `h3`; a
+unit test checks the list against the pre-registration. Existing reports are byte-identical.

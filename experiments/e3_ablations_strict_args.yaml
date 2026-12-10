@@ -3,7 +3,7 @@
 name: e3_ablations_strict_args
 description: react and evidence_sufficient with strict tool-argument validation (no lenient repair)
 alert_set: dev_sample
-limit: 20
+limit: 10
 models: [llama3.2:3b]
 seeds: [0]
 temperatures: [null]

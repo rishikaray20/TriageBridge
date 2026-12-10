@@ -4,11 +4,30 @@
 #   reference  config label compared with every other config (paired McNemar, Holm)
 #   resamples  bootstrap resamples for the 95 % CIs (default 10000)
 #   seed       bootstrap seed (default 20261205)
-version: 1
+#   comparisons  pre-registered (a, b, Holm family) pairs by config label; replace the
+#                reference-vs-every-config comparisons (the reference still marks figures)
+version: 2
 experiments:
   e0_dev_timing:
     resamples: 2000
+  e0r_dev_retiming:
+    resamples: 2000
   e0b_dev_gate_pilot:
+    reference: evidence_sufficient
+  e3_ablations:
     reference: evidence_sufficient
   e4_classical:
     reference: escalate_all
+  t1_confirmatory:
+    # docs/preregistration.md section 5: one confirmatory family (4 llama3.2:3b + 1
+    # qwen3:1.7b comparisons) and H3 as a separate family of one.
+    reference: evidence_sufficient
+    comparisons:
+      - {a: evidence_sufficient, b: react, family: confirmatory}
+      - {a: evidence_sufficient, b: self_refine, family: confirmatory}
+      - {a: evidence_sufficient, b: cove, family: confirmatory}
+      - {a: evidence_sufficient, b: self_consistency, family: confirmatory}
+      - {a: evidence_sufficient-qwen3, b: react-qwen3, family: confirmatory}
+      - {a: evidence_sufficient_challenger, b: evidence_sufficient, family: h3}
+# Version 2 (2026-12-10): added comparisons, e0r_dev_retiming, e3_ablations and
+# t1_confirmatory; existing entries unchanged.

@@ -132,12 +132,14 @@ def test_all_experiments_are_present() -> None:
     assert [p.stem for p in SPEC_FILES] == [
         "e0_dev_timing",
         "e0b_dev_gate_pilot",
+        "e0r_dev_retiming",
         "e1_published_baselines",
         "e2_evidence_sufficient",
         "e3_ablations",
         "e3_ablations_strict_args",
         "e4_classical",
         "e5_cost_latency",
+        "t1_confirmatory",
     ]
 
 
@@ -146,7 +148,9 @@ def test_spec_shape(path: Path) -> None:
     spec = _load(path)
     assert REQUIRED_KEYS <= set(spec) <= SPEC_KEYS
     assert spec["name"] == path.stem
-    assert spec["alert_set"] == "dev_sample"
+    # Only the pre-registered `t*` specs may use the test sample (ADR 0019).
+    expected_set = "test_sample" if path.stem.startswith("t") else "dev_sample"
+    assert spec["alert_set"] == expected_set
     assert spec.get("seeds", [0]) == [0]
     flags = spec.get("flags")
     assert isinstance(flags, dict)
@@ -211,3 +215,20 @@ def test_strict_args_file_only_differs_in_the_flag() -> None:
     assert {c["strategy"] for c in _configs(strict)} <= lenient_strategies
     for key in ("models", "limit", "seeds", "alert_set"):
         assert strict[key] == lenient[key]
+
+
+def test_confirmatory_spec_matches_the_preregistered_matrix() -> None:
+    spec = _load(EXPERIMENTS / "t1_confirmatory.yaml")
+    assert "limit" not in spec
+    pairs: set[tuple[str, str]] = set()
+    for config in _configs(spec):
+        models = config["models"] if "models" in config else spec["models"]
+        assert isinstance(models, list)
+        pairs.update((config["strategy"], model) for model in models)
+    llama = {
+        "evidence_sufficient", "react", "self_refine", "cove", "self_consistency",
+        "evidence_sufficient_challenger",
+    }  # fmt: skip
+    expected = {(s, "llama3.2:3b") for s in llama}
+    expected |= {("evidence_sufficient", "qwen3:1.7b"), ("react", "qwen3:1.7b")}
+    assert pairs == expected

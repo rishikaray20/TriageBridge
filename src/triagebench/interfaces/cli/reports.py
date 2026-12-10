@@ -13,7 +13,7 @@ from triagebench.application.experiments.spec import Experiment
 from triagebench.bootstrap.container import Container
 from triagebench.domain.experiment import DecisionRecord, latest_attempts
 from triagebench.evaluation.bootstrap import BootstrapSettings, Interval
-from triagebench.evaluation.comparisons import reference_comparisons
+from triagebench.evaluation.comparisons import labelled_comparisons, reference_comparisons
 from triagebench.evaluation.error_analysis import masked_attacks, render_false_dismissals
 from triagebench.evaluation.files import TextFileWriter
 from triagebench.evaluation.metrics import MetricSummary
@@ -52,6 +52,7 @@ class _Request:
     seed: int = 20261205
     drop_infrastructure: bool = False
     family: str = "exploratory"
+    comparisons: tuple[tuple[str, str, str], ...] = ()
 
 
 def _label_method(container: Container) -> str:
@@ -65,11 +66,12 @@ def _records(container: Container, experiment: Experiment) -> tuple[DecisionReco
 def _evaluate(
     container: Container, records: tuple[DecisionRecord, ...], request: _Request
 ) -> EvaluationReport:
-    comparisons = (
-        reference_comparisons(records, request.reference, family=request.family)
-        if request.reference
-        else ()
-    )
+    if request.comparisons:
+        comparisons = labelled_comparisons(records, request.comparisons)
+    elif request.reference:
+        comparisons = reference_comparisons(records, request.reference, family=request.family)
+    else:
+        comparisons = ()
     options = EvaluationOptions(
         label_method=_label_method(container),
         bootstrap=BootstrapSettings(resamples=request.resamples, seed=request.seed),
@@ -122,6 +124,7 @@ def _settings(defaults: ReportDefaults, overrides: _Overrides) -> _Request:
         reference=overrides.reference or defaults.reference,
         resamples=overrides.resamples or defaults.resamples,
         seed=defaults.seed if overrides.seed is None else overrides.seed,
+        comparisons=() if overrides.reference else defaults.comparisons,
     )
 
 
