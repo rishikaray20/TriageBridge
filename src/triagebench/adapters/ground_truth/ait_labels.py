@@ -101,21 +101,13 @@ class AitEventLabelProvider:
 
     def _row_index(self, scenario: str) -> dict[tuple[str, int], int]:
         index: dict[tuple[str, int], int] = {}
-        position = 0
         for file_name, skip_marker in (
             (_wazuh_file(scenario), True),
             (_aminer_file(scenario), False),
         ):
             path = self._alerts_dir / file_name
-            if not path.exists():
-                msg = f"{path} missing; run `tb data download` first"
-                raise NotFoundError(msg)
-            with path.open(encoding="utf-8") as handle:
-                for number, line in enumerate(handle, start=1):
-                    if not line.strip() or (skip_marker and _SKIPPED_MARKER in line):
-                        continue
-                    index[(file_name, number)] = position
-                    position += 1
+            for number in _alert_line_numbers(path, skip_marker=skip_marker):
+                index[(file_name, number)] = len(index)
         return index
 
     def _verify(self, alert: Alert, row: _Row) -> None:
@@ -179,3 +171,18 @@ class AitTimeLabelProvider:
             msg = f"no attack phases for {scenario} in {self._phases_csv}"
             raise IntegrityError(msg)
         return phases
+
+
+def _alert_line_numbers(path: Path, *, skip_marker: bool) -> Iterator[int]:
+    """1-based numbers of the alert lines of one file (blank and skipped lines left out).
+
+    Raises:
+        NotFoundError: If the file is missing.
+    """
+    if not path.exists():
+        msg = f"{path} missing; run `tb data download` first"
+        raise NotFoundError(msg)
+    with path.open(encoding="utf-8") as handle:
+        for number, line in enumerate(handle, start=1):
+            if line.strip() and not (skip_marker and _SKIPPED_MARKER in line):
+                yield number

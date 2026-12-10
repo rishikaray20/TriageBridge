@@ -43,11 +43,6 @@ class OpenSearchGateway:
         """True if `index` exists."""
         return bool(self._call(lambda: self._client.indices.exists(index=index)))
 
-    def delete_index(self, index: str) -> None:
-        """Delete `index` if it exists."""
-        if self.index_exists(index):
-            self._call(lambda: self._client.indices.delete(index=index))
-
     def refresh(self, index: str) -> None:
         """Make recent writes searchable."""
         self._call(lambda: self._client.indices.refresh(index=index))

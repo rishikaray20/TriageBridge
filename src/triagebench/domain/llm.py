@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 
 from triagebench.domain.errors import InvariantViolationError
-from triagebench.domain.frozen import FrozenJson, freeze_mapping
+from triagebench.domain.frozen import freeze_mapping
 
 
 class Role(StrEnum):
@@ -155,6 +155,3 @@ class ModelResponse:
     def as_message(self) -> ChatMessage:
         """The assistant message to append to the conversation."""
         return ChatMessage.assistant(self.content, self.tool_calls)
-
-
-type JsonSchema = Mapping[str, FrozenJson]
