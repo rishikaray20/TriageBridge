@@ -9,8 +9,9 @@ import typer
 from triagebench.application.runs import RunReport
 from triagebench.domain.splits import SplitName
 from triagebench.interfaces.cli.common import ok, open_container, print_doctor
-from triagebench.interfaces.cli.experiments import experiment_app, report_app
+from triagebench.interfaces.cli.experiments import experiment_app
 from triagebench.interfaces.cli.progress import ConsoleProgress
+from triagebench.interfaces.cli.reports import report_app
 from triagebench.ports.system import ServiceHealth
 
 app = typer.Typer(help="TriageBench-Local: local LLM SOC-triage benchmark.", no_args_is_help=True)

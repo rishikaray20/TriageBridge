@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from contextlib import contextmanager
+from typing import NoReturn
 
 import typer
 
@@ -37,6 +38,12 @@ def open_container() -> Iterator[Container]:
 def ok(message: str) -> None:
     """Print a success line."""
     typer.secho(message, fg=typer.colors.GREEN)
+
+
+def fail(message: str) -> NoReturn:
+    """Print an error line and exit with code 1."""
+    typer.secho(f"error: {message}", fg=typer.colors.RED, err=True)
+    raise typer.Exit(code=1)
 
 
 def print_doctor(report: DoctorReport) -> None:

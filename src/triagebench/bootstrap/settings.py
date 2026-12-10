@@ -41,6 +41,7 @@ class PathSettings(_Section):
     models_config: Path = Path("config/models.yaml")
     strategies_config: Path = Path("config/strategies.yaml")
     checklists_config: Path = Path("config/checklists.yaml")
+    reports_config: Path = Path("config/reports.yaml")
     assets_config: Path = Path("config/assets.yaml")
     prompts_dir: Path = Path("prompts")
     runs_dir: Path = Path("data/runs")

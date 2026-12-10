@@ -1,9 +1,8 @@
-"""`tb experiment ...` and `tb report ...`: thin adapters over the Phase 3 services."""
+"""`tb experiment ...`: thin adapters over the Phase 3 services (reports: `reports.py`)."""
 
 from __future__ import annotations
 
 import os
-from collections.abc import Mapping
 from pathlib import Path
 from typing import Annotated
 
@@ -16,19 +15,12 @@ from triagebench.application.experiments.plan import WorkPlan
 from triagebench.application.experiments.runner import ProgressEvent, RunOptions
 from triagebench.application.experiments.spec import Experiment
 from triagebench.bootstrap.container import Container
-from triagebench.domain.experiment import AlertSet, latest_attempts
-from triagebench.evaluation.bootstrap import BootstrapSettings, Interval
-from triagebench.evaluation.comparisons import reference_comparisons
-from triagebench.evaluation.error_analysis import masked_attacks, render_false_dismissals
-from triagebench.evaluation.files import TextFileWriter
-from triagebench.evaluation.metrics import MetricSummary
-from triagebench.evaluation.service import EvaluationOptions, EvaluationReport
+from triagebench.domain.experiment import AlertSet
 from triagebench.interfaces.cli.common import ok, open_container, print_doctor
 
 experiment_app = typer.Typer(
     help="Experiments from experiments/*.yaml (resumable, ADR 0018).", no_args_is_help=True
 )
-report_app = typer.Typer(help="Metrics and error analysis from the results store.")
 
 SpecOption = Annotated[Path, typer.Option("--spec", help="Experiment spec (YAML).")]
 MAX_HOURS_WITHOUT_ASKING = 8.0
@@ -162,78 +154,3 @@ def _progress(event: ProgressEvent) -> None:
         f"[{event.done}/{event.total}] {event.config_label} {event.model} {event.alert_id} "
         f"-> {event.decision}  eta {_hours(event.eta_seconds)}"
     )
-
-
-@report_app.command("metrics")
-def report_metrics(
-    spec: SpecOption,
-    reference: Annotated[
-        str | None, typer.Option(help="Compare this config label with every other one.")
-    ] = None,
-    resamples: Annotated[int, typer.Option(help="Bootstrap resamples.")] = 10_000,
-    seed: Annotated[int, typer.Option(help="Bootstrap seed.")] = 20261205,
-    drop_infrastructure: Annotated[
-        bool, typer.Option(help="Sensitivity analysis: drop infrastructure failures.")
-    ] = False,
-    family: Annotated[str, typer.Option(help="Holm family name.")] = "exploratory",
-) -> None:
-    """Metrics with CIs, paired tests and the false-dismissal file for one experiment."""
-    with open_container() as container:
-        experiment = container.experiment(spec)
-        records = latest_attempts(container.results_store().records(experiment.experiment_id))
-        method = container.settings.labels.methods[0]
-        comparisons = reference_comparisons(records, reference, family=family) if reference else ()
-        options = EvaluationOptions(
-            label_method=method,
-            bootstrap=BootstrapSettings(resamples=resamples, seed=seed),
-            drop_infrastructure=drop_infrastructure,
-            comparisons=comparisons,
-        )
-        report = container.evaluation_service().evaluate(records, options)
-        joined = container.evaluation_service().join(records, method)
-        items = container.false_dismissal_analyzer().analyse(joined)
-        masked = masked_attacks(joined)
-        out = container.settings.paths.results_dir / experiment.experiment_id
-        writer = TextFileWriter()
-        writer.write_json(out / "metrics.json", report.to_dict())
-        title = f"{experiment.name} ({experiment.experiment_id})"
-        writer.write_text(
-            out / "false_dismissals.md", render_false_dismissals(title, items, masked)
-        )
-    _print_metrics(report)
-    ok(f"wrote {out / 'metrics.json'} and {out / 'false_dismissals.md'}")
-
-
-def _rate(value: float | None, interval: Interval | None = None) -> str:
-    if value is None:
-        return "  n/a"
-    text = f"{value:5.2f}"
-    return f"{text} [{interval.low:.2f}, {interval.high:.2f}]" if interval else text
-
-
-def _print_summary(
-    label: str, model: str, summary: MetricSummary, ci: Mapping[str, Interval | None]
-) -> None:
-    c = summary.confusion
-    typer.echo(
-        f"{label:40} {model:12} {c.n:4} {_rate(c.fnr, ci.get('fnr')):>19} "
-        f"{_rate(c.escalation_rate, ci.get('escalation_rate')):>19} {_rate(c.f1)}"
-    )
-
-
-def _print_metrics(report: EvaluationReport) -> None:
-    typer.echo(f"{'config':40} {'model':12} {'n':>4} {'FNR [95% CI]':>19} {'escalation':>19} F1")
-    by_id = {}
-    for config in report.configs:
-        by_id[config.config_id] = f"{config.label}@{config.model}"
-        _print_summary(config.label, config.model, config.summary, config.intervals)
-        decided = config.excluding_system_forced
-        if decided is not None and config.summary.system_forced:
-            note = f"  excl. {config.summary.system_forced} system-forced"
-            _print_summary(note, "", decided, config.excluding_intervals or {})
-    for row in report.comparisons:
-        k = row.counts
-        typer.echo(
-            f"{by_id.get(row.request.config_a)} vs {by_id.get(row.request.config_b)}: "
-            f"only A {k.only_a}, only B {k.only_b}, p {k.p_value:.4f}, Holm {row.p_holm:.4f}"
-        )

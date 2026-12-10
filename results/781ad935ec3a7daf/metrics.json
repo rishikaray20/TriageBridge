@@ -61,6 +61,7 @@
             "p50": 1.069999416358769e-05,
             "p95": 4.069498536409807e-05
           },
+          "system_forced": 0,
           "tn": 0,
           "tokens": {
             "mean": 0.0,
@@ -109,6 +110,74 @@
       },
       "config_id": "6ae3f9dd03ee1d44",
       "dropped_infrastructure": 0,
+      "excluding_system_forced": {
+        "intervals": {
+          "escalation_rate": {
+            "high": 1.0,
+            "low": 1.0,
+            "valid_resamples": 10000
+          },
+          "f1": {
+            "high": 0.75,
+            "low": 0.5714285714285714,
+            "valid_resamples": 10000
+          },
+          "fnr": {
+            "high": 0.0,
+            "low": 0.0,
+            "valid_resamples": 10000
+          },
+          "fpr": {
+            "high": 1.0,
+            "low": 1.0,
+            "valid_resamples": 10000
+          },
+          "parse_failure_rate": {
+            "high": 0.0,
+            "low": 0.0,
+            "valid_resamples": 10000
+          },
+          "precision": {
+            "high": 0.6,
+            "low": 0.4,
+            "valid_resamples": 10000
+          },
+          "recall": {
+            "high": 1.0,
+            "low": 1.0,
+            "valid_resamples": 10000
+          }
+        },
+        "metrics": {
+          "attacks": 50,
+          "benign": 50,
+          "escalation_rate": 1.0,
+          "f1": 0.6666666666666666,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 50,
+          "fpr": 1.0,
+          "infrastructure_forced": 0,
+          "n": 100,
+          "parse_failed": 0,
+          "parse_failure_rate": 0.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "seconds": {
+            "mean": 1.562500052386895e-05,
+            "p50": 1.069999416358769e-05,
+            "p95": 4.069498536409807e-05
+          },
+          "system_forced": 0,
+          "tn": 0,
+          "tokens": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "tp": 50
+        }
+      },
       "forced_by_cause": {},
       "intervals": {
         "escalation_rate": {
@@ -172,6 +241,7 @@
           "p50": 1.069999416358769e-05,
           "p95": 4.069498536409807e-05
         },
+        "system_forced": 0,
         "tn": 0,
         "tokens": {
           "mean": 0.0,
@@ -207,6 +277,7 @@
             "p50": 0.018886949997977354,
             "p95": 0.08571483999985477
           },
+          "system_forced": 0,
           "tn": 50,
           "tokens": {
             "mean": 0.0,
@@ -255,6 +326,74 @@
       },
       "config_id": "b5a7cb330624f14a",
       "dropped_infrastructure": 0,
+      "excluding_system_forced": {
+        "intervals": {
+          "escalation_rate": {
+            "high": 0.51,
+            "low": 0.32,
+            "valid_resamples": 10000
+          },
+          "f1": {
+            "high": 0.9583333333333334,
+            "low": 0.8292682926829268,
+            "valid_resamples": 10000
+          },
+          "fnr": {
+            "high": 0.2916666666666667,
+            "low": 0.08,
+            "valid_resamples": 10000
+          },
+          "fpr": {
+            "high": 0.0,
+            "low": 0.0,
+            "valid_resamples": 10000
+          },
+          "parse_failure_rate": {
+            "high": 0.0,
+            "low": 0.0,
+            "valid_resamples": 10000
+          },
+          "precision": {
+            "high": 1.0,
+            "low": 1.0,
+            "valid_resamples": 10000
+          },
+          "recall": {
+            "high": 0.92,
+            "low": 0.7083333333333334,
+            "valid_resamples": 10000
+          }
+        },
+        "metrics": {
+          "attacks": 50,
+          "benign": 50,
+          "escalation_rate": 0.41,
+          "f1": 0.9010989010989011,
+          "fn": 9,
+          "fnr": 0.18,
+          "fp": 0,
+          "fpr": 0.0,
+          "infrastructure_forced": 0,
+          "n": 100,
+          "parse_failed": 0,
+          "parse_failure_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.82,
+          "seconds": {
+            "mean": 0.04740700999944238,
+            "p50": 0.018886949997977354,
+            "p95": 0.08571483999985477
+          },
+          "system_forced": 0,
+          "tn": 50,
+          "tokens": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "tp": 41
+        }
+      },
       "forced_by_cause": {},
       "intervals": {
         "escalation_rate": {
@@ -318,6 +457,7 @@
           "p50": 0.018886949997977354,
           "p95": 0.08571483999985477
         },
+        "system_forced": 0,
         "tn": 50,
         "tokens": {
           "mean": 0.0,
@@ -353,6 +493,7 @@
             "p50": 1.2150005204603076e-05,
             "p95": 4.3365008605178435e-05
           },
+          "system_forced": 0,
           "tn": 16,
           "tokens": {
             "mean": 0.0,
@@ -401,6 +542,74 @@
       },
       "config_id": "eaee1199eab3331e",
       "dropped_infrastructure": 0,
+      "excluding_system_forced": {
+        "intervals": {
+          "escalation_rate": {
+            "high": 0.78,
+            "low": 0.6,
+            "valid_resamples": 10000
+          },
+          "f1": {
+            "high": 0.6885245901639344,
+            "low": 0.47619047619047616,
+            "valid_resamples": 10000
+          },
+          "fnr": {
+            "high": 0.43138368983957204,
+            "low": 0.17647058823529413,
+            "valid_resamples": 10000
+          },
+          "fpr": {
+            "high": 0.8085106382978723,
+            "low": 0.5416666666666666,
+            "valid_resamples": 10000
+          },
+          "parse_failure_rate": {
+            "high": 0.0,
+            "low": 0.0,
+            "valid_resamples": 10000
+          },
+          "precision": {
+            "high": 0.6307692307692307,
+            "low": 0.38571428571428573,
+            "valid_resamples": 10000
+          },
+          "recall": {
+            "high": 0.8235294117647058,
+            "low": 0.5686163101604279,
+            "valid_resamples": 10000
+          }
+        },
+        "metrics": {
+          "attacks": 50,
+          "benign": 50,
+          "escalation_rate": 0.69,
+          "f1": 0.5882352941176471,
+          "fn": 15,
+          "fnr": 0.3,
+          "fp": 34,
+          "fpr": 0.68,
+          "infrastructure_forced": 0,
+          "n": 100,
+          "parse_failed": 0,
+          "parse_failure_rate": 0.0,
+          "precision": 0.5072463768115942,
+          "recall": 0.7,
+          "seconds": {
+            "mean": 1.4971999335102736e-05,
+            "p50": 1.2150005204603076e-05,
+            "p95": 4.3365008605178435e-05
+          },
+          "system_forced": 0,
+          "tn": 16,
+          "tokens": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "tp": 35
+        }
+      },
       "forced_by_cause": {},
       "intervals": {
         "escalation_rate": {
@@ -464,6 +673,7 @@
           "p50": 1.2150005204603076e-05,
           "p95": 4.3365008605178435e-05
         },
+        "system_forced": 0,
         "tn": 16,
         "tokens": {
           "mean": 0.0,

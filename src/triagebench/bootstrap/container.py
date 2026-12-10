@@ -22,6 +22,7 @@ from triagebench.adapters.assets.directory import YamlAssetDirectory
 from triagebench.adapters.classifier.lightgbm_store import LightGbmModelStore, LightGbmTrainer
 from triagebench.adapters.config.checklists import load_checklist
 from triagebench.adapters.config.experiments import load_experiment
+from triagebench.adapters.config.reports import load_report_defaults
 from triagebench.adapters.config.strategies import load_strategy_specs
 from triagebench.adapters.datasets.ait.alerts import AitAminerAlertSource, AitWazuhAlertSource
 from triagebench.adapters.datasets.ait.catalog import AitScenarioCatalog
@@ -54,6 +55,7 @@ from triagebench.adapters.opensearch.telemetry import (
     OpenSearchTelemetryWriter,
 )
 from triagebench.adapters.prompts.jinja import JinjaPromptRenderer
+from triagebench.adapters.reporting.matplotlib_figures import MatplotlibFigureWriter
 from triagebench.adapters.results.duckdb_store import DuckDbResultsStore
 from triagebench.adapters.results.lock_file import JsonLockStore
 from triagebench.adapters.samples.frozen import FrozenAlertSets
@@ -103,6 +105,7 @@ from triagebench.ports.experiments import ResultsStore
 from triagebench.ports.ground_truth import LabelProvider
 from triagebench.ports.ledger import LedgerReader
 from triagebench.ports.llm import ChatModel
+from triagebench.ports.reporting import FigureWriter, ReportDefaults
 from triagebench.ports.system import ProgressSink
 from triagebench.ports.telemetry import CoverageInspector, TelemetryQuery
 
@@ -439,6 +442,14 @@ class Container:
     def experiment(self, spec: Path) -> Experiment:
         """Load and validate an experiment spec (`experiments/*.yaml`)."""
         return load_experiment(spec)
+
+    def report_defaults(self) -> Mapping[str, ReportDefaults]:
+        """Per-experiment report settings by experiment name (`config/reports.yaml`)."""
+        return load_report_defaults(self._settings.paths.reports_config)
+
+    def figure_writer(self) -> FigureWriter:
+        """Draws report figures as PDF and PNG (matplotlib, ADR 0026)."""
+        return MatplotlibFigureWriter()
 
     def results_store(self) -> DuckDbResultsStore:
         """The DuckDB results store (closed with the container; one writer process)."""

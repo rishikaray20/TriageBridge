@@ -46,6 +46,7 @@
             "p50": 242.17949999999996,
             "p95": 1483.2299499999995
           },
+          "system_forced": 0,
           "tn": 0,
           "tokens": {
             "mean": 21110.0,
@@ -94,6 +95,74 @@
       },
       "config_id": "8411c80384a71e53",
       "dropped_infrastructure": 0,
+      "excluding_system_forced": {
+        "intervals": {
+          "escalation_rate": {
+            "high": 1.0,
+            "low": 1.0,
+            "valid_resamples": 10000
+          },
+          "f1": {
+            "high": 1.0,
+            "low": 0.0,
+            "valid_resamples": 10000
+          },
+          "fnr": {
+            "high": 0.0,
+            "low": 0.0,
+            "valid_resamples": 9382
+          },
+          "fpr": {
+            "high": 1.0,
+            "low": 1.0,
+            "valid_resamples": 9342
+          },
+          "parse_failure_rate": {
+            "high": 0.0,
+            "low": 0.0,
+            "valid_resamples": 10000
+          },
+          "precision": {
+            "high": 1.0,
+            "low": 0.0,
+            "valid_resamples": 10000
+          },
+          "recall": {
+            "high": 1.0,
+            "low": 1.0,
+            "valid_resamples": 9382
+          }
+        },
+        "metrics": {
+          "attacks": 2,
+          "benign": 2,
+          "escalation_rate": 1.0,
+          "f1": 0.6666666666666666,
+          "fn": 0,
+          "fnr": 0.0,
+          "fp": 2,
+          "fpr": 1.0,
+          "infrastructure_forced": 0,
+          "n": 4,
+          "parse_failed": 0,
+          "parse_failure_rate": 0.0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "seconds": {
+            "mean": 536.406,
+            "p50": 242.17949999999996,
+            "p95": 1483.2299499999995
+          },
+          "system_forced": 0,
+          "tn": 0,
+          "tokens": {
+            "mean": 21110.0,
+            "p50": 20607.0,
+            "p95": 23331.899999999998
+          },
+          "tp": 2
+        }
+      },
       "forced_by_cause": {
         "gate": 1
       },
@@ -159,6 +228,7 @@
           "p50": 242.17949999999996,
           "p95": 1483.2299499999995
         },
+        "system_forced": 0,
         "tn": 0,
         "tokens": {
           "mean": 21110.0,
@@ -194,6 +264,7 @@
             "p50": 0.30500000000006366,
             "p95": 0.43664999999998594
           },
+          "system_forced": 0,
           "tn": 2,
           "tokens": {
             "mean": 7616.5,
@@ -238,6 +309,70 @@
       },
       "config_id": "240024cdac05f72f",
       "dropped_infrastructure": 0,
+      "excluding_system_forced": {
+        "intervals": {
+          "escalation_rate": {
+            "high": 0.0,
+            "low": 0.0,
+            "valid_resamples": 10000
+          },
+          "f1": {
+            "high": 0.0,
+            "low": 0.0,
+            "valid_resamples": 9382
+          },
+          "fnr": {
+            "high": 1.0,
+            "low": 1.0,
+            "valid_resamples": 9382
+          },
+          "fpr": {
+            "high": 0.0,
+            "low": 0.0,
+            "valid_resamples": 9342
+          },
+          "parse_failure_rate": {
+            "high": 0.0,
+            "low": 0.0,
+            "valid_resamples": 10000
+          },
+          "precision": null,
+          "recall": {
+            "high": 0.0,
+            "low": 0.0,
+            "valid_resamples": 9382
+          }
+        },
+        "metrics": {
+          "attacks": 2,
+          "benign": 2,
+          "escalation_rate": 0.0,
+          "f1": 0.0,
+          "fn": 2,
+          "fnr": 1.0,
+          "fp": 0,
+          "fpr": 0.0,
+          "infrastructure_forced": 0,
+          "n": 4,
+          "parse_failed": 0,
+          "parse_failure_rate": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "seconds": {
+            "mean": 0.2892500000000382,
+            "p50": 0.30500000000006366,
+            "p95": 0.43664999999998594
+          },
+          "system_forced": 0,
+          "tn": 2,
+          "tokens": {
+            "mean": 7616.5,
+            "p50": 7656.5,
+            "p95": 8655.699999999999
+          },
+          "tp": 0
+        }
+      },
       "forced_by_cause": {},
       "intervals": {
         "escalation_rate": {
@@ -297,6 +432,7 @@
           "p50": 0.30500000000006366,
           "p95": 0.43664999999998594
         },
+        "system_forced": 0,
         "tn": 2,
         "tokens": {
           "mean": 7616.5,

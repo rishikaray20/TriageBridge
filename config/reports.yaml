@@ -1,0 +1,14 @@
+# Evaluation settings for `tb report build` (ADR 0026), by experiment name. Options on the
+# command line override them. They are the settings each experiment's numbers were first
+# reported with; change them only with a new `version` and a note in CHANGELOG.md.
+#   reference  config label compared with every other config (paired McNemar, Holm)
+#   resamples  bootstrap resamples for the 95 % CIs (default 10000)
+#   seed       bootstrap seed (default 20261205)
+version: 1
+experiments:
+  e0_dev_timing:
+    resamples: 2000
+  e0b_dev_gate_pilot:
+    reference: evidence_sufficient
+  e4_classical:
+    reference: escalate_all

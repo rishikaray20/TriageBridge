@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Protocol
 
+from triagebench.domain.chart import ChartData
 from triagebench.domain.report import DataReport
 from triagebench.domain.splits import SplitManifest
 
@@ -20,6 +21,19 @@ class SplitConfig:
     dev_sample_attack_fraction: float
     label_method: str
     seed: int
+
+
+@dataclass(frozen=True, slots=True)
+class ReportDefaults:
+    """Evaluation settings for one experiment's report (`config/reports.yaml`, ADR 0026).
+
+    `tb report build` uses them unless an option overrides them, so `--all` regenerates
+    every report with the settings its numbers were first published with.
+    """
+
+    reference: str | None = None
+    resamples: int = 10_000
+    seed: int = 20261205
 
 
 class DataReportWriter(Protocol):
@@ -47,4 +61,16 @@ class SplitStore(Protocol):
 
     def load_locked_hash(self) -> str | None:
         """Read the hash recorded at freeze time, or None."""
+        ...
+
+
+class FigureWriter(Protocol):
+    """Draws one chart and stores it as PDF and PNG (ADR 0026)."""
+
+    def write(self, chart: ChartData, directory: str) -> tuple[str, ...]:
+        """Draw `chart` into `directory` as `<name>.pdf` and `<name>.png`; return the paths.
+
+        Raises:
+            ExternalServiceError: If a file cannot be written.
+        """
         ...
